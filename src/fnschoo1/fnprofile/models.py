@@ -141,36 +141,42 @@ class Fnuser(AbstractUser, PermissionsMixin):
     bio = models.TextField(
         max_length=512, blank=True, verbose_name=_("Biography")
     )
-
-    province = models.CharField(
+    nationality = models.CharField(
+        _("Nationality"),
+        max_length=64,
+        blank=True,
+        null=True,
+        help_text=_("Nationality of the user"),
+    )
+    household_province = models.CharField(
         _("Province"),
         max_length=64,
         blank=True,
         null=True,
         help_text=_("Residential province"),
     )
-    state_or_prefecture = models.CharField(
+    household_state_or_prefecture = models.CharField(
         _("State / Prefecture"),
         max_length=64,
         blank=True,
         null=True,
         help_text=_("Residential state or prefecture"),
     )
-    county_or_city = models.CharField(
+    household_county_or_city = models.CharField(
         _("County / City"),
         max_length=64,
         blank=True,
         null=True,
         help_text=_("Residential county or city"),
     )
-    township = models.CharField(
+    household_township = models.CharField(
         _("Township"),
         max_length=64,
         blank=True,
         null=True,
         help_text=_("Residential township"),
     )
-    village_group = models.CharField(
+    household_village_group = models.CharField(
         _("Village Group"),
         max_length=128,
         blank=True,
