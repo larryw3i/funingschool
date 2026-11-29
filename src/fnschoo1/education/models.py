@@ -357,4 +357,153 @@ class TeacherTraining(models.Model):
         return f"{self.teacher_profile} - {self.start_time.date()}"
 
 
+class School(models.Model):
+
+    creator = models.ForeignKey(
+        TeacherProfile,
+        on_delete=models.CASCADE,
+        verbose_name=_("Creator"),
+        related_name="created_schools",
+        help_text=_("Teacher who created this school record"),
+    )
+
+    name = models.CharField(
+        _("Name"),
+        max_length=256,
+        help_text=_("School name"),
+    )
+
+    director_of_information_center = models.ForeignKey(
+        TeacherProfile,
+        on_delete=models.SET_NULL,
+        verbose_name=_("Director of Information Center"),
+        related_name="directed_info_center_school",
+        blank=True,
+        null=True,
+        help_text=_("Director of the school's information center"),
+    )
+    principal = models.ForeignKey(
+        TeacherProfile,
+        on_delete=models.SET_NULL,
+        verbose_name=_("Principal"),
+        related_name="principaled_school",
+        blank=True,
+        null=True,
+        help_text=_("Headmaster / principal of the school"),
+    )
+    vice_principal_academics = models.ForeignKey(
+        TeacherProfile,
+        on_delete=models.SET_NULL,
+        verbose_name=_("Vice Principal of Academics"),
+        related_name="vp_academics_school",
+        blank=True,
+        null=True,
+        help_text=_(
+            "In charge of curriculum, teaching research, teaching quality"
+        ),
+    )
+    vice_principal_student_affairs = models.ForeignKey(
+        TeacherProfile,
+        on_delete=models.SET_NULL,
+        verbose_name=_("Vice Principal of Student Affairs"),
+        related_name="vp_student_affairs_school",
+        blank=True,
+        null=True,
+        help_text=_(
+            "In charge of student moral education, discipline, class advisor management"
+        ),
+    )
+    vice_principal_logistics = models.ForeignKey(
+        TeacherProfile,
+        on_delete=models.SET_NULL,
+        verbose_name=_("Vice Principal of Logistics"),
+        related_name="vp_logistics_school",
+        blank=True,
+        null=True,
+        help_text=_("In charge of cafeteria, dormitory, security, maintenance"),
+    )
+    vice_principal_administration = models.ForeignKey(
+        TeacherProfile,
+        on_delete=models.SET_NULL,
+        verbose_name=_("Vice Principal of Administration"),
+        related_name="vp_administration_school",
+        blank=True,
+        null=True,
+        help_text=_("In charge of HR, office, archives, attendance"),
+    )
+    vice_principal_research = models.ForeignKey(
+        TeacherProfile,
+        on_delete=models.SET_NULL,
+        verbose_name=_("Vice Principal of Research"),
+        related_name="vp_research_school",
+        blank=True,
+        null=True,
+        help_text=_("In charge of research projects, teacher training"),
+    )
+
+    established_date = models.DateField(
+        _("Established Date"),
+        help_text=_("Date when the school was founded"),
+    )
+    abolished_date = models.DateField(
+        _("Abolished Date"),
+        blank=True,
+        null=True,
+        help_text=_("Date when the school was abolished, if applicable"),
+    )
+    description = models.TextField(
+        _("Description"),
+        blank=True,
+        null=True,
+        help_text=_("Brief introduction of the school"),
+    )
+
+    emblem = models.ImageField(
+        _("Emblem"),
+        upload_to="school_emblems/",
+        blank=True,
+        null=True,
+        help_text=_("School emblem or badge image"),
+    )
+
+    school_motto = models.CharField(
+        _("School Motto"),
+        max_length=512,
+        blank=True,
+        null=True,
+        help_text=_("School motto or teaching philosophy"),
+    )
+    learning_motto = models.CharField(
+        _("Learning Motto"),
+        max_length=512,
+        blank=True,
+        null=True,
+        help_text=_("Learning motto or academic atmosphere"),
+    )
+
+    superior_organization = models.CharField(
+        _("Superior Organization"),
+        max_length=256,
+        blank=True,
+        null=True,
+        help_text=_("Higher-level school or education department"),
+    )
+
+    created_at = models.DateTimeField(
+        _("Created At"),
+        auto_now_add=True,
+    )
+    updated_at = models.DateTimeField(
+        _("Updated At"),
+        auto_now=True,
+    )
+
+    class Meta:
+        verbose_name = _("School")
+        verbose_name_plural = _("Schools")
+
+    def __str__(self):
+        return self.name
+
+
 # The end.
