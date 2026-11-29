@@ -342,8 +342,8 @@ class FnuserEditForm(ModelForm):
         self.fields["avatar"].widget.attrs.update(
             {"class": "form-control-file"}
         )
-
         ordered_field_names = [
+            "avatar",
             "username",
             *(
                 ("last_name", "first_name")
@@ -354,9 +354,23 @@ class FnuserEditForm(ModelForm):
             "date_of_birth",
             "gender",
             "address",
-            "avatar",
             "bio",
         ]
+
+        household_address_field_names = [
+            "household_village_group",
+            "household_township",
+            "household_county_or_city",
+            "household_state_or_prefecture",
+            "household_province",
+            "nationality",
+        ]
+        if self.local.is_zh_CN:
+            household_address_field_names = household_address_field_names[::-1]
+        household_address_field_names.append("household_note")
+
+        ordered_field_names += household_address_field_names
+
         if settings.AS_LOCAL:
             ordered_field_names += ["password", "password_confirm"]
 

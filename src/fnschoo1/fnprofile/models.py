@@ -141,6 +141,7 @@ class Fnuser(AbstractUser, PermissionsMixin):
     bio = models.TextField(
         max_length=512, blank=True, verbose_name=_("Biography")
     )
+
     nationality = models.CharField(
         _("Nationality"),
         max_length=64,
@@ -148,40 +149,49 @@ class Fnuser(AbstractUser, PermissionsMixin):
         null=True,
         help_text=_("Nationality of the user"),
     )
+
     household_province = models.CharField(
-        _("Province"),
+        _("Household Province"),
         max_length=64,
         blank=True,
         null=True,
-        help_text=_("Residential province"),
+        help_text=_("Household registration province"),
     )
     household_state_or_prefecture = models.CharField(
-        _("State / Prefecture"),
+        _("Household State / Prefecture"),
         max_length=64,
         blank=True,
         null=True,
-        help_text=_("Residential state or prefecture"),
+        help_text=_("Household registration state or prefecture"),
     )
     household_county_or_city = models.CharField(
-        _("County / City"),
+        _("Household County / City"),
         max_length=64,
         blank=True,
         null=True,
-        help_text=_("Residential county or city"),
+        help_text=_("Household registration county or city"),
     )
     household_township = models.CharField(
-        _("Township"),
+        _("Household Township"),
         max_length=64,
         blank=True,
         null=True,
-        help_text=_("Residential township"),
+        help_text=_("Household registration township"),
     )
     household_village_group = models.CharField(
-        _("Village Group"),
+        _("Household Village Group"),
         max_length=128,
         blank=True,
         null=True,
-        help_text=_("Residential village group"),
+        help_text=_("Household registration village group"),
+    )
+
+    household_note = models.TextField(
+        _("Household Note"),
+        max_length=512,
+        blank=True,
+        null=True,
+        help_text=_("Household registration note"),
     )
 
     logout_token = models.CharField(

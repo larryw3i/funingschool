@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 23:50+0800\n"
-"PO-Revision-Date: 2026-11-28 23:51+0800\n"
+"POT-Creation-Date: 2026-11-29 07:55+0800\n"
+"PO-Revision-Date: 2026-11-29 07:58+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
 "Language: zh_Hans_CN\n"
@@ -47,7 +47,6 @@ msgstr "默认类"
 #: canteen/templates/canteen/ingredient/list.html:195
 #: canteen/templates/canteen/meal_type/list.html:50
 #: education/templates/education/course/list.html:56
-#: education/templates/education/student_profile/list.html:56
 #: education/templates/education/teacher_leave/list.html:56
 #: education/templates/education/teacher_profile/list.html:54
 #: fnprofile/models.py:51
@@ -71,7 +70,7 @@ msgstr "上级机构"
 msgid "Manager information"
 msgstr "管理员信息"
 
-#: canteen/models.py:43 fnprofile/models.py:210
+#: canteen/models.py:43 fnprofile/models.py:226
 #, python-brace-format
 msgid "{0}'s information"
 msgstr "{0} 的信息"
@@ -88,7 +87,6 @@ msgstr "餐类名称"
 #: canteen/templates/canteen/meal_type/delete.html:20
 #: canteen/templates/canteen/meal_type/list.html:24
 #: education/templates/education/course/list.html:26
-#: education/templates/education/student_profile/list.html:26
 #: education/templates/education/teacher_leave/list.html:26
 #: education/templates/education/teacher_profile/list.html:24
 msgid "Abbreviation"
@@ -109,7 +107,6 @@ msgstr "更新时间"
 #: canteen/templates/canteen/meal_type/delete.html:29
 #: canteen/templates/canteen/meal_type/list.html:31
 #: education/templates/education/course/list.html:36
-#: education/templates/education/student_profile/list.html:36
 #: education/templates/education/teacher_leave/list.html:36
 #: education/templates/education/teacher_profile/list.html:34
 #: fnprofile/templates/fnprofile/fnemail/list.html:27
@@ -145,7 +142,7 @@ msgstr "简称"
 msgid "Category Priority"
 msgstr "优先级"
 
-#: canteen/models.py:142 fnprofile/models.py:405
+#: canteen/models.py:142 fnprofile/models.py:421
 msgid "User"
 msgstr "用户"
 
@@ -235,8 +232,6 @@ msgstr "FNSCHOOL"
 #: education/templates/education/course/edit.html:4
 #: education/templates/education/course/list.html:4
 #: education/templates/education/course/list.html:7
-#: education/templates/education/student_profile/list.html:4
-#: education/templates/education/student_profile/list.html:7
 #: education/templates/education/teacher_leave/edit.html:4
 #: education/templates/education/teacher_leave/list.html:4
 #: education/templates/education/teacher_leave/list.html:7
@@ -337,7 +332,6 @@ msgstr ""
 #: canteen/templates/canteen/category/delete.html:16
 #: canteen/templates/canteen/category/list.html:21
 #: education/templates/education/course/list.html:23
-#: education/templates/education/student_profile/list.html:23
 #: education/templates/education/teacher_leave/list.html:23
 #: education/templates/education/teacher_profile/list.html:21
 msgid "Category Name"
@@ -348,17 +342,15 @@ msgstr "食材大类名"
 #: canteen/templates/canteen/meal_type/delete.html:25
 #: canteen/templates/canteen/meal_type/list.html:28
 #: education/templates/education/course/list.html:30
-#: education/templates/education/student_profile/list.html:30
 #: education/templates/education/teacher_leave/list.html:30
 #: education/templates/education/teacher_profile/list.html:28
-#: fnprofile/models.py:457
+#: fnprofile/models.py:473
 msgid "Created at"
 msgstr "创建于"
 
 #: canteen/templates/canteen/category/delete.html:24
 #: canteen/templates/canteen/category/list.html:31
 #: education/templates/education/course/list.html:33
-#: education/templates/education/student_profile/list.html:33
 #: education/templates/education/teacher_leave/list.html:33
 #: education/templates/education/teacher_profile/list.html:31
 msgid "Priority"
@@ -382,7 +374,6 @@ msgstr ""
 #: canteen/templates/canteen/meal_type/delete.html:45
 #: canteen/templates/canteen/meal_type/list.html:60
 #: education/templates/education/course/list.html:66
-#: education/templates/education/student_profile/list.html:66
 #: education/templates/education/teacher_leave/list.html:66
 #: education/templates/education/teacher_profile/list.html:64
 #: fnprofile/templates/fnprofile/fnemail/delete.html:34
@@ -393,7 +384,6 @@ msgstr "删除"
 #: canteen/templates/canteen/category/list.html:9
 #: canteen/templates/canteen/meal_type/list.html:9
 #: education/templates/education/course/list.html:11
-#: education/templates/education/student_profile/list.html:11
 #: education/templates/education/teacher_leave/list.html:11
 #: education/templates/education/teacher_profile/list.html:9
 msgid "Add"
@@ -401,7 +391,6 @@ msgstr "添加"
 
 #: canteen/templates/canteen/category/list.html:16
 #: education/templates/education/course/list.html:18
-#: education/templates/education/student_profile/list.html:18
 #: education/templates/education/teacher_leave/list.html:18
 #: education/templates/education/teacher_profile/list.html:16
 #, python-format
@@ -417,7 +406,6 @@ msgstr ""
 #: canteen/templates/canteen/category/list.html:26
 #: canteen/templates/canteen/meal_type/list.html:26
 #: education/templates/education/course/list.html:28
-#: education/templates/education/student_profile/list.html:28
 #: education/templates/education/teacher_leave/list.html:28
 #: education/templates/education/teacher_profile/list.html:26
 msgid "Ingredients Count"
@@ -427,7 +415,6 @@ msgstr "食材数量"
 #: canteen/templates/canteen/ingredient/list.html:202
 #: canteen/templates/canteen/meal_type/list.html:56
 #: education/templates/education/course/list.html:62
-#: education/templates/education/student_profile/list.html:62
 #: education/templates/education/teacher_leave/list.html:62
 #: education/templates/education/teacher_profile/list.html:60
 msgid "Edit"
@@ -435,7 +422,6 @@ msgstr "编辑"
 
 #: canteen/templates/canteen/category/list.html:69
 #: education/templates/education/course/list.html:71
-#: education/templates/education/student_profile/list.html:71
 #: education/templates/education/teacher_leave/list.html:71
 #: education/templates/education/teacher_profile/list.html:69
 msgid "No categories yet."
@@ -1739,11 +1725,11 @@ msgstr "附加文件"
 msgid "Upload other teaching materials"
 msgstr "上传附加文件"
 
-#: education/models.py:209 fnprofile/models.py:198
+#: education/models.py:209 fnprofile/models.py:214
 msgid "Time of creating."
 msgstr "创建时间。"
 
-#: education/models.py:213 fnprofile/models.py:202
+#: education/models.py:213 fnprofile/models.py:218
 msgid "Time of updating."
 msgstr "更新时间。"
 
@@ -1889,6 +1875,10 @@ msgstr "编辑学生信息"
 #: education/templates/education/student_profile/edit.html:14
 msgid "Create Student Profile"
 msgstr "创建学生信息"
+
+#: education/templates/education/student_profile/list.html:4
+msgid "Students List"
+msgstr "学生列表"
 
 #: education/templates/education/teacher_profile/edit.html:5
 #: education/templates/education/teacher_profile/edit.html:7
@@ -2079,7 +2069,7 @@ msgstr "请输入您的用户名或电子邮箱地址。"
 msgid "The content you entered is too long."
 msgstr "输入内容过多。"
 
-#: fnprofile/forms.py:57 fnprofile/forms.py:403
+#: fnprofile/forms.py:57 fnprofile/forms.py:417
 #: fnprofile/templates/fnprofile/fnemail/list.html:24
 msgid "Email Address"
 msgstr "电子邮件地址"
@@ -2127,7 +2117,7 @@ msgid "Please enter the password."
 msgstr "请输入密码。"
 
 #: fnprofile/forms.py:129 fnprofile/forms.py:214 fnprofile/forms.py:277
-#: fnprofile/forms.py:421
+#: fnprofile/forms.py:435
 msgid "Please enter a valid email address."
 msgstr "请输入有效的电子邮箱地址。"
 
@@ -2198,7 +2188,7 @@ msgstr "用户名不要超过 {max_length} 个字符。"
 msgid "This username is already taken."
 msgstr "用户名已存在。"
 
-#: fnprofile/forms.py:272 fnprofile/forms.py:417
+#: fnprofile/forms.py:272 fnprofile/forms.py:431
 msgid "Please enter an email address."
 msgstr "请输入您的电子邮箱地址。"
 
@@ -2224,27 +2214,27 @@ msgstr "密码"
 msgid "Confirm Password"
 msgstr "确认密码"
 
-#: fnprofile/forms.py:397
+#: fnprofile/forms.py:411
 msgid "name@example.domain"
 msgstr "账号名@样例.域名"
 
-#: fnprofile/forms.py:406
+#: fnprofile/forms.py:420
 msgid "Add a new email address to your account."
 msgstr "添加一个新的邮箱地址到您的账号。"
 
-#: fnprofile/forms.py:428
+#: fnprofile/forms.py:442
 msgid "You have already added this email."
 msgstr "您已经添加了该邮箱地址。"
 
-#: fnprofile/forms.py:435
+#: fnprofile/forms.py:449
 msgid "This email is already used by another user."
 msgstr "该邮箱地址已被其它用户注册。"
 
-#: fnprofile/forms.py:472
+#: fnprofile/forms.py:486
 msgid "Set as primary email"
 msgstr "设置为主邮箱地址"
 
-#: fnprofile/forms.py:475
+#: fnprofile/forms.py:489
 msgid "Primary email will be used for notifications."
 msgstr "主邮箱地址将用于消息通知。"
 
@@ -2310,190 +2300,206 @@ msgid "Biography"
 msgstr "个人简介"
 
 #: fnprofile/models.py:146
-msgid "Province"
-msgstr "省、自治区、直辖市、特别行政区"
+msgid "Nationality"
+msgstr "国籍"
 
 #: fnprofile/models.py:150
-msgid "Residential province"
-msgstr "省级行政单位"
+msgid "Nationality of the user"
+msgstr "用户国籍"
 
-#: fnprofile/models.py:153
-msgid "State / Prefecture"
-msgstr "地级市、自治州、盟、市辖区"
+#: fnprofile/models.py:154
+msgid "Household Province"
+msgstr "户籍的省、自治区、直辖市、特别行政区"
 
-#: fnprofile/models.py:157
-msgid "Residential state or prefecture"
-msgstr "地级行政单位"
+#: fnprofile/models.py:158
+msgid "Household registration province"
+msgstr "户籍的省级行政单位"
 
-#: fnprofile/models.py:160
-msgid "County / City"
-msgstr "县、市、市辖区、县级市、特区、林区、旗"
+#: fnprofile/models.py:161
+msgid "Household State / Prefecture"
+msgstr "户籍的地级市、自治州、盟、市辖区"
 
-#: fnprofile/models.py:164
-msgid "Residential county or city"
-msgstr "县级行政单位"
+#: fnprofile/models.py:165
+msgid "Household registration state or prefecture"
+msgstr "户籍的地级行政单位"
 
-#: fnprofile/models.py:167
-msgid "Township"
-msgstr "乡镇、街道、县辖区、苏木"
+#: fnprofile/models.py:168
+msgid "Household County / City"
+msgstr "户籍的县、市、市辖区、县级市、特区、林区、旗"
 
-#: fnprofile/models.py:171
-msgid "Residential township"
-msgstr "乡级行政单位"
+#: fnprofile/models.py:172
+msgid "Household registration county or city"
+msgstr "户籍的县级行政单位"
 
-#: fnprofile/models.py:174
-msgid "Village Group"
-msgstr "村小组、村委会、居委会"
+#: fnprofile/models.py:175
+msgid "Household Township"
+msgstr "户籍的乡镇、街道、县辖区、苏木"
 
-#: fnprofile/models.py:178
-msgid "Residential village group"
-msgstr "乡级行政单位"
+#: fnprofile/models.py:179
+msgid "Household registration township"
+msgstr "户籍的乡镇行政单位"
 
 #: fnprofile/models.py:182
+msgid "Household Village Group"
+msgstr "户籍的村小组、村委会、居委会"
+
+#: fnprofile/models.py:186
+msgid "Household registration village group"
+msgstr "户籍的村级行政单位"
+
+#: fnprofile/models.py:190
+msgid "Household Note"
+msgstr "户籍备注"
+
+#: fnprofile/models.py:194
+msgid "Household registration note"
+msgstr "用户户籍备注"
+
+#: fnprofile/models.py:198
 msgid "Logout token"
 msgstr "退出登录令牌"
 
-#: fnprofile/models.py:186
+#: fnprofile/models.py:202
 msgid "Token of logout."
 msgstr "退出登录的令牌。"
 
-#: fnprofile/models.py:190
+#: fnprofile/models.py:206
 msgid "Reset password token"
 msgstr "重置密码令牌"
 
-#: fnprofile/models.py:194
+#: fnprofile/models.py:210
 msgid "Token of resetting password."
 msgstr "重置密码的令牌。"
 
-#: fnprofile/models.py:206 fnprofile/models.py:207
+#: fnprofile/models.py:222 fnprofile/models.py:223
 msgid "user information"
 msgstr "用户信息"
 
-#: fnprofile/models.py:286 fnprofile/models.py:288
+#: fnprofile/models.py:302 fnprofile/models.py:304
 msgid "Unknown"
 msgstr "未知"
 
-#: fnprofile/models.py:289
+#: fnprofile/models.py:305
 msgid "You have logged in to FNSCHOOL ."
 msgstr "您已经登录 FNSCHOOL 。"
 
-#: fnprofile/models.py:341
+#: fnprofile/models.py:357
 msgid "Reset your FNSCHOOL login password."
 msgstr "重置您的 FNSCHOOL 登录密码。"
 
-#: fnprofile/models.py:362
+#: fnprofile/models.py:378
 msgid "Your password has been regenerated."
 msgstr "您的密码已被重新生成。"
 
-#: fnprofile/models.py:399
+#: fnprofile/models.py:415
 msgid "ID"
 msgstr "ID"
 
-#: fnprofile/models.py:410
+#: fnprofile/models.py:426
 msgid "Email address"
 msgstr "电子邮件地址"
 
-#: fnprofile/models.py:413
+#: fnprofile/models.py:429
 msgid "Please enter a valid email address"
 msgstr "请输入有效的电子邮箱地址"
 
-#: fnprofile/models.py:417
+#: fnprofile/models.py:433
 msgid "Is verified"
 msgstr "已被验证"
 
-#: fnprofile/models.py:419
+#: fnprofile/models.py:435
 msgid "Whether the email has been verified"
 msgstr "邮箱地址是否已被验证"
 
-#: fnprofile/models.py:423
+#: fnprofile/models.py:439
 msgid "Verification token"
 msgstr "验证令牌"
 
-#: fnprofile/models.py:427
+#: fnprofile/models.py:443
 msgid "Token for email verification"
 msgstr "电子邮件的验证令牌"
 
-#: fnprofile/models.py:431
+#: fnprofile/models.py:447
 msgid "Verification email sent at"
 msgstr "验证邮件发送时间"
 
-#: fnprofile/models.py:434
+#: fnprofile/models.py:450
 msgid "When the verification email was last sent"
 msgstr "上次发送验证邮件的时间。"
 
-#: fnprofile/models.py:438 fnprofile/templates/fnprofile/fnemail/list.html:26
+#: fnprofile/models.py:454 fnprofile/templates/fnprofile/fnemail/list.html:26
 msgid "Verified at"
 msgstr "验证于"
 
-#: fnprofile/models.py:441
+#: fnprofile/models.py:457
 msgid "When the email was verified"
 msgstr "该电子邮箱被验证的时间"
 
-#: fnprofile/models.py:445
+#: fnprofile/models.py:461
 msgid "is disabled"
 msgstr "已禁用"
 
-#: fnprofile/models.py:447
+#: fnprofile/models.py:463
 msgid "Whether this email address is disabled"
 msgstr "是否该电子邮件地址已禁用"
 
-#: fnprofile/models.py:451
+#: fnprofile/models.py:467
 msgid "Is primary"
 msgstr "是主邮件地址"
 
-#: fnprofile/models.py:453
+#: fnprofile/models.py:469
 msgid "Whether this is the primary email address"
 msgstr "是否该邮件地址是主邮件地址"
 
-#: fnprofile/models.py:463
+#: fnprofile/models.py:479
 msgid "Updated at"
 msgstr "更新于"
 
-#: fnprofile/models.py:477 fnprofile/models.py:672
+#: fnprofile/models.py:493 fnprofile/models.py:688
 msgid "Unverified"
 msgstr "未被验证"
 
-#: fnprofile/models.py:492
+#: fnprofile/models.py:508
 msgid "User Email"
 msgstr "用户电子邮件"
 
-#: fnprofile/models.py:493
+#: fnprofile/models.py:509
 msgid "User Emails"
 msgstr "用户电子邮件"
 
-#: fnprofile/models.py:502
+#: fnprofile/models.py:518
 msgid "This email has been used by other user."
 msgstr "该邮箱地址已被其它用户注册。"
 
-#: fnprofile/models.py:510
+#: fnprofile/models.py:526
 msgid "You can only have one primary email."
 msgstr "您只能设置一个电子邮件。"
 
-#: fnprofile/models.py:567
+#: fnprofile/models.py:583
 msgid "Activate your account."
 msgstr "激活您的账户。"
 
-#: fnprofile/models.py:591
+#: fnprofile/models.py:607
 msgid "Invalid email format."
 msgstr "无效的邮件格式。"
 
-#: fnprofile/models.py:649
+#: fnprofile/models.py:665
 msgid "Email must be verified before setting as primary."
 msgstr "在设置为主电子邮件前该电子邮件地址应被确认。"
 
-#: fnprofile/models.py:656
+#: fnprofile/models.py:672
 msgid "Email must be active to set as primary."
 msgstr "被激活的电子邮件地址才能设为主邮件地址。"
 
-#: fnprofile/models.py:670
+#: fnprofile/models.py:686
 msgid "Disabled"
 msgstr "已禁用"
 
-#: fnprofile/models.py:674
+#: fnprofile/models.py:690
 msgid "Primary"
 msgstr "主邮件"
 
-#: fnprofile/models.py:676
+#: fnprofile/models.py:692
 msgid "Verified"
 msgstr "已验证"
 
@@ -3052,41 +3058,47 @@ msgstr "铃声"
 msgid "Education"
 msgstr "教育"
 
-#: templates/includes/_header.html:46
+#: templates/includes/_header.html:48
 msgid "Teachers Information"
 msgstr "教师信息"
 
-#: templates/includes/_header.html:50
+#: templates/includes/_header.html:53
 msgid "Teachers' leave"
 msgstr "教师请假"
 
-#: templates/includes/_header.html:56
+#: templates/includes/_header.html:61
 msgid "Students Information"
 msgstr "学生信息"
 
-#: templates/includes/_header.html:69
+#: templates/includes/_header.html:74
 msgid "Develop"
 msgstr "开发"
 
-#: templates/includes/_header.html:86
+#: templates/includes/_header.html:91
 msgid "About"
 msgstr "关于"
 
-#: templates/includes/_header.html:109
+#: templates/includes/_header.html:114
 msgid "Log out"
 msgstr "退出"
 
-#: templates/includes/_header.html:113
+#: templates/includes/_header.html:118
 msgid "Login"
 msgstr "登录"
 
-#: templates/includes/_header.html:116
+#: templates/includes/_header.html:121
 msgid "Sign Up"
 msgstr "注册"
 
-#: templates/includes/_header.html:131
+#: templates/includes/_header.html:136
 msgid "Hide messages."
 msgstr "隐藏信息。"
+
+#~ msgid "Residential province"
+#~ msgstr "省级行政单位"
+
+#~ msgid "Residential township"
+#~ msgstr "乡级行政单位"
 
 #~ msgid "Meal type list"
 #~ msgstr "餐类列表"
