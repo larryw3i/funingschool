@@ -44,7 +44,8 @@ from django.views.generic import (
     ListView,
     UpdateView,
 )
-from fnschool import _, fndate
+from fnschool import _
+from fnschool.dateutils import parse_date
 from fnschool.local import get_local
 from fnschool.views import (
     get_object_orders_from_cookie,
@@ -208,7 +209,7 @@ def create_consumptions(request, ingredient_id=None):
         date_start = ingredients.order_by("storage_date").first().storage_date
         pass
     else:
-        date_start = fndate.parse_date(date_start)
+        date_start = parse_date(date_start)
         pass
 
     date_end = search_params.get("storage_date_end", None)
@@ -219,7 +220,7 @@ def create_consumptions(request, ingredient_id=None):
         ) - relativedelta(days=1)
         pass
     else:
-        date_end = fndate.parse_date(date_end)
+        date_end = parse_date(date_end)
         if date_end <= date_start:
             date_end = date_start + timedelta(days=1)
         pass

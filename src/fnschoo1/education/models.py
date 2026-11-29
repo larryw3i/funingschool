@@ -75,7 +75,8 @@ class TeacherProfile(models.Model):
     teacher_certificate_number = models.CharField(
         _("Teacher Certificate Number"),
         max_length=64,
-        unique=True,
+        blank=True,
+        null=True,
         help_text=_("Teacher qualification certificate number"),
     )
     teacher_certificate_image = models.ImageField(

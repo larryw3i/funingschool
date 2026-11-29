@@ -44,7 +44,8 @@ from django.views.generic import (
     ListView,
     UpdateView,
 )
-from fnschool import _, fndate
+from fnschool import _
+from fnschool.dateutils import parse_date
 from fnschool.local import get_local
 from fnschool.views import (
     get_object_orders_from_cookie,
@@ -195,7 +196,7 @@ class CourseListView(TeacherRequiredMixin, ListView):
 
 
 class TeacherListView(TeacherRequiredMixin, ListView):
-    model = StudentProfile
+    model = TeacherProfile
     template_name = "education/teacher_profile/list.html"
     context_object_name = "teachers"
 
