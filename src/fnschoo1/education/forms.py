@@ -42,6 +42,14 @@ class TeacherProfileForm(forms.ModelForm):
         for field in self.fields.values():
             field.widget.attrs.update({"class": "form-control"})
 
+        current_year = date.today().year
+        year_range = list(range(current_year - 100, current_year + 1))
+        for field_name in ["graduation_date", "employment_date"]:
+            self.fields[field_name].widget = forms.SelectDateWidget(
+                years=year_range,
+                attrs={"style": "width: 33.33%; display: inline-block;"},
+            )
+
 
 class CourseForm(forms.ModelForm):
     class Meta:

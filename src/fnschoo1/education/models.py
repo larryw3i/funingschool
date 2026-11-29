@@ -142,6 +142,12 @@ class TeacherProfile(models.Model):
         null=True,
         help_text=_("Specific major, e.g. Computer Science"),
     )
+    employment_date = models.DateField(
+        _("Employment Date"),
+        blank=True,
+        null=True,
+        help_text=_("Date when the teacher was employed"),
+    )
 
     created_at = models.DateTimeField(
         _("Created At"),

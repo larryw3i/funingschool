@@ -371,6 +371,13 @@ class FnuserEditForm(ModelForm):
 
         ordered_field_names += household_address_field_names
 
+        current_year = date.today().year
+        year_range = list(range(current_year - 100, current_year + 1))
+        self.fields["date_of_birth"].widget = forms.SelectDateWidget(
+            years=year_range,
+            attrs={"style": "width: 33.33%; display: inline-block;"},
+        )
+
         if settings.AS_LOCAL:
             ordered_field_names += ["password", "password_confirm"]
 
@@ -380,15 +387,8 @@ class FnuserEditForm(ModelForm):
 
     class Meta:
         current_year = date.today().year
-        year_range = list(range(current_year - 100, current_year + 1))
         model = Fnuser
         fields = "__all__"
-        widgets = {
-            "date_of_birth": forms.SelectDateWidget(
-                years=year_range,
-                attrs={"style": "width: 33.33%; display: inline-block;"},
-            )
-        }
 
     def clean(self):
         cleaned_data = super().clean()
