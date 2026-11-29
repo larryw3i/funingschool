@@ -8,9 +8,8 @@ from django.core.validators import MinValueValidator
 # Create your models here.
 from django.db import models
 from django.db.models import Q
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 from fnprofile.models import Fnuser
-from fnschool import _
 
 # Create your models here.
 

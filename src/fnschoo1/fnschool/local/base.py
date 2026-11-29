@@ -5,7 +5,7 @@ from pathlib import Path
 from django.conf import settings
 
 
-class FnLocal:
+class LocalHelper:
     def __init__(self, *args, **kwargs):
         self.request = kwargs.get("request", None)
         self.lang_code = self.request.COOKIES.get(

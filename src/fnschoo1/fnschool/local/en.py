@@ -12,10 +12,10 @@ from pathlib import Path
 from django.utils import translation
 from django.utils.module_loading import import_string
 from django.utils.translation import gettext as _
-from fnschool.local.base import FnLocal
+from fnschool.local.base import LocalHelper
 
 
-class FnEnLocal(FnLocal):
+class EnLocalHelper(LocalHelper):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         pass
@@ -28,7 +28,7 @@ class FnEnLocal(FnLocal):
 
 
 def get_local(*args, **kwargs):
-    local = FnEnLocal(*args, **kwargs)
+    local = EnLocalHelper(*args, **kwargs)
     return local
 
 
