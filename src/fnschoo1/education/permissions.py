@@ -20,8 +20,9 @@ class StudentRequiredMixin(LoginRequiredMixin):
         if not request.user.is_authenticated:
             return self.handle_no_permission()
 
-        if not hasattr(request.user, "student_profile"):
-            return redirect("education:edit_student_profile")
+        if not hasattr(request.user, "teacher_profile"):
+            if not hasattr(request.user, "student_profile"):
+                return redirect("education:edit_student_profile")
 
         return super().dispatch(request, *args, **kwargs)
 

@@ -8,12 +8,12 @@ from .models import Fnuser
 @admin.register(Fnuser)
 class FnuserAdmin(admin.ModelAdmin):
     list_display = [
-        "user",
+        "username",
         "phone",
         "date_of_birth",
         "address",
     ]
-    search_fields = ["user__username", "phone", "address"]
+    search_fields = ["username", "phone", "address"]
     list_filter = ["date_of_birth"]
 
     def user(self, obj):

@@ -13,8 +13,9 @@ def student_required(view_func):
         if isinstance(result, HttpResponseRedirect):
             return result
 
-        if not hasattr(request.user, "student_profile"):
-            return redirect("education:edit_student_profile")
+        if not hasattr(request.user, "teacher_profile"):
+            if not hasattr(request.user, "student_profile"):
+                return redirect("education:edit_student_profile")
 
         return view_func(request, *args, **kwargs)
 

@@ -40,7 +40,7 @@ class CanteenManagerProfile(models.Model):
         verbose_name_plural = _("Manager information")
 
     def __str__(self):
-        return _("{0}'s information").format(self.username)
+        return _("{0}'s information").format(self.user.username)
 
 
 class MealType(models.Model):

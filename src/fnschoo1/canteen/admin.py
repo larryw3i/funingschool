@@ -7,37 +7,21 @@ from .models import CanteenManagerProfile
 @admin.register(CanteenManagerProfile)
 class CanteenManagerAdmin(admin.ModelAdmin):
     list_display = [
-        "username",
-        "phone",
-        "email",
+        "user__username",
+        "user__phone",
+        "user__email",
         "affiliation",
         "superior_department",
-        "date_of_birth",
-        "address",
+        "user__date_of_birth",
     ]
     search_fields = [
-        "fnuser_ptr__username",
-        "fnuser_ptr__first_name",
-        "fnuser_ptr__last_name",
-        "fnuser_ptr__email",
+        "user__username",
+        "user__first_name",
+        "user__last_name",
+        "user__email",
         "affiliation",
     ]
     list_filter = ["affiliation"]
-
-    def username(self, obj):
-        return obj.username
-
-    def phone(self, obj):
-        return obj.phone
-
-    def email(self, obj):
-        return obj.email
-
-    def date_of_birth(self, obj):
-        return obj.date_of_birth
-
-    def address(self, obj):
-        return obj.address
 
 
 # The end.
