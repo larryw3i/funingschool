@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 16:33+0800\n"
-"PO-Revision-Date: 2026-11-29 16:34+0800\n"
+"POT-Creation-Date: 2026-11-29 23:08+0800\n"
+"PO-Revision-Date: 2026-11-29 22:43+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
 "Language: zh_Hans_CN\n"
@@ -1527,12 +1527,12 @@ msgid "Date of enrollment"
 msgstr "义务教育入学时间"
 
 #: education/models.py:51 education/models.py:154 education/models.py:282
-#: education/models.py:343
+#: education/models.py:343 education/models.py:502
 msgid "Created At"
 msgstr "创建于"
 
 #: education/models.py:55 education/models.py:158 education/models.py:286
-#: education/models.py:347
+#: education/models.py:347 education/models.py:506
 msgid "Updated At"
 msgstr "更新于"
 
@@ -1824,6 +1824,151 @@ msgstr "教师培训"
 #: education/models.py:353
 msgid "Teacher Trainings"
 msgstr "教师培训"
+
+#: education/models.py:365
+msgid "Creator"
+msgstr "创建该数据的教师"
+
+#: education/models.py:367
+msgid "Teacher who created this school record"
+msgstr "创建该学校记录的教师"
+
+#: education/models.py:371
+msgid "Name"
+msgstr "用户名"
+
+#: education/models.py:373
+msgid "School name"
+msgstr "学校名称"
+
+#: education/models.py:379
+msgid "Principal"
+msgstr "校长"
+
+#: education/models.py:383
+msgid "Headmaster / principal of the school"
+msgstr "学校的校长"
+
+#: education/models.py:388
+msgid "Party Secretary"
+msgstr ""
+
+#: education/models.py:392
+msgid "Party secretary of the school"
+msgstr ""
+
+#: education/models.py:398
+msgid "Vice Principal of Academics"
+msgstr "教学副校长"
+
+#: education/models.py:403
+msgid "In charge of curriculum, teaching research, teaching quality"
+msgstr "学校的教学副校长（教导主任）"
+
+#: education/models.py:409
+msgid "Vice Principal of Student Affairs"
+msgstr "德育副校长"
+
+#: education/models.py:414
+msgid ""
+"In charge of student moral education, discipline, class advisor management"
+msgstr "管理德育的副校长（德育主任）"
+
+#: education/models.py:420
+msgid "Vice Principal of Logistics"
+msgstr "后勤副校长（总务主任）"
+
+#: education/models.py:424
+msgid "In charge of cafeteria, dormitory, security, maintenance"
+msgstr "学校的后勤副校长（总务主任）"
+
+#: education/models.py:429
+msgid "Vice Principal of Administration"
+msgstr "行政副校长（办公室主任）"
+
+#: education/models.py:433
+msgid "In charge of HR, office, archives, attendance"
+msgstr "管理学校政务的副校长（办公室主任）"
+
+#: education/models.py:438
+msgid "Vice Principal of Research"
+msgstr "教研副校长（教研主任）"
+
+#: education/models.py:442
+msgid "In charge of research projects, teacher training"
+msgstr "管理教研的副校长（教研主任）"
+
+#: education/models.py:447
+msgid "Director of Information Center"
+msgstr "信息中心主任"
+
+#: education/models.py:451
+msgid "Director of the school's information center"
+msgstr "学校的信息中心主任"
+
+#: education/models.py:454
+msgid "Established Date"
+msgstr "建校时间"
+
+#: education/models.py:455
+msgid "Date when the school was founded"
+msgstr "学校创建时间"
+
+#: education/models.py:458
+msgid "Abolished Date"
+msgstr "被撤销的时间"
+
+#: education/models.py:461
+msgid "Date when the school was abolished, if applicable"
+msgstr "学校被撤销的时间（如果学校被撤销）"
+
+#: education/models.py:464
+msgid "Description"
+msgstr "简介"
+
+#: education/models.py:467
+msgid "Brief introduction of the school"
+msgstr "学校的简介"
+
+#: education/models.py:471
+msgid "Emblem"
+msgstr "校徽"
+
+#: education/models.py:475
+msgid "School emblem or badge image"
+msgstr "学校的校徽图片"
+
+#: education/models.py:479
+msgid "School Motto"
+msgstr "校风（教风）"
+
+#: education/models.py:483
+msgid "School motto or teaching philosophy"
+msgstr "学校的教育教学理念"
+
+#: education/models.py:486
+msgid "Learning Motto"
+msgstr "学风"
+
+#: education/models.py:490
+msgid "Learning motto or academic atmosphere"
+msgstr "学校的培养学生方向"
+
+#: education/models.py:494
+msgid "Superior Organization"
+msgstr "上级机构"
+
+#: education/models.py:498
+msgid "Higher-level school or education department"
+msgstr "上一级的学校组织或部门"
+
+#: education/models.py:511
+msgid "School"
+msgstr "学校"
+
+#: education/models.py:512
+msgid "Schools"
+msgstr "学校"
 
 #: education/templates/education/course/list.html:4
 msgid "Courses List"
@@ -2948,6 +3093,400 @@ msgstr "邮箱地址 （{email_address}） 已被删除"
 msgid "Failed to delete email."
 msgstr "无法删除电子邮件地址"
 
+#: fnschool/dbutils.py:16
+msgid "sql_SELECT"
+msgstr "查"
+
+#: fnschool/dbutils.py:17
+msgid "sql_FROM"
+msgstr "从"
+
+#: fnschool/dbutils.py:18
+msgid "sql_WHERE"
+msgstr "如果"
+
+#: fnschool/dbutils.py:19
+msgid "sql_AS"
+msgstr "作为"
+
+#: fnschool/dbutils.py:20
+msgid "sql_DISTINCT"
+msgstr "不重的"
+
+#: fnschool/dbutils.py:21
+msgid "sql_ALL"
+msgstr "全部的"
+
+#: fnschool/dbutils.py:22
+msgid "sql_LIMIT"
+msgstr "取前"
+
+#: fnschool/dbutils.py:23
+msgid "sql_OFFSET"
+msgstr "跳过"
+
+#: fnschool/dbutils.py:24
+msgid "sql_JOIN"
+msgstr "并入"
+
+#: fnschool/dbutils.py:25
+msgid "sql_LEFT"
+msgstr "左"
+
+#: fnschool/dbutils.py:26
+msgid "sql_RIGHT"
+msgstr "右"
+
+#: fnschool/dbutils.py:27
+msgid "sql_INNER"
+msgstr "内"
+
+#: fnschool/dbutils.py:28
+msgid "sql_OUTER"
+msgstr "都"
+
+#: fnschool/dbutils.py:29
+msgid "sql_ON"
+msgstr "按照"
+
+#: fnschool/dbutils.py:30
+msgid "sql_USING"
+msgstr "按列"
+
+#: fnschool/dbutils.py:31
+msgid "sql_AND"
+msgstr "并且"
+
+#: fnschool/dbutils.py:31
+#, fuzzy
+#| msgid "sql_AND"
+msgid "sql_AND_BETWEEN"
+msgstr "并且"
+
+#: fnschool/dbutils.py:32
+msgid "sql_OR"
+msgstr "或"
+
+#: fnschool/dbutils.py:33
+msgid "sql_NOT"
+msgstr "不"
+
+#: fnschool/dbutils.py:34
+msgid "sql_IN"
+msgstr "在"
+
+#: fnschool/dbutils.py:35
+msgid "sql_BETWEEN"
+msgstr ""
+
+#: fnschool/dbutils.py:36
+msgid "sql_LIKE"
+msgstr "像"
+
+#: fnschool/dbutils.py:37
+msgid "sql_IS"
+msgstr ""
+
+#: fnschool/dbutils.py:38
+msgid "sql_NULL"
+msgstr ""
+
+#: fnschool/dbutils.py:39
+msgid "sql_EXISTS"
+msgstr ""
+
+#: fnschool/dbutils.py:40
+msgid "sql_ANY"
+msgstr ""
+
+#: fnschool/dbutils.py:41
+msgid "sql_SOME"
+msgstr ""
+
+#: fnschool/dbutils.py:42
+msgid "sql_ORDER"
+msgstr ""
+
+#: fnschool/dbutils.py:43
+msgid "sql_BY"
+msgstr ""
+
+#: fnschool/dbutils.py:44
+msgid "sql_ASC"
+msgstr ""
+
+#: fnschool/dbutils.py:45
+msgid "sql_DESC"
+msgstr ""
+
+#: fnschool/dbutils.py:46
+msgid "sql_GROUP"
+msgstr ""
+
+#: fnschool/dbutils.py:47
+msgid "sql_HAVING"
+msgstr ""
+
+#: fnschool/dbutils.py:48
+msgid "sql_COUNT"
+msgstr ""
+
+#: fnschool/dbutils.py:49
+msgid "sql_SUM"
+msgstr ""
+
+#: fnschool/dbutils.py:50
+msgid "sql_AVG"
+msgstr ""
+
+#: fnschool/dbutils.py:51
+msgid "sql_MIN"
+msgstr ""
+
+#: fnschool/dbutils.py:52
+msgid "sql_MAX"
+msgstr ""
+
+#: fnschool/dbutils.py:53
+msgid "sql_UNION"
+msgstr ""
+
+#: fnschool/dbutils.py:54
+msgid "sql_INTERSECT"
+msgstr ""
+
+#: fnschool/dbutils.py:55
+msgid "sql_EXCEPT"
+msgstr ""
+
+#: fnschool/dbutils.py:56
+msgid "sql_INSERT"
+msgstr ""
+
+#: fnschool/dbutils.py:57
+msgid "sql_INTO"
+msgstr ""
+
+#: fnschool/dbutils.py:58
+msgid "sql_VALUES"
+msgstr ""
+
+#: fnschool/dbutils.py:59
+msgid "sql_UPDATE"
+msgstr ""
+
+#: fnschool/dbutils.py:60
+msgid "sql_SET"
+msgstr ""
+
+#: fnschool/dbutils.py:61
+msgid "sql_DELETE"
+msgstr ""
+
+#: fnschool/dbutils.py:62
+msgid "sql_CREATE"
+msgstr ""
+
+#: fnschool/dbutils.py:63
+msgid "sql_TABLE"
+msgstr ""
+
+#: fnschool/dbutils.py:64
+msgid "sql_ALTER"
+msgstr ""
+
+#: fnschool/dbutils.py:65
+msgid "sql_DROP"
+msgstr ""
+
+#: fnschool/dbutils.py:66
+msgid "sql_ADD"
+msgstr ""
+
+#: fnschool/dbutils.py:67
+msgid "sql_COLUMN"
+msgstr ""
+
+#: fnschool/dbutils.py:68
+msgid "sql_RENAME"
+msgstr ""
+
+#: fnschool/dbutils.py:69
+msgid "sql_INDEX"
+msgstr ""
+
+#: fnschool/dbutils.py:70
+msgid "sql_CONSTRAINT"
+msgstr ""
+
+#: fnschool/dbutils.py:71
+msgid "sql_PRIMARY"
+msgstr ""
+
+#: fnschool/dbutils.py:72
+msgid "sql_KEY"
+msgstr ""
+
+#: fnschool/dbutils.py:73
+msgid "sql_FOREIGN"
+msgstr ""
+
+#: fnschool/dbutils.py:74
+msgid "sql_REFERENCES"
+msgstr ""
+
+#: fnschool/dbutils.py:75
+msgid "sql_UNIQUE"
+msgstr ""
+
+#: fnschool/dbutils.py:76
+msgid "sql_CHECK"
+msgstr ""
+
+#: fnschool/dbutils.py:77
+msgid "sql_DEFAULT"
+msgstr ""
+
+#: fnschool/dbutils.py:78
+msgid "sql_CASCADE"
+msgstr ""
+
+#: fnschool/dbutils.py:79
+msgid "sql_INTEGER"
+msgstr ""
+
+#: fnschool/dbutils.py:80
+msgid "sql_TEXT"
+msgstr ""
+
+#: fnschool/dbutils.py:81
+msgid "sql_REAL"
+msgstr ""
+
+#: fnschool/dbutils.py:82
+msgid "sql_BLOB"
+msgstr ""
+
+#: fnschool/dbutils.py:83
+msgid "sql_NUMERIC"
+msgstr ""
+
+#: fnschool/dbutils.py:84
+msgid "sql_BOOLEAN"
+msgstr ""
+
+#: fnschool/dbutils.py:85
+msgid "sql_DATE"
+msgstr ""
+
+#: fnschool/dbutils.py:86
+msgid "sql_TIME"
+msgstr ""
+
+#: fnschool/dbutils.py:87
+msgid "sql_TIMESTAMP"
+msgstr ""
+
+#: fnschool/dbutils.py:88
+msgid "sql_VARCHAR"
+msgstr ""
+
+#: fnschool/dbutils.py:89
+msgid "sql_CHAR"
+msgstr ""
+
+#: fnschool/dbutils.py:90
+msgid "sql_DECIMAL"
+msgstr ""
+
+#: fnschool/dbutils.py:91
+msgid "sql_BEGIN"
+msgstr ""
+
+#: fnschool/dbutils.py:92
+msgid "sql_COMMIT"
+msgstr ""
+
+#: fnschool/dbutils.py:93
+msgid "sql_ROLLBACK"
+msgstr ""
+
+#: fnschool/dbutils.py:94
+msgid "sql_SAVEPOINT"
+msgstr ""
+
+#: fnschool/dbutils.py:95
+msgid "sql_TRANSACTION"
+msgstr ""
+
+#: fnschool/dbutils.py:96
+msgid "sql_CASE"
+msgstr ""
+
+#: fnschool/dbutils.py:97
+msgid "sql_WHEN"
+msgstr ""
+
+#: fnschool/dbutils.py:98
+msgid "sql_THEN"
+msgstr ""
+
+#: fnschool/dbutils.py:99
+msgid "sql_ELSE"
+msgstr ""
+
+#: fnschool/dbutils.py:100
+msgid "sql_END"
+msgstr ""
+
+#: fnschool/dbutils.py:101
+msgid "sql_CAST"
+msgstr ""
+
+#: fnschool/dbutils.py:102
+msgid "sql_COALESCE"
+msgstr ""
+
+#: fnschool/dbutils.py:103
+msgid "sql_IFNULL"
+msgstr ""
+
+#: fnschool/dbutils.py:104
+msgid "sql_NULLIF"
+msgstr ""
+
+#: fnschool/dbutils.py:105
+msgid "sql_WITH"
+msgstr ""
+
+#: fnschool/dbutils.py:106
+msgid "sql_RECURSIVE"
+msgstr ""
+
+#: fnschool/dbutils.py:107
+msgid "sql_REPLACE"
+msgstr ""
+
+#: fnschool/dbutils.py:108
+msgid "sql_TRIGGER"
+msgstr ""
+
+#: fnschool/dbutils.py:109
+msgid "sql_VIEW"
+msgstr ""
+
+#: fnschool/dbutils.py:110
+msgid "sql_TEMPORARY"
+msgstr ""
+
+#: fnschool/dbutils.py:111
+msgid "sql_AUTOINCREMENT"
+msgstr ""
+
+#: fnschool/dbutils.py:112
+msgid "sql_ROWID"
+msgstr ""
+
 #: fnschool/settings.py:149
 msgid "English"
 msgstr "英语"
@@ -3289,9 +3828,6 @@ msgstr "隐藏信息。"
 #~ msgid "Only verified and active emails can be set as primary."
 #~ msgstr "仅被验证且激活的邮件才能被设为主电子邮件。"
 
-#~ msgid "Create"
-#~ msgstr "新建"
-
 #, python-brace-format
 #~ msgid "{0}'s Profile"
 #~ msgstr "{0} 的信息"
@@ -3514,9 +4050,6 @@ msgstr "隐藏信息。"
 #~| msgid "Meal Type"
 #~ msgid "Meal Type 3"
 #~ msgstr "餐类"
-
-#~ msgid "Name"
-#~ msgstr "用户名"
 
 #, fuzzy
 #~| msgid "Name"

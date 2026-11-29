@@ -373,15 +373,6 @@ class School(models.Model):
         help_text=_("School name"),
     )
 
-    director_of_information_center = models.ForeignKey(
-        TeacherProfile,
-        on_delete=models.SET_NULL,
-        verbose_name=_("Director of Information Center"),
-        related_name="directed_info_center_school",
-        blank=True,
-        null=True,
-        help_text=_("Director of the school's information center"),
-    )
     principal = models.ForeignKey(
         TeacherProfile,
         on_delete=models.SET_NULL,
@@ -391,6 +382,16 @@ class School(models.Model):
         null=True,
         help_text=_("Headmaster / principal of the school"),
     )
+    party_secretary = models.ForeignKey(
+        TeacherProfile,
+        on_delete=models.SET_NULL,
+        verbose_name=_("Party Secretary"),
+        related_name="secretary_school",
+        blank=True,
+        null=True,
+        help_text=_("Party secretary of the school"),
+    )
+
     vice_principal_academics = models.ForeignKey(
         TeacherProfile,
         on_delete=models.SET_NULL,
@@ -440,7 +441,15 @@ class School(models.Model):
         null=True,
         help_text=_("In charge of research projects, teacher training"),
     )
-
+    director_of_information_center = models.ForeignKey(
+        TeacherProfile,
+        on_delete=models.SET_NULL,
+        verbose_name=_("Director of Information Center"),
+        related_name="directed_info_center_school",
+        blank=True,
+        null=True,
+        help_text=_("Director of the school's information center"),
+    )
     established_date = models.DateField(
         _("Established Date"),
         help_text=_("Date when the school was founded"),
