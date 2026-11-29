@@ -154,7 +154,7 @@ class TeacherLeaveListView(TeacherRequiredMixin, ListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        queryset = queryset.filter(user=self.request.user)
+        queryset = queryset.filter(teacher_profile__user=self.request.user)
         return queryset
 
     def get_paginate_by(self, queryset):
@@ -185,7 +185,7 @@ class CourseListView(TeacherRequiredMixin, ListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        queryset = queryset.filter(user=self.request.user)
+        queryset = queryset.filter(teacher_profile__user=self.request.user)
         return queryset
 
     def get_paginate_by(self, queryset):
