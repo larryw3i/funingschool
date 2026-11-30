@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 23:08+0800\n"
+"POT-Creation-Date: 2026-11-30 01:21+0800\n"
 "PO-Revision-Date: 2026-05-31 20:53+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -1414,479 +1414,479 @@ msgstr ""
 msgid "Daybook"
 msgstr ""
 
-#: education/models.py:27
+#: education/models.py:26
 msgid "Student ID"
 msgstr ""
 
-#: education/models.py:30
+#: education/models.py:29
 msgid "Unique student identification number"
 msgstr ""
 
-#: education/models.py:33 education/models.py:179
+#: education/models.py:32 education/models.py:178
 msgid "Grade"
 msgstr ""
 
-#: education/models.py:35
+#: education/models.py:34
 msgid "Grade level, e.g. 2024"
 msgstr ""
 
-#: education/models.py:38
+#: education/models.py:37
 msgid "Class"
 msgstr ""
 
-#: education/models.py:40
+#: education/models.py:39
 msgid "Class name, e.g. Class 3"
 msgstr ""
 
-#: education/models.py:44
+#: education/models.py:43
 msgid "Enrollment Date"
 msgstr ""
 
-#: education/models.py:47
+#: education/models.py:46
 msgid "Date of enrollment"
 msgstr ""
 
-#: education/models.py:51 education/models.py:154 education/models.py:282
-#: education/models.py:343 education/models.py:502
+#: education/models.py:50 education/models.py:153 education/models.py:281
+#: education/models.py:342 education/models.py:501
 msgid "Created At"
 msgstr ""
 
-#: education/models.py:55 education/models.py:158 education/models.py:286
-#: education/models.py:347 education/models.py:506
+#: education/models.py:54 education/models.py:157 education/models.py:285
+#: education/models.py:346 education/models.py:505
 msgid "Updated At"
 msgstr ""
 
-#: education/models.py:60
+#: education/models.py:59
 msgid "Student"
 msgstr ""
 
-#: education/models.py:61
+#: education/models.py:60
 #: education/templates/education/includes/_navigation.html:14
 msgid "Students"
 msgstr ""
 
-#: education/models.py:76
+#: education/models.py:75
 msgid "Teacher Certificate Number"
 msgstr ""
 
-#: education/models.py:80
+#: education/models.py:79
 msgid "Teacher qualification certificate number"
 msgstr ""
 
-#: education/models.py:83
+#: education/models.py:82
 msgid "Teacher Certificate Image"
 msgstr ""
 
-#: education/models.py:87
+#: education/models.py:86
 msgid "Upload teacher qualification certificate image"
 msgstr ""
 
-#: education/models.py:90
+#: education/models.py:89
 msgid "Graduation Date"
 msgstr ""
 
-#: education/models.py:93
+#: education/models.py:92
 msgid "Date of graduation"
 msgstr ""
 
-#: education/models.py:96
+#: education/models.py:95
 msgid "Graduated From"
 msgstr ""
 
-#: education/models.py:100
+#: education/models.py:99
 msgid "University or college graduated from"
 msgstr ""
 
-#: education/models.py:103
+#: education/models.py:102
 msgid "Degree Certificate Number"
 msgstr ""
 
-#: education/models.py:108
+#: education/models.py:107
 msgid "Degree certificate serial number"
 msgstr ""
 
-#: education/models.py:111
+#: education/models.py:110
 msgid "Degree Certificate Image"
 msgstr ""
 
-#: education/models.py:115
+#: education/models.py:114
 msgid "Upload degree certificate image"
 msgstr ""
 
-#: education/models.py:118
+#: education/models.py:117
 msgid "Graduation Certificate Number"
 msgstr ""
 
-#: education/models.py:123
+#: education/models.py:122
 msgid "Graduation certificate serial number"
 msgstr ""
 
-#: education/models.py:126
+#: education/models.py:125
 msgid "Graduation Certificate Image"
 msgstr ""
 
-#: education/models.py:130
+#: education/models.py:129
 msgid "Upload graduation certificate image"
 msgstr ""
 
-#: education/models.py:133
+#: education/models.py:132
 msgid "Major Category"
 msgstr ""
 
-#: education/models.py:137
+#: education/models.py:136
 msgid "Broad major category, e.g. Science, Engineering"
 msgstr ""
 
-#: education/models.py:140
+#: education/models.py:139
 msgid "Major Subcategory"
 msgstr ""
 
-#: education/models.py:144
+#: education/models.py:143
 msgid "Specific major, e.g. Computer Science"
 msgstr ""
 
-#: education/models.py:147
+#: education/models.py:146
 msgid "Employment Date"
 msgstr ""
 
-#: education/models.py:150
+#: education/models.py:149
 msgid "Date when the teacher was employed"
 msgstr ""
 
-#: education/models.py:163 education/models.py:174 education/models.py:242
-#: education/models.py:303
+#: education/models.py:162 education/models.py:173 education/models.py:241
+#: education/models.py:302
 msgid "Teacher"
 msgstr ""
 
-#: education/models.py:164
+#: education/models.py:163
 #: education/templates/education/includes/_navigation.html:10
 msgid "Teachers"
 msgstr ""
 
-#: education/models.py:176
+#: education/models.py:175
 msgid "Teacher who teaches this course"
 msgstr ""
 
-#: education/models.py:181
+#: education/models.py:180
 msgid "Target grade level, e.g. 2024"
 msgstr ""
 
-#: education/models.py:184
+#: education/models.py:183
 msgid "Subject"
 msgstr ""
 
-#: education/models.py:186
+#: education/models.py:185
 msgid "Subject name, e.g. Mathematics, Chinese"
 msgstr ""
 
-#: education/models.py:189
+#: education/models.py:188
 msgid "Topic"
 msgstr ""
 
-#: education/models.py:191
+#: education/models.py:190
 msgid "Lesson topic or title"
 msgstr ""
 
-#: education/models.py:194
+#: education/models.py:193
 msgid "Lesson Plan File"
 msgstr ""
 
-#: education/models.py:198
+#: education/models.py:197
 msgid "Upload lesson plan file (PDF, Word, etc.)"
 msgstr ""
 
-#: education/models.py:201
+#: education/models.py:200
 msgid "Presentation File"
 msgstr ""
 
-#: education/models.py:205
+#: education/models.py:204
 msgid "Upload presentation file (PPT, PDF, etc.)"
 msgstr ""
 
-#: education/models.py:208
+#: education/models.py:207
 msgid "Teaching Material File"
 msgstr ""
 
-#: education/models.py:212
+#: education/models.py:211
 msgid "Upload other teaching materials"
 msgstr ""
 
-#: education/models.py:216 fnprofile/models.py:214
+#: education/models.py:215 fnprofile/models.py:214
 msgid "Time of creating."
 msgstr ""
 
-#: education/models.py:220 fnprofile/models.py:218
+#: education/models.py:219 fnprofile/models.py:218
 msgid "Time of updating."
 msgstr ""
 
-#: education/models.py:224
+#: education/models.py:223
 msgid "Course"
 msgstr ""
 
-#: education/models.py:225
+#: education/models.py:224
 #: education/templates/education/includes/_navigation.html:22
 msgid "Courses"
 msgstr ""
 
-#: education/models.py:234
+#: education/models.py:233
 msgid "Pending"
 msgstr ""
 
-#: education/models.py:235
+#: education/models.py:234
 msgid "Approved"
 msgstr ""
 
-#: education/models.py:236
+#: education/models.py:235
 msgid "Rejected"
 msgstr ""
 
-#: education/models.py:244
+#: education/models.py:243
 msgid "Teacher requesting leave"
 msgstr ""
 
-#: education/models.py:247 education/models.py:315
+#: education/models.py:246 education/models.py:314
 msgid "Start Time"
 msgstr ""
 
-#: education/models.py:248
+#: education/models.py:247
 msgid "Leave start date and time"
 msgstr ""
 
-#: education/models.py:251 education/models.py:319
+#: education/models.py:250 education/models.py:318
 msgid "End Time"
 msgstr ""
 
-#: education/models.py:252
+#: education/models.py:251
 msgid "Leave end date and time"
 msgstr ""
 
-#: education/models.py:255
+#: education/models.py:254
 msgid "Reason"
 msgstr ""
 
-#: education/models.py:256
+#: education/models.py:255
 msgid "Reason for leave"
 msgstr ""
 
-#: education/models.py:261
+#: education/models.py:260
 msgid "Approver"
 msgstr ""
 
-#: education/models.py:265
+#: education/models.py:264
 msgid "Teacher who approves this leave"
 msgstr ""
 
-#: education/models.py:268
+#: education/models.py:267
 msgid "Status"
 msgstr ""
 
-#: education/models.py:272
+#: education/models.py:271
 msgid "Leave approval status"
 msgstr ""
 
-#: education/models.py:275 education/models.py:337
+#: education/models.py:274 education/models.py:336
 msgid "Remark"
 msgstr ""
 
-#: education/models.py:278 education/models.py:340
+#: education/models.py:277 education/models.py:339
 msgid "Additional remarks or notes"
 msgstr ""
 
-#: education/models.py:291
+#: education/models.py:290
 msgid "Teacher's Leave"
 msgstr ""
 
-#: education/models.py:292
+#: education/models.py:291
 #: education/templates/education/includes/_navigation.html:18
 msgid "Teachers' Leaves"
 msgstr ""
 
-#: education/models.py:305
+#: education/models.py:304
 msgid "Teacher participating in training"
 msgstr ""
 
-#: education/models.py:308
+#: education/models.py:307
 msgid "Training Notice File"
 msgstr ""
 
-#: education/models.py:312
+#: education/models.py:311
 msgid "Upload training notice file (PDF, Word, etc.)"
 msgstr ""
 
-#: education/models.py:316
+#: education/models.py:315
 msgid "Training start date and time"
 msgstr ""
 
-#: education/models.py:320
+#: education/models.py:319
 msgid "Training end date and time"
 msgstr ""
 
-#: education/models.py:323
+#: education/models.py:322
 msgid "Training Image"
 msgstr ""
 
-#: education/models.py:327
+#: education/models.py:326
 msgid "Upload training participation photo"
 msgstr ""
 
-#: education/models.py:330
+#: education/models.py:329
 msgid "Training Hours"
 msgstr ""
 
-#: education/models.py:334
+#: education/models.py:333
 msgid "Total training hours"
 msgstr ""
 
-#: education/models.py:352
+#: education/models.py:351
 msgid "Teacher Training"
 msgstr ""
 
-#: education/models.py:353
+#: education/models.py:352
 msgid "Teacher Trainings"
 msgstr ""
 
-#: education/models.py:365
+#: education/models.py:364
 msgid "Creator"
 msgstr ""
 
-#: education/models.py:367
+#: education/models.py:366
 msgid "Teacher who created this school record"
 msgstr ""
 
-#: education/models.py:371
+#: education/models.py:370
 msgid "Name"
 msgstr ""
 
-#: education/models.py:373
+#: education/models.py:372
 msgid "School name"
 msgstr ""
 
-#: education/models.py:379
+#: education/models.py:378
 msgid "Principal"
 msgstr ""
 
-#: education/models.py:383
+#: education/models.py:382
 msgid "Headmaster / principal of the school"
 msgstr ""
 
-#: education/models.py:388
+#: education/models.py:387
 msgid "Party Secretary"
 msgstr ""
 
-#: education/models.py:392
+#: education/models.py:391
 msgid "Party secretary of the school"
 msgstr ""
 
-#: education/models.py:398
+#: education/models.py:397
 msgid "Vice Principal of Academics"
 msgstr ""
 
-#: education/models.py:403
+#: education/models.py:402
 msgid "In charge of curriculum, teaching research, teaching quality"
 msgstr ""
 
-#: education/models.py:409
+#: education/models.py:408
 msgid "Vice Principal of Student Affairs"
 msgstr ""
 
-#: education/models.py:414
+#: education/models.py:413
 msgid ""
 "In charge of student moral education, discipline, class advisor management"
 msgstr ""
 
-#: education/models.py:420
+#: education/models.py:419
 msgid "Vice Principal of Logistics"
 msgstr ""
 
-#: education/models.py:424
+#: education/models.py:423
 msgid "In charge of cafeteria, dormitory, security, maintenance"
 msgstr ""
 
-#: education/models.py:429
+#: education/models.py:428
 msgid "Vice Principal of Administration"
 msgstr ""
 
-#: education/models.py:433
+#: education/models.py:432
 msgid "In charge of HR, office, archives, attendance"
 msgstr ""
 
-#: education/models.py:438
+#: education/models.py:437
 msgid "Vice Principal of Research"
 msgstr ""
 
-#: education/models.py:442
+#: education/models.py:441
 msgid "In charge of research projects, teacher training"
 msgstr ""
 
-#: education/models.py:447
+#: education/models.py:446
 msgid "Director of Information Center"
 msgstr ""
 
-#: education/models.py:451
+#: education/models.py:450
 msgid "Director of the school's information center"
 msgstr ""
 
-#: education/models.py:454
+#: education/models.py:453
 msgid "Established Date"
 msgstr ""
 
-#: education/models.py:455
+#: education/models.py:454
 msgid "Date when the school was founded"
 msgstr ""
 
-#: education/models.py:458
+#: education/models.py:457
 msgid "Abolished Date"
 msgstr ""
 
-#: education/models.py:461
+#: education/models.py:460
 msgid "Date when the school was abolished, if applicable"
 msgstr ""
 
-#: education/models.py:464
+#: education/models.py:463
 msgid "Description"
 msgstr ""
 
-#: education/models.py:467
+#: education/models.py:466
 msgid "Brief introduction of the school"
 msgstr ""
 
-#: education/models.py:471
+#: education/models.py:470
 msgid "Emblem"
 msgstr ""
 
-#: education/models.py:475
+#: education/models.py:474
 msgid "School emblem or badge image"
 msgstr ""
 
-#: education/models.py:479
+#: education/models.py:478
 msgid "School Motto"
 msgstr ""
 
-#: education/models.py:483
+#: education/models.py:482
 msgid "School motto or teaching philosophy"
 msgstr ""
 
-#: education/models.py:486
+#: education/models.py:485
 msgid "Learning Motto"
 msgstr ""
 
-#: education/models.py:490
+#: education/models.py:489
 msgid "Learning motto or academic atmosphere"
 msgstr ""
 
-#: education/models.py:494
+#: education/models.py:493
 msgid "Superior Organization"
 msgstr ""
 
-#: education/models.py:498
+#: education/models.py:497
 msgid "Higher-level school or education department"
 msgstr ""
 
-#: education/models.py:511
+#: education/models.py:510
 msgid "School"
 msgstr ""
 
-#: education/models.py:512
+#: education/models.py:511
 msgid "Schools"
 msgstr ""
 
@@ -1929,11 +1929,11 @@ msgstr ""
 msgid "Create Teacher Profile"
 msgstr ""
 
-#: education/views.py:78
+#: education/views.py:80
 msgid "Teacher profile saved successfully."
 msgstr ""
 
-#: education/views.py:115
+#: education/views.py:117
 msgid "Student profile saved successfully."
 msgstr ""
 
@@ -2927,395 +2927,423 @@ msgstr ""
 msgid "Failed to delete email."
 msgstr ""
 
-#: fnschool/dbutils.py:16
+#: fnschool/dbutils.py:22
 msgid "sql_SELECT"
 msgstr ""
 
-#: fnschool/dbutils.py:17
+#: fnschool/dbutils.py:23
 msgid "sql_FROM"
 msgstr ""
 
-#: fnschool/dbutils.py:18
-msgid "sql_WHERE"
-msgstr ""
-
-#: fnschool/dbutils.py:19
-msgid "sql_AS"
-msgstr ""
-
-#: fnschool/dbutils.py:20
-msgid "sql_DISTINCT"
-msgstr ""
-
-#: fnschool/dbutils.py:21
-msgid "sql_ALL"
-msgstr ""
-
-#: fnschool/dbutils.py:22
-msgid "sql_LIMIT"
-msgstr ""
-
 #: fnschool/dbutils.py:23
-msgid "sql_OFFSET"
+msgid "sql_FROM_DELETE"
 msgstr ""
 
 #: fnschool/dbutils.py:24
-msgid "sql_JOIN"
+msgid "sql_WHERE"
 msgstr ""
 
 #: fnschool/dbutils.py:25
-msgid "sql_LEFT"
+msgid "sql_AS"
 msgstr ""
 
 #: fnschool/dbutils.py:26
-msgid "sql_RIGHT"
+msgid "sql_DISTINCT"
 msgstr ""
 
 #: fnschool/dbutils.py:27
-msgid "sql_INNER"
+msgid "sql_ALL"
 msgstr ""
 
 #: fnschool/dbutils.py:28
-msgid "sql_OUTER"
+msgid "sql_LIMIT"
 msgstr ""
 
 #: fnschool/dbutils.py:29
-msgid "sql_ON"
+msgid "sql_OFFSET"
 msgstr ""
 
 #: fnschool/dbutils.py:30
-msgid "sql_USING"
+msgid "sql_JOIN"
 msgstr ""
 
 #: fnschool/dbutils.py:31
-msgid "sql_AND"
-msgstr ""
-
-#: fnschool/dbutils.py:31
-msgid "sql_AND_BETWEEN"
+msgid "sql_LEFT"
 msgstr ""
 
 #: fnschool/dbutils.py:32
-msgid "sql_OR"
+msgid "sql_RIGHT"
 msgstr ""
 
 #: fnschool/dbutils.py:33
-msgid "sql_NOT"
+msgid "sql_INNER"
 msgstr ""
 
 #: fnschool/dbutils.py:34
-msgid "sql_IN"
+msgid "sql_OUTER"
 msgstr ""
 
 #: fnschool/dbutils.py:35
-msgid "sql_BETWEEN"
+msgid "sql_ON"
 msgstr ""
 
 #: fnschool/dbutils.py:36
-msgid "sql_LIKE"
+msgid "sql_USING"
 msgstr ""
 
 #: fnschool/dbutils.py:37
-msgid "sql_IS"
+msgid "sql_AND"
+msgstr ""
+
+#: fnschool/dbutils.py:37
+msgid "sql_AND_BETWEEN"
 msgstr ""
 
 #: fnschool/dbutils.py:38
-msgid "sql_NULL"
+msgid "sql_OR"
 msgstr ""
 
 #: fnschool/dbutils.py:39
-msgid "sql_EXISTS"
+msgid "sql_NOT"
 msgstr ""
 
 #: fnschool/dbutils.py:40
-msgid "sql_ANY"
+msgid "sql_IN"
 msgstr ""
 
 #: fnschool/dbutils.py:41
-msgid "sql_SOME"
+msgid "sql_BETWEEN"
 msgstr ""
 
 #: fnschool/dbutils.py:42
-msgid "sql_ORDER"
+msgid "sql_LIKE"
 msgstr ""
 
 #: fnschool/dbutils.py:43
-msgid "sql_BY"
+msgid "sql_IS"
 msgstr ""
 
 #: fnschool/dbutils.py:44
-msgid "sql_ASC"
+msgid "sql_NULL"
 msgstr ""
 
 #: fnschool/dbutils.py:45
-msgid "sql_DESC"
+msgid "sql_EXISTS"
 msgstr ""
 
 #: fnschool/dbutils.py:46
-msgid "sql_GROUP"
+msgid "sql_ANY"
 msgstr ""
 
 #: fnschool/dbutils.py:47
-msgid "sql_HAVING"
+msgid "sql_SOME"
 msgstr ""
 
 #: fnschool/dbutils.py:48
-msgid "sql_COUNT"
+msgid "sql_ORDER"
 msgstr ""
 
 #: fnschool/dbutils.py:49
-msgid "sql_SUM"
+msgid "sql_BY"
 msgstr ""
 
 #: fnschool/dbutils.py:50
-msgid "sql_AVG"
+msgid "sql_ASC"
 msgstr ""
 
 #: fnschool/dbutils.py:51
-msgid "sql_MIN"
+msgid "sql_DESC"
 msgstr ""
 
 #: fnschool/dbutils.py:52
-msgid "sql_MAX"
+msgid "sql_GROUP"
 msgstr ""
 
 #: fnschool/dbutils.py:53
-msgid "sql_UNION"
+msgid "sql_HAVING"
 msgstr ""
 
 #: fnschool/dbutils.py:54
-msgid "sql_INTERSECT"
+msgid "sql_COUNT"
 msgstr ""
 
 #: fnschool/dbutils.py:55
-msgid "sql_EXCEPT"
+msgid "sql_SUM"
 msgstr ""
 
 #: fnschool/dbutils.py:56
-msgid "sql_INSERT"
+msgid "sql_AVG"
 msgstr ""
 
 #: fnschool/dbutils.py:57
-msgid "sql_INTO"
+msgid "sql_MIN"
 msgstr ""
 
 #: fnschool/dbutils.py:58
-msgid "sql_VALUES"
+msgid "sql_MAX"
 msgstr ""
 
 #: fnschool/dbutils.py:59
-msgid "sql_UPDATE"
+msgid "sql_UNION"
 msgstr ""
 
 #: fnschool/dbutils.py:60
-msgid "sql_SET"
+msgid "sql_INTERSECT"
 msgstr ""
 
 #: fnschool/dbutils.py:61
-msgid "sql_DELETE"
+msgid "sql_EXCEPT"
 msgstr ""
 
 #: fnschool/dbutils.py:62
-msgid "sql_CREATE"
+msgid "sql_INSERT"
 msgstr ""
 
 #: fnschool/dbutils.py:63
-msgid "sql_TABLE"
+msgid "sql_INTO"
 msgstr ""
 
 #: fnschool/dbutils.py:64
-msgid "sql_ALTER"
+msgid "sql_VALUES"
 msgstr ""
 
 #: fnschool/dbutils.py:65
-msgid "sql_DROP"
+msgid "sql_UPDATE"
 msgstr ""
 
 #: fnschool/dbutils.py:66
-msgid "sql_ADD"
+msgid "sql_SET"
 msgstr ""
 
 #: fnschool/dbutils.py:67
-msgid "sql_COLUMN"
+msgid "sql_DELETE"
 msgstr ""
 
 #: fnschool/dbutils.py:68
-msgid "sql_RENAME"
+msgid "sql_CREATE"
 msgstr ""
 
 #: fnschool/dbutils.py:69
-msgid "sql_INDEX"
+msgid "sql_TABLE"
 msgstr ""
 
 #: fnschool/dbutils.py:70
-msgid "sql_CONSTRAINT"
+msgid "sql_ALTER"
 msgstr ""
 
 #: fnschool/dbutils.py:71
-msgid "sql_PRIMARY"
+msgid "sql_DROP"
 msgstr ""
 
 #: fnschool/dbutils.py:72
-msgid "sql_KEY"
+msgid "sql_ADD"
 msgstr ""
 
 #: fnschool/dbutils.py:73
-msgid "sql_FOREIGN"
+msgid "sql_COLUMN"
 msgstr ""
 
 #: fnschool/dbutils.py:74
-msgid "sql_REFERENCES"
+msgid "sql_RENAME"
 msgstr ""
 
 #: fnschool/dbutils.py:75
-msgid "sql_UNIQUE"
+msgid "sql_INDEX"
 msgstr ""
 
-#: fnschool/dbutils.py:76
-msgid "sql_CHECK"
+#: fnschool/dbutils.py:76 fnschool/dbutils.py:82
+msgid "sql_FOREIGN"
 msgstr ""
 
 #: fnschool/dbutils.py:77
-msgid "sql_DEFAULT"
+msgid "sql_ADD_CONSTRAINT"
 msgstr ""
 
 #: fnschool/dbutils.py:78
-msgid "sql_CASCADE"
+msgid "sql_CONSTRAINT"
 msgstr ""
 
 #: fnschool/dbutils.py:79
-msgid "sql_INTEGER"
+msgid "sql_PRIMARY"
 msgstr ""
 
 #: fnschool/dbutils.py:80
-msgid "sql_TEXT"
+msgid "sql_PRIMARY_KEY"
 msgstr ""
 
 #: fnschool/dbutils.py:81
-msgid "sql_REAL"
-msgstr ""
-
-#: fnschool/dbutils.py:82
-msgid "sql_BLOB"
+msgid "sql_FOREIGN_KEY"
 msgstr ""
 
 #: fnschool/dbutils.py:83
-msgid "sql_NUMERIC"
+msgid "sql_KEY"
 msgstr ""
 
 #: fnschool/dbutils.py:84
-msgid "sql_BOOLEAN"
+msgid "sql_REFERENCES"
 msgstr ""
 
 #: fnschool/dbutils.py:85
-msgid "sql_DATE"
+msgid "sql_UNIQUE"
 msgstr ""
 
 #: fnschool/dbutils.py:86
-msgid "sql_TIME"
+msgid "sql_CHECK"
 msgstr ""
 
 #: fnschool/dbutils.py:87
-msgid "sql_TIMESTAMP"
+msgid "sql_DEFAULT"
 msgstr ""
 
 #: fnschool/dbutils.py:88
-msgid "sql_VARCHAR"
+msgid "sql_ON_DELETE_CASCADE"
 msgstr ""
 
 #: fnschool/dbutils.py:89
-msgid "sql_CHAR"
+msgid "sql_ON_UPDATE_CASCADE"
 msgstr ""
 
 #: fnschool/dbutils.py:90
-msgid "sql_DECIMAL"
+msgid "sql_CASCADE"
 msgstr ""
 
 #: fnschool/dbutils.py:91
-msgid "sql_BEGIN"
+msgid "sql_INTEGER"
 msgstr ""
 
 #: fnschool/dbutils.py:92
-msgid "sql_COMMIT"
+msgid "sql_TEXT"
 msgstr ""
 
 #: fnschool/dbutils.py:93
-msgid "sql_ROLLBACK"
+msgid "sql_REAL"
 msgstr ""
 
 #: fnschool/dbutils.py:94
-msgid "sql_SAVEPOINT"
+msgid "sql_BLOB"
 msgstr ""
 
 #: fnschool/dbutils.py:95
-msgid "sql_TRANSACTION"
+msgid "sql_NUMERIC"
 msgstr ""
 
 #: fnschool/dbutils.py:96
-msgid "sql_CASE"
+msgid "sql_BOOLEAN"
 msgstr ""
 
 #: fnschool/dbutils.py:97
-msgid "sql_WHEN"
+msgid "sql_DATE"
 msgstr ""
 
 #: fnschool/dbutils.py:98
-msgid "sql_THEN"
+msgid "sql_TIME"
 msgstr ""
 
 #: fnschool/dbutils.py:99
-msgid "sql_ELSE"
+msgid "sql_TIMESTAMP"
 msgstr ""
 
 #: fnschool/dbutils.py:100
-msgid "sql_END"
+msgid "sql_VARCHAR"
 msgstr ""
 
 #: fnschool/dbutils.py:101
-msgid "sql_CAST"
+msgid "sql_CHAR"
 msgstr ""
 
 #: fnschool/dbutils.py:102
-msgid "sql_COALESCE"
+msgid "sql_DECIMAL"
 msgstr ""
 
 #: fnschool/dbutils.py:103
-msgid "sql_IFNULL"
+msgid "sql_BEGIN"
 msgstr ""
 
 #: fnschool/dbutils.py:104
-msgid "sql_NULLIF"
+msgid "sql_COMMIT"
 msgstr ""
 
 #: fnschool/dbutils.py:105
-msgid "sql_WITH"
+msgid "sql_ROLLBACK_TO_SAVEPOINT"
 msgstr ""
 
 #: fnschool/dbutils.py:106
-msgid "sql_RECURSIVE"
+msgid "sql_ROLLBACK"
 msgstr ""
 
 #: fnschool/dbutils.py:107
-msgid "sql_REPLACE"
+msgid "sql_SAVEPOINT"
 msgstr ""
 
 #: fnschool/dbutils.py:108
-msgid "sql_TRIGGER"
+msgid "sql_TRANSACTION"
 msgstr ""
 
 #: fnschool/dbutils.py:109
-msgid "sql_VIEW"
+msgid "sql_CASE"
 msgstr ""
 
 #: fnschool/dbutils.py:110
-msgid "sql_TEMPORARY"
+msgid "sql_WHEN"
 msgstr ""
 
 #: fnschool/dbutils.py:111
-msgid "sql_AUTOINCREMENT"
+msgid "sql_THEN"
 msgstr ""
 
 #: fnschool/dbutils.py:112
+msgid "sql_ELSE"
+msgstr ""
+
+#: fnschool/dbutils.py:113
+msgid "sql_END"
+msgstr ""
+
+#: fnschool/dbutils.py:114
+msgid "sql_CAST"
+msgstr ""
+
+#: fnschool/dbutils.py:115
+msgid "sql_COALESCE"
+msgstr ""
+
+#: fnschool/dbutils.py:116
+msgid "sql_IFNULL"
+msgstr ""
+
+#: fnschool/dbutils.py:117
+msgid "sql_NULLIF"
+msgstr ""
+
+#: fnschool/dbutils.py:118
+msgid "sql_WITH"
+msgstr ""
+
+#: fnschool/dbutils.py:119
+msgid "sql_RECURSIVE"
+msgstr ""
+
+#: fnschool/dbutils.py:120
+msgid "sql_REPLACE"
+msgstr ""
+
+#: fnschool/dbutils.py:121
+msgid "sql_TRIGGER"
+msgstr ""
+
+#: fnschool/dbutils.py:122
+msgid "sql_VIEW"
+msgstr ""
+
+#: fnschool/dbutils.py:123
+msgid "sql_TEMPORARY"
+msgstr ""
+
+#: fnschool/dbutils.py:124
+msgid "sql_AUTOINCREMENT"
+msgstr ""
+
+#: fnschool/dbutils.py:125
 msgid "sql_ROWID"
 msgstr ""
 
