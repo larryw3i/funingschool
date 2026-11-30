@@ -184,7 +184,7 @@ def _get_verbose_to_field_dict(model: type[models.Model]) -> dict[str, str]:
     verbose_to_field_dict = {}
     for field in model._meta.get_fields():
         if hasattr(field, "verbose_name"):
-            verbose_name =  str(field.verbose_name).strip().upper()
+            verbose_name = str(field.verbose_name).strip().upper()
             if verbose_name in DANGEROUS_KEYWORDS:
                 continue
             key = verbose_name

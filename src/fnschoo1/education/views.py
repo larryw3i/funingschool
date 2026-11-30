@@ -55,7 +55,7 @@ from fnschool.views import (
 )
 
 from .forms import StudentProfileForm, TeacherProfileForm
-from .models import Course, StudentProfile, TeacherLeave, TeacherProfile
+from .models import Course, StudentProfile, TeacherLeave, TeacherProfile, School
 from .permissions import StudentRequiredMixin, TeacherRequiredMixin
 
 # Create your views here.
@@ -257,6 +257,7 @@ class SchoolListView(StudentRequiredMixin, ListView):
         page_size = int(search_params.get("page_size", self.paginate_by))
         self.paginate_by = page_size
         return self.paginate_by
+
 
 class StudentListView(StudentRequiredMixin, ListView):
     model = StudentProfile

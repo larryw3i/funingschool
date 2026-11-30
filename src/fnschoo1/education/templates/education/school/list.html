@@ -1,0 +1,8 @@
+{% extends "education/base/document.html" %}
+{% load crispy_forms_tags %}
+{% block title %}
+  {% trans "Courses List" %}
+{% endblock %}
+{% block content %}
+  {% include "includes/_paginator.html" %}
+{% endblock %}
