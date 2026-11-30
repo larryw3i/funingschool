@@ -4,5 +4,8 @@
   {% trans "Courses List" %}
 {% endblock %}
 {% block content %}
+  {% for field in fields %}
+  <h4>{{ field.name }} — {{ field.verbose_name }}</h4>
+  {% endfor %}
   {% include "includes/_paginator.html" %}
 {% endblock %}
