@@ -13,6 +13,9 @@ from .models import (
     TeacherTraining,
 )
 
+current_year = date.today().year
+year_range = list(range(current_year - 100, current_year + 1))
+
 
 class StudentProfileForm(forms.ModelForm):
     class Meta:
@@ -40,11 +43,9 @@ class TeacherProfileForm(forms.ModelForm):
             "user",
         ]:
             self.fields.pop(field_name)
+
         for field in self.fields.values():
             field.widget.attrs.update({"class": "form-control"})
-
-        current_year = date.today().year
-        year_range = list(range(current_year - 100, current_year + 1))
         for field_name in ["graduation_date", "employment_date"]:
             self.fields[field_name].widget = forms.SelectDateWidget(
                 years=year_range,
@@ -128,8 +129,9 @@ class SchoolCreateForm(forms.ModelForm):
         ]
         widgets = {
             "name": forms.TextInput(attrs={"class": "form-control"}),
-            "established_date": forms.DateInput(
-                attrs={"class": "form-control", "type": "date"}
+            "established_date": forms.SelectDateWidget(
+                years=year_range,
+                attrs={"style": "width: 33.33%; display: inline-block;"},
             ),
             "description": forms.Textarea(
                 attrs={"class": "form-control", "rows": 3}

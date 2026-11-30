@@ -30,14 +30,17 @@
       </div>
     </form>
   </div>
-  {% block extra_js %}
-    <script>
-      $(document).ready(function() {
-        $('#div_id_school').find('label[for="id_school"]').append(
-          '<a href="{% url "education:create_school" %}" target="education:edit_school" class="text-link">{% trans "Add School" %}</a>'
-        );
-      })
-    </script>
-  {% endblock %}
 
+{% endblock %}
+
+{% block extra_js %}
+  <script>
+    $(document).ready(function() {
+      $('#div_id_school').find('label[for="id_school"]').append(
+        '<a ' + 'href="{% url "education:create_school" %}" ' + 'target="education:edit_school" class="text-link">' +
+        '{% trans "(Add School)" %}' +
+        '</a>'
+      );
+    })
+  </script>
 {% endblock %}

@@ -54,7 +54,12 @@ from fnschool.views import (
     get_search_params_from_cookie,
 )
 
-from .forms import SchoolCreateForm, StudentProfileForm, TeacherProfileForm, TeacherLeaveCreateForm
+from .forms import (
+    SchoolCreateForm,
+    StudentProfileForm,
+    TeacherLeaveCreateForm,
+    TeacherProfileForm,
+)
 from .models import Course, School, StudentProfile, TeacherLeave, TeacherProfile
 from .permissions import StudentRequiredMixin, TeacherRequiredMixin
 
@@ -165,6 +170,7 @@ class TeacherLeaveListView(TeacherRequiredMixin, ListView):
         self.paginate_by = page_size
         return self.paginate_by
 
+
 class TeacherLeaveCreateView(TeacherRequiredMixin, CreateView):
     model = TeacherLeave
     form_class = TeacherLeaveCreateForm
@@ -179,6 +185,7 @@ class TeacherLeaveCreateView(TeacherRequiredMixin, CreateView):
         context = super().get_context_data(**kwargs)
         context["title"] = _("Request Leave")
         return context
+
 
 class CourseListView(TeacherRequiredMixin, ListView):
     model = Course
@@ -240,6 +247,11 @@ class TeacherListView(TeacherRequiredMixin, ListView):
         page_size = int(search_params.get("page_size", self.paginate_by))
         self.paginate_by = page_size
         return self.paginate_by
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["title"] = _("Teachers List")
+        return context
 
 
 class SchoolListView(StudentRequiredMixin, ListView):

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 10:12+0800\n"
-"PO-Revision-Date: 2026-11-30 10:12+0800\n"
+"POT-Creation-Date: 2026-11-30 19:56+0800\n"
+"PO-Revision-Date: 2026-11-30 19:57+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
 "Language: zh_Hans_CN\n"
@@ -220,36 +220,31 @@ msgstr "FNSCHOOL"
 #: canteen/templates/canteen/canteen_manager_profile/edit.html:4
 #: canteen/templates/canteen/category/list.html:4
 #: education/templates/education/course/edit.html:4
-#: education/templates/education/teacher_leave/edit.html:4
-#: education/templates/education/teacher_profile/list.html:4
 msgid "Category list"
 msgstr "食材大类列表"
 
 #: canteen/templates/canteen/canteen_manager_profile/edit.html:10
 #: education/templates/education/course/edit.html:10
-#: education/templates/education/teacher_leave/edit.html:10
 msgid "Create Canteen Manager Profile"
 msgstr "新建食堂管理员信息"
 
 #: canteen/templates/canteen/canteen_manager_profile/edit.html:12
 #: education/templates/education/course/edit.html:12
-#: education/templates/education/teacher_leave/edit.html:12
 msgid "Edit Canteen Manager Profile"
 msgstr "编辑食堂管理员信息"
 
 #: canteen/templates/canteen/canteen_manager_profile/edit.html:28
 #: education/templates/education/course/edit.html:28
 #: education/templates/education/student_profile/edit.html:31
-#: education/templates/education/teacher_leave/edit.html:28
-#: education/templates/education/teacher_profile/edit.html:31
+#: education/templates/education/teacher_leave/edit.html:12
+#: education/templates/education/teacher_profile/edit.html:23
 msgid "Submit"
 msgstr "提交"
 
 #: canteen/templates/canteen/canteen_manager_profile/edit.html:30
 #: education/templates/education/course/edit.html:30
 #: education/templates/education/student_profile/edit.html:33
-#: education/templates/education/teacher_leave/edit.html:30
-#: education/templates/education/teacher_profile/edit.html:33
+#: education/templates/education/teacher_profile/edit.html:25
 msgid "Save Changes"
 msgstr "保存更改"
 
@@ -265,9 +260,10 @@ msgstr "保存更改"
 #: canteen/templates/canteen/meal_type/delete.html:47
 #: canteen/templates/canteen/meal_type/update.html:21
 #: education/templates/education/course/edit.html:34
+#: education/templates/education/school/edit.html:12
 #: education/templates/education/student_profile/edit.html:37
-#: education/templates/education/teacher_leave/edit.html:34
-#: education/templates/education/teacher_profile/edit.html:37
+#: education/templates/education/teacher_leave/edit.html:14
+#: education/templates/education/teacher_profile/edit.html:29
 #: fnprofile/templates/fnprofile/fnemail/delete.html:36
 #: fnprofile/templates/fnprofile/fnemail/edit__content__.html:40
 #: fnprofile/templates/fnprofile/fnemail/new.html:15
@@ -289,6 +285,7 @@ msgstr "新建食材大类"
 #: canteen/templates/canteen/ingredient/update.html:19
 #: canteen/templates/canteen/meal_type/create.html:13
 #: canteen/templates/canteen/meal_type/update.html:19
+#: education/templates/education/school/edit.html:11
 #: fnprofile/templates/fnprofile/fnemail/new.html:13
 msgid "Save"
 msgstr "保存"
@@ -504,18 +501,23 @@ msgid ":"
 msgstr "："
 
 #: canteen/templates/canteen/includes/_navigation.html:6
+#: education/templates/education/includes/_navigation.html:6
+msgid "My Profile"
+msgstr "我的信息"
+
+#: canteen/templates/canteen/includes/_navigation.html:10
 msgid "Ingredients"
 msgstr "食材"
 
-#: canteen/templates/canteen/includes/_navigation.html:10
+#: canteen/templates/canteen/includes/_navigation.html:14
 msgid "Categories"
 msgstr "大类"
 
-#: canteen/templates/canteen/includes/_navigation.html:14
+#: canteen/templates/canteen/includes/_navigation.html:18
 msgid "Meal Types"
 msgstr "餐类"
 
-#: canteen/templates/canteen/includes/_navigation.html:18
+#: canteen/templates/canteen/includes/_navigation.html:22
 msgid "Consumptions"
 msgstr "出库"
 
@@ -1502,7 +1504,7 @@ msgstr "学籍号"
 msgid "Unique student identification number"
 msgstr "学生唯一学籍号"
 
-#: education/models.py:32 education/models.py:178
+#: education/models.py:32 education/models.py:186
 msgid "Grade"
 msgstr "年级"
 
@@ -1526,13 +1528,13 @@ msgstr "入学时间"
 msgid "Date of enrollment"
 msgstr "义务教育入学时间"
 
-#: education/models.py:50 education/models.py:153 education/models.py:281
-#: education/models.py:342 education/models.py:501
+#: education/models.py:50 education/models.py:161 education/models.py:289
+#: education/models.py:350 education/models.py:509
 msgid "Created At"
 msgstr "创建于"
 
-#: education/models.py:54 education/models.py:157 education/models.py:285
-#: education/models.py:346 education/models.py:505
+#: education/models.py:54 education/models.py:165 education/models.py:293
+#: education/models.py:354 education/models.py:513
 msgid "Updated At"
 msgstr "更新于"
 
@@ -1545,438 +1547,444 @@ msgstr "学生"
 msgid "Students"
 msgstr "学生"
 
-#: education/models.py:75
+#: education/models.py:76
+msgid "Affiliated School"
+msgstr "所属学校/部门"
+
+#: education/models.py:80
+msgid "The school this teacher belongs to"
+msgstr "教师的所属学校/部门"
+
+#: education/models.py:83
 msgid "Teacher Certificate Number"
 msgstr "教师资格证号"
 
-#: education/models.py:79
+#: education/models.py:87
 msgid "Teacher qualification certificate number"
 msgstr "教师资格证书编号"
 
-#: education/models.py:82
+#: education/models.py:90
 msgid "Teacher Certificate Image"
 msgstr "教师资格证书图片"
 
-#: education/models.py:86
+#: education/models.py:94
 msgid "Upload teacher qualification certificate image"
 msgstr "上传教师资格证书图片"
 
-#: education/models.py:89
+#: education/models.py:97
 msgid "Graduation Date"
 msgstr "毕业时间"
 
-#: education/models.py:92
+#: education/models.py:100
 msgid "Date of graduation"
 msgstr "教师毕业时间"
 
-#: education/models.py:95
+#: education/models.py:103
 msgid "Graduated From"
 msgstr "毕业于"
 
-#: education/models.py:99
+#: education/models.py:107
 msgid "University or college graduated from"
 msgstr "教师毕业时所就读的高校（学校）"
 
-#: education/models.py:102
+#: education/models.py:110
 msgid "Degree Certificate Number"
 msgstr "学位证书编号"
 
-#: education/models.py:107
+#: education/models.py:115
 msgid "Degree certificate serial number"
 msgstr "教师的学位证书编号"
 
-#: education/models.py:110
+#: education/models.py:118
 msgid "Degree Certificate Image"
 msgstr "学位证书图片"
 
-#: education/models.py:114
+#: education/models.py:122
 msgid "Upload degree certificate image"
 msgstr "上传学位证书图片"
 
-#: education/models.py:117
+#: education/models.py:125
 msgid "Graduation Certificate Number"
 msgstr "毕业证书编号"
 
-#: education/models.py:122
+#: education/models.py:130
 msgid "Graduation certificate serial number"
 msgstr "教师的毕业证书编号"
 
-#: education/models.py:125
+#: education/models.py:133
 msgid "Graduation Certificate Image"
 msgstr "毕业证书图片"
 
-#: education/models.py:129
+#: education/models.py:137
 msgid "Upload graduation certificate image"
 msgstr "上传毕业证书图片"
 
-#: education/models.py:132
+#: education/models.py:140
 msgid "Major Category"
 msgstr "专业大类"
 
-#: education/models.py:136
+#: education/models.py:144
 msgid "Broad major category, e.g. Science, Engineering"
 msgstr "专业大类，比如：教育学"
 
-#: education/models.py:139
+#: education/models.py:147
 msgid "Major Subcategory"
 msgstr "专业小类"
 
-#: education/models.py:143
+#: education/models.py:151
 msgid "Specific major, e.g. Computer Science"
 msgstr "专业小类，比如：小学教育"
 
-#: education/models.py:146
+#: education/models.py:154
 msgid "Employment Date"
 msgstr "入职时间"
 
-#: education/models.py:149
+#: education/models.py:157
 msgid "Date when the teacher was employed"
 msgstr "教师入职时间"
 
-#: education/models.py:162 education/models.py:173 education/models.py:241
-#: education/models.py:302
+#: education/models.py:170 education/models.py:181 education/models.py:249
+#: education/models.py:310
 msgid "Teacher"
 msgstr "教师"
 
-#: education/models.py:163
+#: education/models.py:171
 #: education/templates/education/includes/_navigation.html:10
 msgid "Teachers"
 msgstr "教师"
 
-#: education/models.py:175
+#: education/models.py:183
 msgid "Teacher who teaches this course"
 msgstr "授课教师"
 
-#: education/models.py:180
+#: education/models.py:188
 msgid "Target grade level, e.g. 2024"
 msgstr "年级"
 
-#: education/models.py:183
+#: education/models.py:191
 msgid "Subject"
 msgstr "学科"
 
-#: education/models.py:185
+#: education/models.py:193
 msgid "Subject name, e.g. Mathematics, Chinese"
 msgstr "学科名称，如：数学、语文"
 
-#: education/models.py:188
+#: education/models.py:196
 msgid "Topic"
 msgstr "课题"
 
-#: education/models.py:190
+#: education/models.py:198
 msgid "Lesson topic or title"
 msgstr "课题（课名）"
 
-#: education/models.py:193
+#: education/models.py:201
 msgid "Lesson Plan File"
 msgstr "课教学计划文件"
 
-#: education/models.py:197
+#: education/models.py:205
 msgid "Upload lesson plan file (PDF, Word, etc.)"
 msgstr "上传该课的教学计划文件（PDF、文档等）"
 
-#: education/models.py:200
+#: education/models.py:208
 msgid "Presentation File"
 msgstr "演示文稿文件"
 
-#: education/models.py:204
+#: education/models.py:212
 msgid "Upload presentation file (PPT, PDF, etc.)"
 msgstr "上传演示文稿文件（如：ODP 文件、PPT 文件、PDF 文件等）"
 
-#: education/models.py:207
+#: education/models.py:215
 msgid "Teaching Material File"
 msgstr "附加文件"
 
-#: education/models.py:211
+#: education/models.py:219
 msgid "Upload other teaching materials"
 msgstr "上传附加文件"
 
-#: education/models.py:215 fnprofile/models.py:214
+#: education/models.py:223 fnprofile/models.py:214
 msgid "Time of creating."
 msgstr "创建时间。"
 
-#: education/models.py:219 fnprofile/models.py:218
+#: education/models.py:227 fnprofile/models.py:218
 msgid "Time of updating."
 msgstr "更新时间。"
 
-#: education/models.py:223
+#: education/models.py:231
 msgid "Course"
 msgstr "课程"
 
-#: education/models.py:224
+#: education/models.py:232
 #: education/templates/education/includes/_navigation.html:22
 msgid "Courses"
 msgstr "课程"
 
-#: education/models.py:233
+#: education/models.py:241
 msgid "Pending"
 msgstr "待审批"
 
-#: education/models.py:234
+#: education/models.py:242
 msgid "Approved"
 msgstr "同意"
 
-#: education/models.py:235
+#: education/models.py:243
 msgid "Rejected"
 msgstr "拒绝"
 
-#: education/models.py:243
+#: education/models.py:251
 msgid "Teacher requesting leave"
 msgstr "请假教师"
 
-#: education/models.py:246 education/models.py:314
+#: education/models.py:254 education/models.py:322
 msgid "Start Time"
 msgstr "开始时间"
 
-#: education/models.py:247
+#: education/models.py:255
 msgid "Leave start date and time"
 msgstr "请假开始时间"
 
-#: education/models.py:250 education/models.py:318
+#: education/models.py:258 education/models.py:326
 msgid "End Time"
 msgstr "结束时间"
 
-#: education/models.py:251
+#: education/models.py:259
 msgid "Leave end date and time"
 msgstr "请假结束时间"
 
-#: education/models.py:254
+#: education/models.py:262
 msgid "Reason"
 msgstr "请假原因"
 
-#: education/models.py:255
+#: education/models.py:263
 msgid "Reason for leave"
 msgstr "教师请假原因"
 
-#: education/models.py:260
+#: education/models.py:268
 msgid "Approver"
 msgstr "审批人"
 
-#: education/models.py:264
+#: education/models.py:272
 msgid "Teacher who approves this leave"
 msgstr "审批教师"
 
-#: education/models.py:267
+#: education/models.py:275
 msgid "Status"
 msgstr "状态"
 
-#: education/models.py:271
+#: education/models.py:279
 msgid "Leave approval status"
 msgstr "审批状态"
 
-#: education/models.py:274 education/models.py:336
+#: education/models.py:282 education/models.py:344
 msgid "Remark"
 msgstr "备注"
 
-#: education/models.py:277 education/models.py:339
+#: education/models.py:285 education/models.py:347
 msgid "Additional remarks or notes"
 msgstr "审批备注"
 
-#: education/models.py:290
+#: education/models.py:298
 msgid "Teacher's Leave"
 msgstr "教师请假"
 
-#: education/models.py:291
+#: education/models.py:299
 #: education/templates/education/includes/_navigation.html:18
 msgid "Teachers' Leaves"
 msgstr "教师请假"
 
-#: education/models.py:304
+#: education/models.py:312
 msgid "Teacher participating in training"
 msgstr "教师培训"
 
-#: education/models.py:307
+#: education/models.py:315
 msgid "Training Notice File"
 msgstr "参训文件"
 
-#: education/models.py:311
+#: education/models.py:319
 msgid "Upload training notice file (PDF, Word, etc.)"
 msgstr "上传参训文件"
 
-#: education/models.py:315
+#: education/models.py:323
 msgid "Training start date and time"
 msgstr "培训开始时间"
 
-#: education/models.py:319
+#: education/models.py:327
 msgid "Training end date and time"
 msgstr "培训结束时间"
 
-#: education/models.py:322
+#: education/models.py:330
 msgid "Training Image"
 msgstr "参训图片"
 
-#: education/models.py:326
+#: education/models.py:334
 msgid "Upload training participation photo"
 msgstr "上传参训图片"
 
-#: education/models.py:329
+#: education/models.py:337
 msgid "Training Hours"
 msgstr "参训时长"
 
-#: education/models.py:333
+#: education/models.py:341
 msgid "Total training hours"
 msgstr "总参训时长"
 
-#: education/models.py:351
+#: education/models.py:359
 msgid "Teacher Training"
 msgstr "教师培训"
 
-#: education/models.py:352
+#: education/models.py:360
 msgid "Teacher Trainings"
 msgstr "教师培训"
 
-#: education/models.py:364
+#: education/models.py:372
 msgid "Creator"
 msgstr "创建该数据的教师"
 
-#: education/models.py:366
+#: education/models.py:374
 msgid "Teacher who created this school record"
 msgstr "创建该学校记录的教师"
 
-#: education/models.py:370
+#: education/models.py:378
 msgid "Name"
 msgstr "用户名"
 
-#: education/models.py:372
+#: education/models.py:380
 msgid "School name"
 msgstr "学校名称"
 
-#: education/models.py:378
+#: education/models.py:386
 msgid "Principal"
 msgstr "校长"
 
-#: education/models.py:382
+#: education/models.py:390
 msgid "Headmaster / principal of the school"
 msgstr "学校的校长"
 
-#: education/models.py:387
+#: education/models.py:395
 msgid "Party Secretary"
 msgstr "党委书记"
 
-#: education/models.py:391
+#: education/models.py:399
 msgid "Party secretary of the school"
 msgstr "学校的党委书记"
 
-#: education/models.py:397
+#: education/models.py:405
 msgid "Vice Principal of Academics"
 msgstr "教学副校长"
 
-#: education/models.py:402
+#: education/models.py:410
 msgid "In charge of curriculum, teaching research, teaching quality"
 msgstr "学校的教学副校长（教导主任）"
 
-#: education/models.py:408
+#: education/models.py:416
 msgid "Vice Principal of Student Affairs"
 msgstr "德育副校长"
 
-#: education/models.py:413
+#: education/models.py:421
 msgid ""
 "In charge of student moral education, discipline, class advisor management"
 msgstr "管理德育的副校长（德育主任）"
 
-#: education/models.py:419
+#: education/models.py:427
 msgid "Vice Principal of Logistics"
 msgstr "后勤副校长（总务主任）"
 
-#: education/models.py:423
+#: education/models.py:431
 msgid "In charge of cafeteria, dormitory, security, maintenance"
 msgstr "学校的后勤副校长（总务主任）"
 
-#: education/models.py:428
+#: education/models.py:436
 msgid "Vice Principal of Administration"
 msgstr "行政副校长（办公室主任）"
 
-#: education/models.py:432
+#: education/models.py:440
 msgid "In charge of HR, office, archives, attendance"
 msgstr "管理学校政务的副校长（办公室主任）"
 
-#: education/models.py:437
+#: education/models.py:445
 msgid "Vice Principal of Research"
 msgstr "教研副校长（教研主任）"
 
-#: education/models.py:441
+#: education/models.py:449
 msgid "In charge of research projects, teacher training"
 msgstr "管理教研的副校长（教研主任）"
 
-#: education/models.py:446
+#: education/models.py:454
 msgid "Director of Information Center"
 msgstr "信息中心主任"
 
-#: education/models.py:450
+#: education/models.py:458
 msgid "Director of the school's information center"
 msgstr "学校的信息中心主任"
 
-#: education/models.py:453
+#: education/models.py:461
 msgid "Established Date"
 msgstr "建校时间"
 
-#: education/models.py:454
+#: education/models.py:462
 msgid "Date when the school was founded"
 msgstr "学校创建时间"
 
-#: education/models.py:457
+#: education/models.py:465
 msgid "Abolished Date"
 msgstr "被撤销的时间"
 
-#: education/models.py:460
+#: education/models.py:468
 msgid "Date when the school was abolished, if applicable"
 msgstr "学校被撤销的时间（如果学校被撤销）"
 
-#: education/models.py:463
+#: education/models.py:471
 msgid "Description"
 msgstr "简介"
 
-#: education/models.py:466
+#: education/models.py:474
 msgid "Brief introduction of the school"
 msgstr "学校的简介"
 
-#: education/models.py:470
+#: education/models.py:478
 msgid "Emblem"
 msgstr "校徽"
 
-#: education/models.py:474
+#: education/models.py:482
 msgid "School emblem or badge image"
 msgstr "学校的校徽图片"
 
-#: education/models.py:478
+#: education/models.py:486
 msgid "School Motto"
 msgstr "校风（教风）"
 
-#: education/models.py:482
+#: education/models.py:490
 msgid "School motto or teaching philosophy"
 msgstr "学校的教育教学理念"
 
-#: education/models.py:485
+#: education/models.py:493
 msgid "Learning Motto"
 msgstr "学风"
 
-#: education/models.py:489
+#: education/models.py:497
 msgid "Learning motto or academic atmosphere"
 msgstr "学校的培养学生方向"
 
-#: education/models.py:493
+#: education/models.py:501
 msgid "Superior Organization"
 msgstr "上级机构"
 
-#: education/models.py:497
+#: education/models.py:505
 msgid "Higher-level school or education department"
 msgstr "上一级的学校组织或部门"
 
-#: education/models.py:510
+#: education/models.py:519
 msgid "School"
 msgstr "学校"
 
-#: education/models.py:511
+#: education/models.py:520
+#: education/templates/education/includes/_navigation.html:26
 msgid "Schools"
 msgstr "学校"
 
 #: education/templates/education/course/list.html:4
+#: education/templates/education/school/list.html:4
 msgid "Courses List"
 msgstr "课程列表"
-
-#: education/templates/education/includes/_navigation.html:6
-msgid "My Profile"
-msgstr "我的信息"
 
 #: education/templates/education/student_profile/edit.html:5
 msgid "New Student Profile"
@@ -1999,23 +2007,38 @@ msgstr "学生列表"
 msgid "Teachers' Leaves list"
 msgstr "教师请假列表"
 
+#: education/templates/education/teacher_leave/list.html:9
+msgid "New Leave Request"
+msgstr "新增"
+
 #: education/templates/education/teacher_profile/edit.html:5
 #: education/templates/education/teacher_profile/edit.html:7
-#: education/templates/education/teacher_profile/edit.html:16
 msgid "Edit Teacher Profile"
 msgstr "编辑教师信息"
 
-#: education/templates/education/teacher_profile/edit.html:14
-msgid "Create Teacher Profile"
-msgstr "新建教师信息"
+#: education/templates/education/teacher_profile/edit.html:41
+msgid "(Add School)"
+msgstr "（添加学校）"
 
-#: education/views.py:80
+#: education/views.py:85
 msgid "Teacher profile saved successfully."
 msgstr "教师信息保存成功。"
 
-#: education/views.py:117
+#: education/views.py:122
 msgid "Student profile saved successfully."
 msgstr "学生信息保存成功。"
+
+#: education/views.py:186
+msgid "Request Leave"
+msgstr "请假"
+
+#: education/views.py:253
+msgid "Teachers List"
+msgstr "教师列表"
+
+#: education/views.py:331
+msgid "Add a School"
+msgstr "添加一所学校"
 
 #: fnhome/templates/fnhome/home.html:5
 msgid "FNSCHOOL Home"
@@ -3720,6 +3743,9 @@ msgstr "注册"
 #: templates/includes/_header.html:136
 msgid "Hide messages."
 msgstr "隐藏信息。"
+
+#~ msgid "Create Teacher Profile"
+#~ msgstr "新建教师信息"
 
 #~ msgid "Residential province"
 #~ msgstr "省级行政单位"

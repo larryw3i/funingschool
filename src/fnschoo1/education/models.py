@@ -515,6 +515,7 @@ class School(models.Model):
     )
 
     class Meta:
+        ordering = ["updated_at"]
         verbose_name = _("School")
         verbose_name_plural = _("Schools")
 
