@@ -190,7 +190,9 @@ def _get_verbose_to_field_dict(model: type[models.Model]) -> dict[str, str]:
 
 
 def _add_spaces_to_dot(text: str) -> str:
-    result = re.sub(r"(?<=[^\s])\.(?=[^\s])", " . ", text)
+    result = re.sub(
+        r"(?<=[^\s\d])\.(?=[^\s])|(?<=[^\s])\.(?=[^\s\d])", " . ", text
+    )
     result = re.sub(r" +", " ", result)
     return result.strip()
 
