@@ -20,6 +20,7 @@ def get_model_fields(model):
         if hasattr(f, "verbose_name") and f.verbose_name
     ]
     model_fields.append({"name": "", "verbose_name": ""})
+
     return model_fields
 
 

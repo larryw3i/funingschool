@@ -7,9 +7,11 @@ from django.core.validators import MinValueValidator
 from django.db import models
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
+from .modelutils import get_model_fields
 
-q_quote_trans = [_("q_'"), _('q_"'), _("q_'0"), _('q_"0'), _("q_'1"), _('q_"1')]
+q_quote_trans = ["'",'"']+str(_("q_'")).split()
 
+q_quote_trans = [str(t) for t in q_quote_trans]
 
 def get_q_trans():
     q_tran_values = {
@@ -107,9 +109,11 @@ def get_q_trans():
             _("q_or"),
         ],
         "(": [
+                "(",
             _("q_("),
         ],
         ")": [
+                ")",
             _("q_)"),
         ],
         "'": q_quote_trans,
@@ -168,9 +172,10 @@ class QLexer:
 
 class QParser:
 
-    def __init__(self, tokens: list):
+    def __init__(self, tokens, model=None):
         self.tokens = tokens
         self.pos = 0
+        self.fields = get_model_fields(model) if model else None
         self.error = None
 
     def peek(self) -> Optional[Tuple[str, str]]:
@@ -266,6 +271,12 @@ class QParser:
             if self.error:
                 return None
             field_expr = field_token[1].rstrip("=")
+            if self.fields:
+                for field in self.fields:
+                    if str(field['verbose_name']) in field_expr:
+                        field_expr = field_expr.replace(
+                            str(field['verbose_name']), str(field['name'])
+                        )
 
             value_token = self.consume("VALUE")
             if self.error:
@@ -298,7 +309,7 @@ class QParser:
         return None
 
 
-def parse_q(query_string: str) -> Tuple[Optional[Q], Optional[str]]:
+def parse_q(query_string, model=None):
     if not query_string or not query_string.strip():
         return Q(), None
 
@@ -313,13 +324,14 @@ def parse_q(query_string: str) -> Tuple[Optional[Q], Optional[str]]:
             if quote_count % 2 == 0:
                 split_query_string = query_string[_last_index:i]
                 for tran, original in q_trans.items():
+                    tran = str(tran)
                     split_query_string = split_query_string.replace(
                         tran, original
                     )
                 _query_string += split_query_string
                 _last_index = i + 1
             else:
-                _query_string += query_string[_last_index : i + 1]
+                _query_string += '"' + query_string[_last_index:i] + '"'
                 _last_index = i + 1
 
             quote_count += 1
@@ -331,7 +343,7 @@ def parse_q(query_string: str) -> Tuple[Optional[Q], Optional[str]]:
     if lexer.error:
         return None, lexer.error
 
-    parser = QParser(lexer.tokens)
+    parser = QParser(lexer.tokens, model)
     q = parser.parse()
     if parser.error:
         return None, parser.error

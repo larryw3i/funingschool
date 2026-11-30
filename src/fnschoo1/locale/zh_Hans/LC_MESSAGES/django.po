@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 19:56+0800\n"
-"PO-Revision-Date: 2026-11-30 19:57+0800\n"
+"POT-Creation-Date: 2026-12-01 02:36+0800\n"
+"PO-Revision-Date: 2026-12-01 02:37+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
 "Language: zh_Hans_CN\n"
@@ -2020,23 +2020,23 @@ msgstr "编辑教师信息"
 msgid "(Add School)"
 msgstr "（添加学校）"
 
-#: education/views.py:85
+#: education/views.py:87
 msgid "Teacher profile saved successfully."
 msgstr "教师信息保存成功。"
 
-#: education/views.py:122
+#: education/views.py:124
 msgid "Student profile saved successfully."
 msgstr "学生信息保存成功。"
 
-#: education/views.py:186
+#: education/views.py:188
 msgid "Request Leave"
 msgstr "请假"
 
-#: education/views.py:253
+#: education/views.py:255
 msgid "Teachers List"
 msgstr "教师列表"
 
-#: education/views.py:331
+#: education/views.py:270 education/views.py:306
 msgid "Add a School"
 msgstr "添加一所学校"
 
@@ -3116,513 +3116,164 @@ msgstr "邮箱地址 （{email_address}） 已被删除"
 msgid "Failed to delete email."
 msgstr "无法删除电子邮件地址"
 
-#: fnschool/dbutils.py:22
-msgid "sql_SELECT"
-msgstr "找"
+#: fnschool/queryutils.py:12
+msgid "q_'"
+msgstr "' \" ‘ ’ “ ”"
 
-#: fnschool/dbutils.py:23
-msgid "sql_FROM"
-msgstr "从"
-
-#: fnschool/dbutils.py:23
-msgid "sql_FROM_DELETE"
-msgstr "自"
-
-#: fnschool/dbutils.py:24
-msgid "sql_WHERE"
-msgstr "如果"
-
-#: fnschool/dbutils.py:25
-msgid "sql_AS"
-msgstr "作为"
-
-#: fnschool/dbutils.py:26
-msgid "sql_DISTINCT"
-msgstr "不重的"
-
-#: fnschool/dbutils.py:27
-msgid "sql_ALL"
-msgstr "全部的"
-
-#: fnschool/dbutils.py:28
-msgid "sql_LIMIT"
-msgstr "取前"
-
-#: fnschool/dbutils.py:29
-msgid "sql_OFFSET"
-msgstr "跳过"
-
-#: fnschool/dbutils.py:30
-msgid "sql_JOIN"
-msgstr "并入"
-
-#: fnschool/dbutils.py:31
-msgid "sql_LEFT"
-msgstr "左"
-
-#: fnschool/dbutils.py:32
-msgid "sql_RIGHT"
-msgstr "右"
-
-#: fnschool/dbutils.py:33
-msgid "sql_INNER"
-msgstr "内"
-
-#: fnschool/dbutils.py:34
-msgid "sql_OUTER"
-msgstr "都"
-
-#: fnschool/dbutils.py:35
-msgid "sql_ON"
-msgstr "按照"
-
-#: fnschool/dbutils.py:36
-msgid "sql_USING"
-msgstr "按列"
-
-#: fnschool/dbutils.py:37
-msgid "sql_AND"
-msgstr "并且"
-
-#: fnschool/dbutils.py:37
-msgid "sql_AND_BETWEEN"
-msgstr "到"
-
-#: fnschool/dbutils.py:38
-msgid "sql_OR"
-msgstr "或"
-
-#: fnschool/dbutils.py:39
-msgid "sql_NOT"
-msgstr "不"
-
-#: fnschool/dbutils.py:40
-msgid "sql_IN"
-msgstr "在"
-
-#: fnschool/dbutils.py:41
-msgid "sql_BETWEEN"
-msgstr "介于"
-
-#: fnschool/dbutils.py:42
-msgid "sql_LIKE"
-msgstr "像"
-
-#: fnschool/dbutils.py:43
-msgid "sql_IS"
+#: fnschool/queryutils.py:19
+msgid "q__exact"
 msgstr "是"
 
-#: fnschool/dbutils.py:44
-msgid "sql_NULL"
-msgstr "空"
-
-#: fnschool/dbutils.py:45
-msgid "sql_EXISTS"
-msgstr "存在"
-
-#: fnschool/dbutils.py:46
-msgid "sql_ANY"
-msgstr "任意"
-
-#: fnschool/dbutils.py:47
-msgid "sql_SOME"
-msgstr "任何"
-
-#: fnschool/dbutils.py:48
-msgid "sql_ORDER"
-msgstr "排序"
-
-#: fnschool/dbutils.py:49
-msgid "sql_BY"
-msgstr "按"
-
-#: fnschool/dbutils.py:50
-msgid "sql_ASC"
-msgstr "的升序"
-
-#: fnschool/dbutils.py:51
-msgid "sql_DESC"
-msgstr "的降序"
-
-#: fnschool/dbutils.py:52
-msgid "sql_GROUP"
-msgstr "分组"
-
-#: fnschool/dbutils.py:53
-msgid "sql_HAVING"
-msgstr "仅留"
-
-#: fnschool/dbutils.py:54
-msgid "sql_COUNT"
-msgstr "个数"
-
-#: fnschool/dbutils.py:55
-msgid "sql_SUM"
-msgstr "总和"
-
-#: fnschool/dbutils.py:56
-msgid "sql_AVG"
-msgstr "均值"
-
-#: fnschool/dbutils.py:57
-msgid "sql_MIN"
-msgstr "最小"
-
-#: fnschool/dbutils.py:58
-msgid "sql_MAX"
-msgstr "最大"
-
-#: fnschool/dbutils.py:59
-msgid "sql_UNION"
-msgstr "合并于"
-
-#: fnschool/dbutils.py:60
-msgid "sql_INTERSECT"
-msgstr "相同于"
-
-#: fnschool/dbutils.py:61
-msgid "sql_EXCEPT"
-msgstr "不同于"
-
-#: fnschool/dbutils.py:62
-msgid "sql_INSERT"
-msgstr "插入"
-
-#: fnschool/dbutils.py:63
-msgid "sql_INTO"
-msgstr "到"
-
-#: fnschool/dbutils.py:64
-msgid "sql_VALUES"
-msgstr "用"
-
-#: fnschool/dbutils.py:65
-msgid "sql_UPDATE"
-msgstr "更新"
-
-#: fnschool/dbutils.py:66
-msgid "sql_SET"
-msgstr "使"
-
-#: fnschool/dbutils.py:67
-msgid "sql_DELETE"
-msgstr "删除"
-
-#: fnschool/dbutils.py:68
-msgid "sql_CREATE"
-msgstr "新建"
-
-#: fnschool/dbutils.py:69
-msgid "sql_TABLE"
-msgstr "表"
-
-#: fnschool/dbutils.py:70
-msgid "sql_ALTER"
-msgstr "更改"
-
-#: fnschool/dbutils.py:71
-msgid "sql_DROP"
-msgstr "移除"
-
-#: fnschool/dbutils.py:72
-msgid "sql_ADD"
-msgstr "新增"
-
-#: fnschool/dbutils.py:73
-msgid "sql_COLUMN"
-msgstr "列"
-
-#: fnschool/dbutils.py:74
-msgid "sql_RENAME"
-msgstr "重命名"
-
-#: fnschool/dbutils.py:75
-msgid "sql_INDEX"
-msgstr "索引"
-
-#: fnschool/dbutils.py:76 fnschool/dbutils.py:82
-msgid "sql_FOREIGN"
-msgstr "外"
-
-#: fnschool/dbutils.py:77
-msgid "sql_ADD_CONSTRAINT"
-msgstr "加约束"
-
-#: fnschool/dbutils.py:78
-msgid "sql_CONSTRAINT"
-msgstr "约束"
-
-#: fnschool/dbutils.py:79
-msgid "sql_PRIMARY"
-msgstr "主"
-
-#: fnschool/dbutils.py:80
-msgid "sql_PRIMARY_KEY"
-msgstr "主键"
-
-#: fnschool/dbutils.py:81
-msgid "sql_FOREIGN_KEY"
-msgstr "外键"
-
-#: fnschool/dbutils.py:83
-msgid "sql_KEY"
-msgstr "键"
-
-#: fnschool/dbutils.py:84
-msgid "sql_REFERENCES"
-msgstr "源自"
-
-#: fnschool/dbutils.py:85
-msgid "sql_UNIQUE"
-msgstr "不重"
-
-#: fnschool/dbutils.py:86
-msgid "sql_CHECK"
-msgstr "只允许"
-
-#: fnschool/dbutils.py:87
-msgid "sql_DEFAULT"
-msgstr "默认为"
-
-#: fnschool/dbutils.py:88
-msgid "sql_ON_DELETE_CASCADE"
-msgstr "自动删除"
-
-#: fnschool/dbutils.py:89
-msgid "sql_ON_UPDATE_CASCADE"
-msgstr "自动更新"
-
-#: fnschool/dbutils.py:90
-msgid "sql_CASCADE"
-msgstr "自动"
-
-#: fnschool/dbutils.py:91
-msgid "sql_INTEGER"
-msgstr "整数"
-
-#: fnschool/dbutils.py:92
-msgid "sql_TEXT"
-msgstr "文本"
-
-#: fnschool/dbutils.py:93
-msgid "sql_REAL"
-msgstr "实数"
-
-#: fnschool/dbutils.py:94
-msgid "sql_BLOB"
-msgstr "文件"
-
-#: fnschool/dbutils.py:95
-msgid "sql_NUMERIC"
-msgstr "高精数"
-
-#: fnschool/dbutils.py:96
-msgid "sql_BOOLEAN"
-msgstr "布尔"
-
-#: fnschool/dbutils.py:97
-msgid "sql_DATE"
-msgstr "日期"
-
-#: fnschool/dbutils.py:98
-msgid "sql_TIME"
-msgstr "时间"
-
-#: fnschool/dbutils.py:99
-msgid "sql_TIMESTAMP"
-msgstr "时间戳"
-
-#: fnschool/dbutils.py:100
-msgid "sql_VARCHAR"
-msgstr "变字符"
-
-#: fnschool/dbutils.py:101
-msgid "sql_CHAR"
-msgstr "定字符"
-
-#: fnschool/dbutils.py:102
-msgid "sql_DECIMAL"
-msgstr "高精数"
-
-#: fnschool/dbutils.py:103
-msgid "sql_BEGIN"
-msgstr "开启"
-
-#: fnschool/dbutils.py:104
-msgid "sql_COMMIT"
-msgstr "提交"
-
-#: fnschool/dbutils.py:105
-msgid "sql_ROLLBACK_TO_SAVEPOINT"
-msgstr "回滚到"
-
-#: fnschool/dbutils.py:106
-msgid "sql_ROLLBACK"
-msgstr "撤销"
-
-#: fnschool/dbutils.py:107
-msgid "sql_SAVEPOINT"
-msgstr "回滚点"
-
-#: fnschool/dbutils.py:108
-msgid "sql_TRANSACTION"
-msgstr "事务"
-
-#: fnschool/dbutils.py:109
-msgid "sql_CASE"
-msgstr "判断"
-
-#: fnschool/dbutils.py:110
-msgid "sql_WHEN"
-msgstr "若"
-
-#: fnschool/dbutils.py:111
-msgid "sql_THEN"
-msgstr "则"
-
-#: fnschool/dbutils.py:112
-msgid "sql_ELSE"
-msgstr "其余"
-
-#: fnschool/dbutils.py:113
-msgid "sql_END"
-msgstr "结果"
-
-#: fnschool/dbutils.py:114
-msgid "sql_CAST"
-msgstr "变"
-
-#: fnschool/dbutils.py:115
-msgid "sql_COALESCE"
-msgstr "取非空值"
-
-#: fnschool/dbutils.py:116
-msgid "sql_IFNULL"
-msgstr "取值"
-
-#: fnschool/dbutils.py:117
-msgid "sql_NULLIF"
-msgstr "取等空"
-
-#: fnschool/dbutils.py:118
-msgid "sql_WITH"
-msgstr "让"
-
-#: fnschool/dbutils.py:119
-msgid "sql_RECURSIVE"
-msgstr "递归的"
-
-#: fnschool/dbutils.py:120
-msgid "sql_REPLACE"
-msgstr "替换"
-
-#: fnschool/dbutils.py:121
-msgid "sql_TRIGGER"
-msgstr "触发器"
-
-#: fnschool/dbutils.py:122
-msgid "sql_VIEW"
-msgstr "视图"
-
-#: fnschool/dbutils.py:123
-msgid "sql_TEMPORARY"
-msgstr "临时"
-
-#: fnschool/dbutils.py:124
-msgid "sql_AUTOINCREMENT"
-msgstr "自增"
-
-#: fnschool/dbutils.py:125
-msgid "sql_ROWID"
-msgstr "行号"
-
-#: fnschool/dbutils.py:126
-msgid "sql_PLUS"
-msgstr "+"
-
-#: fnschool/dbutils.py:127
-msgid "sql_MINUS"
-msgstr "-"
-
-#: fnschool/dbutils.py:128
-msgid "sql_MUL"
-msgstr "*"
-
-#: fnschool/dbutils.py:129
-msgid "sql_DIV"
-msgstr "/"
-
-#: fnschool/dbutils.py:130
-msgid "sql_EQ"
-msgstr "="
-
-#: fnschool/dbutils.py:131
-msgid "sql_LT"
-msgstr "<"
-
-#: fnschool/dbutils.py:132
-msgid "sql_GT"
-msgstr ">"
-
-#: fnschool/dbutils.py:133
-msgid "sql_LE"
-msgstr "<="
-
-#: fnschool/dbutils.py:134
-msgid "sql_GE"
-msgstr ">="
-
-#: fnschool/dbutils.py:135
-msgid "sql_NE"
-msgstr "!="
-
-#: fnschool/dbutils.py:136
-msgid "sql_NE_ALT"
-msgstr "<>"
-
-#: fnschool/dbutils.py:137
-msgid "sql_MOD"
-msgstr "除余"
-
-#: fnschool/dbutils.py:138
-msgid "sql_LPAREN"
-msgstr "("
-
-#: fnschool/dbutils.py:138
-msgid "sql_LPAREN_00"
+#: fnschool/queryutils.py:22
+msgid "q__iexact"
+msgstr "为"
+
+#: fnschool/queryutils.py:25
+msgid "q__contains"
+msgstr "有"
+
+#: fnschool/queryutils.py:28
+msgid "q__icontains"
+msgstr "含"
+
+#: fnschool/queryutils.py:31
+msgid "q__startswith"
+msgstr "的开头是"
+
+#: fnschool/queryutils.py:34
+msgid "q__istartswith"
+msgstr "的开头为"
+
+#: fnschool/queryutils.py:37
+msgid "q__endswith"
+msgstr "的结尾是"
+
+#: fnschool/queryutils.py:40
+msgid "q__iendswith"
+msgstr "的结尾为"
+
+#: fnschool/queryutils.py:43
+msgid "q__regex"
+msgstr "的模式是"
+
+#: fnschool/queryutils.py:46
+msgid "q__iregex"
+msgstr "的大模式是"
+
+#: fnschool/queryutils.py:49
+msgid "q__gt"
+msgstr "大于"
+
+#: fnschool/queryutils.py:52
+msgid "q__gte"
+msgstr "大于等于"
+
+#: fnschool/queryutils.py:55
+msgid "q__lt"
+msgstr "小于"
+
+#: fnschool/queryutils.py:58
+msgid "q__lte"
+msgstr "小于等于"
+
+#: fnschool/queryutils.py:61
+msgid "q__range"
+msgstr "的范围是"
+
+#: fnschool/queryutils.py:64
+msgid "q__in"
+msgstr "在"
+
+#: fnschool/queryutils.py:67
+msgid "q__date"
+msgstr "的日期"
+
+#: fnschool/queryutils.py:70
+msgid "q__year"
+msgstr "的年"
+
+#: fnschool/queryutils.py:73
+msgid "q__month"
+msgstr "的月"
+
+#: fnschool/queryutils.py:76
+msgid "q__day"
+msgstr "的日"
+
+#: fnschool/queryutils.py:79
+msgid "q__week"
+msgstr "的年周"
+
+#: fnschool/queryutils.py:82
+msgid "q__week_day"
+msgstr "的星期"
+
+#: fnschool/queryutils.py:85
+msgid "q__quarter"
+msgstr "的季节"
+
+#: fnschool/queryutils.py:88
+msgid "q__time"
+msgstr "的时间"
+
+#: fnschool/queryutils.py:91
+msgid "q__hour"
+msgstr "的时"
+
+#: fnschool/queryutils.py:94
+msgid "q__minute"
+msgstr "的分"
+
+#: fnschool/queryutils.py:97
+msgid "q__second"
+msgstr "的秒"
+
+#: fnschool/queryutils.py:100
+msgid "q__isnull"
+msgstr "为空"
+
+#: fnschool/queryutils.py:103
+msgid "q_not"
+msgstr "不"
+
+#: fnschool/queryutils.py:106
+msgid "q_and"
+msgstr "且"
+
+#: fnschool/queryutils.py:109
+msgid "q_or"
+msgstr "或"
+
+#: fnschool/queryutils.py:113
+msgid "q_("
 msgstr "（"
 
-#: fnschool/dbutils.py:139
-msgid "sql_RPAREN"
-msgstr ")"
-
-#: fnschool/dbutils.py:139
-msgid "sql_RPAREN_00"
+#: fnschool/queryutils.py:117
+msgid "q_)"
 msgstr "）"
 
-#: fnschool/dbutils.py:140
-msgid "sql_COMMA"
-msgstr ","
+#: fnschool/queryutils.py:168
+#, python-brace-format
+msgid "Encountering characters that cannot be matched, position {0}:{1}"
+msgstr "遇到无法匹配的字符，位置 {0}：{1}"
 
-#: fnschool/dbutils.py:140
-msgid "sql_COMMA_00"
-msgstr "，"
+#: fnschool/queryutils.py:189 fnschool/queryutils.py:256
+msgid "The expression ended unexpectedly."
+msgstr "表达式异常结束。"
 
-#: fnschool/dbutils.py:141
-msgid "sql_SEMICOLON"
-msgstr ";"
+#: fnschool/queryutils.py:193
+#, python-brace-format
+msgid "Expected expression type is {0}, but {1} ({2}) got."
+msgstr "期待的表达式类型是 {0}，但是得到 {1} （{2}）。"
 
-#: fnschool/dbutils.py:141
-msgid "sql_SEMICOLON_00"
-msgstr "；"
+#: fnschool/queryutils.py:204
+msgid "There is extra content after the expression ends."
+msgstr "表达式结尾有多余的内容。"
 
-#: fnschool/dbutils.py:142
-msgid "sql_DOT"
-msgstr "."
-
-#: fnschool/dbutils.py:142
-msgid "sql_DOT_00"
-msgstr "的"
+#: fnschool/queryutils.py:308
+#, python-brace-format
+msgid "Unexpected token: {0} ."
+msgstr "异常词元：{0} 。"
 
 #: fnschool/settings.py:149
 msgid "English"
@@ -3743,6 +3394,402 @@ msgstr "注册"
 #: templates/includes/_header.html:136
 msgid "Hide messages."
 msgstr "隐藏信息。"
+
+#~ msgid "q_\""
+#~ msgstr "\""
+
+#~ msgid "q_'0"
+#~ msgstr "‘"
+
+#~ msgid "q_\"0"
+#~ msgstr "’"
+
+#~ msgid "q_'1"
+#~ msgstr "“"
+
+#~ msgid "q_\"1"
+#~ msgstr "”"
+
+#~ msgid "sql_SELECT"
+#~ msgstr "找"
+
+#~ msgid "sql_FROM"
+#~ msgstr "从"
+
+#~ msgid "sql_FROM_DELETE"
+#~ msgstr "自"
+
+#~ msgid "sql_WHERE"
+#~ msgstr "如果"
+
+#~ msgid "sql_AS"
+#~ msgstr "作为"
+
+#~ msgid "sql_DISTINCT"
+#~ msgstr "不重的"
+
+#~ msgid "sql_ALL"
+#~ msgstr "全部的"
+
+#~ msgid "sql_LIMIT"
+#~ msgstr "取前"
+
+#~ msgid "sql_OFFSET"
+#~ msgstr "跳过"
+
+#~ msgid "sql_JOIN"
+#~ msgstr "并入"
+
+#~ msgid "sql_LEFT"
+#~ msgstr "左"
+
+#~ msgid "sql_RIGHT"
+#~ msgstr "右"
+
+#~ msgid "sql_INNER"
+#~ msgstr "内"
+
+#~ msgid "sql_OUTER"
+#~ msgstr "都"
+
+#~ msgid "sql_ON"
+#~ msgstr "按照"
+
+#~ msgid "sql_USING"
+#~ msgstr "按列"
+
+#~ msgid "sql_AND"
+#~ msgstr "并且"
+
+#~ msgid "sql_AND_BETWEEN"
+#~ msgstr "到"
+
+#~ msgid "sql_OR"
+#~ msgstr "或"
+
+#~ msgid "sql_NOT"
+#~ msgstr "不"
+
+#~ msgid "sql_IN"
+#~ msgstr "在"
+
+#~ msgid "sql_BETWEEN"
+#~ msgstr "介于"
+
+#~ msgid "sql_LIKE"
+#~ msgstr "像"
+
+#~ msgid "sql_IS"
+#~ msgstr "是"
+
+#~ msgid "sql_NULL"
+#~ msgstr "空"
+
+#~ msgid "sql_EXISTS"
+#~ msgstr "存在"
+
+#~ msgid "sql_ANY"
+#~ msgstr "任意"
+
+#~ msgid "sql_SOME"
+#~ msgstr "任何"
+
+#~ msgid "sql_ORDER"
+#~ msgstr "排序"
+
+#~ msgid "sql_BY"
+#~ msgstr "按"
+
+#~ msgid "sql_ASC"
+#~ msgstr "的升序"
+
+#~ msgid "sql_DESC"
+#~ msgstr "的降序"
+
+#~ msgid "sql_GROUP"
+#~ msgstr "分组"
+
+#~ msgid "sql_HAVING"
+#~ msgstr "仅留"
+
+#~ msgid "sql_COUNT"
+#~ msgstr "个数"
+
+#~ msgid "sql_SUM"
+#~ msgstr "总和"
+
+#~ msgid "sql_AVG"
+#~ msgstr "均值"
+
+#~ msgid "sql_MIN"
+#~ msgstr "最小"
+
+#~ msgid "sql_MAX"
+#~ msgstr "最大"
+
+#~ msgid "sql_UNION"
+#~ msgstr "合并于"
+
+#~ msgid "sql_INTERSECT"
+#~ msgstr "相同于"
+
+#~ msgid "sql_EXCEPT"
+#~ msgstr "不同于"
+
+#~ msgid "sql_INSERT"
+#~ msgstr "插入"
+
+#~ msgid "sql_INTO"
+#~ msgstr "到"
+
+#~ msgid "sql_VALUES"
+#~ msgstr "用"
+
+#~ msgid "sql_UPDATE"
+#~ msgstr "更新"
+
+#~ msgid "sql_SET"
+#~ msgstr "使"
+
+#~ msgid "sql_DELETE"
+#~ msgstr "删除"
+
+#~ msgid "sql_CREATE"
+#~ msgstr "新建"
+
+#~ msgid "sql_TABLE"
+#~ msgstr "表"
+
+#~ msgid "sql_ALTER"
+#~ msgstr "更改"
+
+#~ msgid "sql_DROP"
+#~ msgstr "移除"
+
+#~ msgid "sql_ADD"
+#~ msgstr "新增"
+
+#~ msgid "sql_COLUMN"
+#~ msgstr "列"
+
+#~ msgid "sql_RENAME"
+#~ msgstr "重命名"
+
+#~ msgid "sql_INDEX"
+#~ msgstr "索引"
+
+#~ msgid "sql_FOREIGN"
+#~ msgstr "外"
+
+#~ msgid "sql_ADD_CONSTRAINT"
+#~ msgstr "加约束"
+
+#~ msgid "sql_CONSTRAINT"
+#~ msgstr "约束"
+
+#~ msgid "sql_PRIMARY"
+#~ msgstr "主"
+
+#~ msgid "sql_PRIMARY_KEY"
+#~ msgstr "主键"
+
+#~ msgid "sql_FOREIGN_KEY"
+#~ msgstr "外键"
+
+#~ msgid "sql_KEY"
+#~ msgstr "键"
+
+#~ msgid "sql_REFERENCES"
+#~ msgstr "源自"
+
+#~ msgid "sql_UNIQUE"
+#~ msgstr "不重"
+
+#~ msgid "sql_CHECK"
+#~ msgstr "只允许"
+
+#~ msgid "sql_DEFAULT"
+#~ msgstr "默认为"
+
+#~ msgid "sql_ON_DELETE_CASCADE"
+#~ msgstr "自动删除"
+
+#~ msgid "sql_ON_UPDATE_CASCADE"
+#~ msgstr "自动更新"
+
+#~ msgid "sql_CASCADE"
+#~ msgstr "自动"
+
+#~ msgid "sql_INTEGER"
+#~ msgstr "整数"
+
+#~ msgid "sql_TEXT"
+#~ msgstr "文本"
+
+#~ msgid "sql_REAL"
+#~ msgstr "实数"
+
+#~ msgid "sql_BLOB"
+#~ msgstr "文件"
+
+#~ msgid "sql_NUMERIC"
+#~ msgstr "高精数"
+
+#~ msgid "sql_BOOLEAN"
+#~ msgstr "布尔"
+
+#~ msgid "sql_DATE"
+#~ msgstr "日期"
+
+#~ msgid "sql_TIME"
+#~ msgstr "时间"
+
+#~ msgid "sql_TIMESTAMP"
+#~ msgstr "时间戳"
+
+#~ msgid "sql_VARCHAR"
+#~ msgstr "变字符"
+
+#~ msgid "sql_CHAR"
+#~ msgstr "定字符"
+
+#~ msgid "sql_DECIMAL"
+#~ msgstr "高精数"
+
+#~ msgid "sql_BEGIN"
+#~ msgstr "开启"
+
+#~ msgid "sql_COMMIT"
+#~ msgstr "提交"
+
+#~ msgid "sql_ROLLBACK_TO_SAVEPOINT"
+#~ msgstr "回滚到"
+
+#~ msgid "sql_ROLLBACK"
+#~ msgstr "撤销"
+
+#~ msgid "sql_SAVEPOINT"
+#~ msgstr "回滚点"
+
+#~ msgid "sql_TRANSACTION"
+#~ msgstr "事务"
+
+#~ msgid "sql_CASE"
+#~ msgstr "判断"
+
+#~ msgid "sql_WHEN"
+#~ msgstr "若"
+
+#~ msgid "sql_THEN"
+#~ msgstr "则"
+
+#~ msgid "sql_ELSE"
+#~ msgstr "其余"
+
+#~ msgid "sql_END"
+#~ msgstr "结果"
+
+#~ msgid "sql_CAST"
+#~ msgstr "变"
+
+#~ msgid "sql_COALESCE"
+#~ msgstr "取非空值"
+
+#~ msgid "sql_IFNULL"
+#~ msgstr "取值"
+
+#~ msgid "sql_NULLIF"
+#~ msgstr "取等空"
+
+#~ msgid "sql_WITH"
+#~ msgstr "让"
+
+#~ msgid "sql_RECURSIVE"
+#~ msgstr "递归的"
+
+#~ msgid "sql_REPLACE"
+#~ msgstr "替换"
+
+#~ msgid "sql_TRIGGER"
+#~ msgstr "触发器"
+
+#~ msgid "sql_VIEW"
+#~ msgstr "视图"
+
+#~ msgid "sql_TEMPORARY"
+#~ msgstr "临时"
+
+#~ msgid "sql_AUTOINCREMENT"
+#~ msgstr "自增"
+
+#~ msgid "sql_ROWID"
+#~ msgstr "行号"
+
+#~ msgid "sql_PLUS"
+#~ msgstr "+"
+
+#~ msgid "sql_MINUS"
+#~ msgstr "-"
+
+#~ msgid "sql_MUL"
+#~ msgstr "*"
+
+#~ msgid "sql_DIV"
+#~ msgstr "/"
+
+#~ msgid "sql_EQ"
+#~ msgstr "="
+
+#~ msgid "sql_LT"
+#~ msgstr "<"
+
+#~ msgid "sql_GT"
+#~ msgstr ">"
+
+#~ msgid "sql_LE"
+#~ msgstr "<="
+
+#~ msgid "sql_GE"
+#~ msgstr ">="
+
+#~ msgid "sql_NE"
+#~ msgstr "!="
+
+#~ msgid "sql_NE_ALT"
+#~ msgstr "<>"
+
+#~ msgid "sql_MOD"
+#~ msgstr "除余"
+
+#~ msgid "sql_LPAREN"
+#~ msgstr "("
+
+#~ msgid "sql_LPAREN_00"
+#~ msgstr "（"
+
+#~ msgid "sql_RPAREN"
+#~ msgstr ")"
+
+#~ msgid "sql_RPAREN_00"
+#~ msgstr "）"
+
+#~ msgid "sql_COMMA"
+#~ msgstr ","
+
+#~ msgid "sql_COMMA_00"
+#~ msgstr "，"
+
+#~ msgid "sql_SEMICOLON"
+#~ msgstr ";"
+
+#~ msgid "sql_SEMICOLON_00"
+#~ msgstr "；"
+
+#~ msgid "sql_DOT"
+#~ msgstr "."
+
+#~ msgid "sql_DOT_00"
+#~ msgstr "的"
 
 #~ msgid "Create Teacher Profile"
 #~ msgstr "新建教师信息"

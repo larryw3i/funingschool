@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 19:56+0800\n"
+"POT-Creation-Date: 2026-12-01 02:36+0800\n"
 "PO-Revision-Date: 2026-05-31 20:53+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -1940,23 +1940,23 @@ msgstr ""
 msgid "(Add School)"
 msgstr ""
 
-#: education/views.py:85
+#: education/views.py:87
 msgid "Teacher profile saved successfully."
 msgstr ""
 
-#: education/views.py:122
+#: education/views.py:124
 msgid "Student profile saved successfully."
 msgstr ""
 
-#: education/views.py:186
+#: education/views.py:188
 msgid "Request Leave"
 msgstr ""
 
-#: education/views.py:253
+#: education/views.py:255
 msgid "Teachers List"
 msgstr ""
 
-#: education/views.py:331
+#: education/views.py:270 education/views.py:306
 msgid "Add a School"
 msgstr ""
 
@@ -2950,512 +2950,163 @@ msgstr ""
 msgid "Failed to delete email."
 msgstr ""
 
-#: fnschool/dbutils.py:22
-msgid "sql_SELECT"
+#: fnschool/queryutils.py:12
+msgid "q_'"
 msgstr ""
 
-#: fnschool/dbutils.py:23
-msgid "sql_FROM"
+#: fnschool/queryutils.py:19
+msgid "q__exact"
 msgstr ""
 
-#: fnschool/dbutils.py:23
-msgid "sql_FROM_DELETE"
+#: fnschool/queryutils.py:22
+msgid "q__iexact"
 msgstr ""
 
-#: fnschool/dbutils.py:24
-msgid "sql_WHERE"
+#: fnschool/queryutils.py:25
+msgid "q__contains"
 msgstr ""
 
-#: fnschool/dbutils.py:25
-msgid "sql_AS"
+#: fnschool/queryutils.py:28
+msgid "q__icontains"
 msgstr ""
 
-#: fnschool/dbutils.py:26
-msgid "sql_DISTINCT"
+#: fnschool/queryutils.py:31
+msgid "q__startswith"
 msgstr ""
 
-#: fnschool/dbutils.py:27
-msgid "sql_ALL"
+#: fnschool/queryutils.py:34
+msgid "q__istartswith"
 msgstr ""
 
-#: fnschool/dbutils.py:28
-msgid "sql_LIMIT"
+#: fnschool/queryutils.py:37
+msgid "q__endswith"
 msgstr ""
 
-#: fnschool/dbutils.py:29
-msgid "sql_OFFSET"
+#: fnschool/queryutils.py:40
+msgid "q__iendswith"
 msgstr ""
 
-#: fnschool/dbutils.py:30
-msgid "sql_JOIN"
+#: fnschool/queryutils.py:43
+msgid "q__regex"
 msgstr ""
 
-#: fnschool/dbutils.py:31
-msgid "sql_LEFT"
+#: fnschool/queryutils.py:46
+msgid "q__iregex"
 msgstr ""
 
-#: fnschool/dbutils.py:32
-msgid "sql_RIGHT"
+#: fnschool/queryutils.py:49
+msgid "q__gt"
 msgstr ""
 
-#: fnschool/dbutils.py:33
-msgid "sql_INNER"
+#: fnschool/queryutils.py:52
+msgid "q__gte"
 msgstr ""
 
-#: fnschool/dbutils.py:34
-msgid "sql_OUTER"
+#: fnschool/queryutils.py:55
+msgid "q__lt"
 msgstr ""
 
-#: fnschool/dbutils.py:35
-msgid "sql_ON"
+#: fnschool/queryutils.py:58
+msgid "q__lte"
 msgstr ""
 
-#: fnschool/dbutils.py:36
-msgid "sql_USING"
+#: fnschool/queryutils.py:61
+msgid "q__range"
 msgstr ""
 
-#: fnschool/dbutils.py:37
-msgid "sql_AND"
+#: fnschool/queryutils.py:64
+msgid "q__in"
 msgstr ""
 
-#: fnschool/dbutils.py:37
-msgid "sql_AND_BETWEEN"
+#: fnschool/queryutils.py:67
+msgid "q__date"
 msgstr ""
 
-#: fnschool/dbutils.py:38
-msgid "sql_OR"
+#: fnschool/queryutils.py:70
+msgid "q__year"
 msgstr ""
 
-#: fnschool/dbutils.py:39
-msgid "sql_NOT"
+#: fnschool/queryutils.py:73
+msgid "q__month"
 msgstr ""
 
-#: fnschool/dbutils.py:40
-msgid "sql_IN"
+#: fnschool/queryutils.py:76
+msgid "q__day"
 msgstr ""
 
-#: fnschool/dbutils.py:41
-msgid "sql_BETWEEN"
+#: fnschool/queryutils.py:79
+msgid "q__week"
 msgstr ""
 
-#: fnschool/dbutils.py:42
-msgid "sql_LIKE"
+#: fnschool/queryutils.py:82
+msgid "q__week_day"
 msgstr ""
 
-#: fnschool/dbutils.py:43
-msgid "sql_IS"
+#: fnschool/queryutils.py:85
+msgid "q__quarter"
 msgstr ""
 
-#: fnschool/dbutils.py:44
-msgid "sql_NULL"
+#: fnschool/queryutils.py:88
+msgid "q__time"
 msgstr ""
 
-#: fnschool/dbutils.py:45
-msgid "sql_EXISTS"
+#: fnschool/queryutils.py:91
+msgid "q__hour"
 msgstr ""
 
-#: fnschool/dbutils.py:46
-msgid "sql_ANY"
+#: fnschool/queryutils.py:94
+msgid "q__minute"
 msgstr ""
 
-#: fnschool/dbutils.py:47
-msgid "sql_SOME"
+#: fnschool/queryutils.py:97
+msgid "q__second"
 msgstr ""
 
-#: fnschool/dbutils.py:48
-msgid "sql_ORDER"
+#: fnschool/queryutils.py:100
+msgid "q__isnull"
 msgstr ""
 
-#: fnschool/dbutils.py:49
-msgid "sql_BY"
+#: fnschool/queryutils.py:103
+msgid "q_not"
 msgstr ""
 
-#: fnschool/dbutils.py:50
-msgid "sql_ASC"
+#: fnschool/queryutils.py:106
+msgid "q_and"
 msgstr ""
 
-#: fnschool/dbutils.py:51
-msgid "sql_DESC"
+#: fnschool/queryutils.py:109
+msgid "q_or"
 msgstr ""
 
-#: fnschool/dbutils.py:52
-msgid "sql_GROUP"
+#: fnschool/queryutils.py:113
+msgid "q_("
 msgstr ""
 
-#: fnschool/dbutils.py:53
-msgid "sql_HAVING"
+#: fnschool/queryutils.py:117
+msgid "q_)"
 msgstr ""
 
-#: fnschool/dbutils.py:54
-msgid "sql_COUNT"
+#: fnschool/queryutils.py:168
+#, python-brace-format
+msgid "Encountering characters that cannot be matched, position {0}:{1}"
 msgstr ""
 
-#: fnschool/dbutils.py:55
-msgid "sql_SUM"
+#: fnschool/queryutils.py:189 fnschool/queryutils.py:256
+msgid "The expression ended unexpectedly."
 msgstr ""
 
-#: fnschool/dbutils.py:56
-msgid "sql_AVG"
+#: fnschool/queryutils.py:193
+#, python-brace-format
+msgid "Expected expression type is {0}, but {1} ({2}) got."
 msgstr ""
 
-#: fnschool/dbutils.py:57
-msgid "sql_MIN"
+#: fnschool/queryutils.py:204
+msgid "There is extra content after the expression ends."
 msgstr ""
 
-#: fnschool/dbutils.py:58
-msgid "sql_MAX"
-msgstr ""
-
-#: fnschool/dbutils.py:59
-msgid "sql_UNION"
-msgstr ""
-
-#: fnschool/dbutils.py:60
-msgid "sql_INTERSECT"
-msgstr ""
-
-#: fnschool/dbutils.py:61
-msgid "sql_EXCEPT"
-msgstr ""
-
-#: fnschool/dbutils.py:62
-msgid "sql_INSERT"
-msgstr ""
-
-#: fnschool/dbutils.py:63
-msgid "sql_INTO"
-msgstr ""
-
-#: fnschool/dbutils.py:64
-msgid "sql_VALUES"
-msgstr ""
-
-#: fnschool/dbutils.py:65
-msgid "sql_UPDATE"
-msgstr ""
-
-#: fnschool/dbutils.py:66
-msgid "sql_SET"
-msgstr ""
-
-#: fnschool/dbutils.py:67
-msgid "sql_DELETE"
-msgstr ""
-
-#: fnschool/dbutils.py:68
-msgid "sql_CREATE"
-msgstr ""
-
-#: fnschool/dbutils.py:69
-msgid "sql_TABLE"
-msgstr ""
-
-#: fnschool/dbutils.py:70
-msgid "sql_ALTER"
-msgstr ""
-
-#: fnschool/dbutils.py:71
-msgid "sql_DROP"
-msgstr ""
-
-#: fnschool/dbutils.py:72
-msgid "sql_ADD"
-msgstr ""
-
-#: fnschool/dbutils.py:73
-msgid "sql_COLUMN"
-msgstr ""
-
-#: fnschool/dbutils.py:74
-msgid "sql_RENAME"
-msgstr ""
-
-#: fnschool/dbutils.py:75
-msgid "sql_INDEX"
-msgstr ""
-
-#: fnschool/dbutils.py:76 fnschool/dbutils.py:82
-msgid "sql_FOREIGN"
-msgstr ""
-
-#: fnschool/dbutils.py:77
-msgid "sql_ADD_CONSTRAINT"
-msgstr ""
-
-#: fnschool/dbutils.py:78
-msgid "sql_CONSTRAINT"
-msgstr ""
-
-#: fnschool/dbutils.py:79
-msgid "sql_PRIMARY"
-msgstr ""
-
-#: fnschool/dbutils.py:80
-msgid "sql_PRIMARY_KEY"
-msgstr ""
-
-#: fnschool/dbutils.py:81
-msgid "sql_FOREIGN_KEY"
-msgstr ""
-
-#: fnschool/dbutils.py:83
-msgid "sql_KEY"
-msgstr ""
-
-#: fnschool/dbutils.py:84
-msgid "sql_REFERENCES"
-msgstr ""
-
-#: fnschool/dbutils.py:85
-msgid "sql_UNIQUE"
-msgstr ""
-
-#: fnschool/dbutils.py:86
-msgid "sql_CHECK"
-msgstr ""
-
-#: fnschool/dbutils.py:87
-msgid "sql_DEFAULT"
-msgstr ""
-
-#: fnschool/dbutils.py:88
-msgid "sql_ON_DELETE_CASCADE"
-msgstr ""
-
-#: fnschool/dbutils.py:89
-msgid "sql_ON_UPDATE_CASCADE"
-msgstr ""
-
-#: fnschool/dbutils.py:90
-msgid "sql_CASCADE"
-msgstr ""
-
-#: fnschool/dbutils.py:91
-msgid "sql_INTEGER"
-msgstr ""
-
-#: fnschool/dbutils.py:92
-msgid "sql_TEXT"
-msgstr ""
-
-#: fnschool/dbutils.py:93
-msgid "sql_REAL"
-msgstr ""
-
-#: fnschool/dbutils.py:94
-msgid "sql_BLOB"
-msgstr ""
-
-#: fnschool/dbutils.py:95
-msgid "sql_NUMERIC"
-msgstr ""
-
-#: fnschool/dbutils.py:96
-msgid "sql_BOOLEAN"
-msgstr ""
-
-#: fnschool/dbutils.py:97
-msgid "sql_DATE"
-msgstr ""
-
-#: fnschool/dbutils.py:98
-msgid "sql_TIME"
-msgstr ""
-
-#: fnschool/dbutils.py:99
-msgid "sql_TIMESTAMP"
-msgstr ""
-
-#: fnschool/dbutils.py:100
-msgid "sql_VARCHAR"
-msgstr ""
-
-#: fnschool/dbutils.py:101
-msgid "sql_CHAR"
-msgstr ""
-
-#: fnschool/dbutils.py:102
-msgid "sql_DECIMAL"
-msgstr ""
-
-#: fnschool/dbutils.py:103
-msgid "sql_BEGIN"
-msgstr ""
-
-#: fnschool/dbutils.py:104
-msgid "sql_COMMIT"
-msgstr ""
-
-#: fnschool/dbutils.py:105
-msgid "sql_ROLLBACK_TO_SAVEPOINT"
-msgstr ""
-
-#: fnschool/dbutils.py:106
-msgid "sql_ROLLBACK"
-msgstr ""
-
-#: fnschool/dbutils.py:107
-msgid "sql_SAVEPOINT"
-msgstr ""
-
-#: fnschool/dbutils.py:108
-msgid "sql_TRANSACTION"
-msgstr ""
-
-#: fnschool/dbutils.py:109
-msgid "sql_CASE"
-msgstr ""
-
-#: fnschool/dbutils.py:110
-msgid "sql_WHEN"
-msgstr ""
-
-#: fnschool/dbutils.py:111
-msgid "sql_THEN"
-msgstr ""
-
-#: fnschool/dbutils.py:112
-msgid "sql_ELSE"
-msgstr ""
-
-#: fnschool/dbutils.py:113
-msgid "sql_END"
-msgstr ""
-
-#: fnschool/dbutils.py:114
-msgid "sql_CAST"
-msgstr ""
-
-#: fnschool/dbutils.py:115
-msgid "sql_COALESCE"
-msgstr ""
-
-#: fnschool/dbutils.py:116
-msgid "sql_IFNULL"
-msgstr ""
-
-#: fnschool/dbutils.py:117
-msgid "sql_NULLIF"
-msgstr ""
-
-#: fnschool/dbutils.py:118
-msgid "sql_WITH"
-msgstr ""
-
-#: fnschool/dbutils.py:119
-msgid "sql_RECURSIVE"
-msgstr ""
-
-#: fnschool/dbutils.py:120
-msgid "sql_REPLACE"
-msgstr ""
-
-#: fnschool/dbutils.py:121
-msgid "sql_TRIGGER"
-msgstr ""
-
-#: fnschool/dbutils.py:122
-msgid "sql_VIEW"
-msgstr ""
-
-#: fnschool/dbutils.py:123
-msgid "sql_TEMPORARY"
-msgstr ""
-
-#: fnschool/dbutils.py:124
-msgid "sql_AUTOINCREMENT"
-msgstr ""
-
-#: fnschool/dbutils.py:125
-msgid "sql_ROWID"
-msgstr ""
-
-#: fnschool/dbutils.py:126
-msgid "sql_PLUS"
-msgstr ""
-
-#: fnschool/dbutils.py:127
-msgid "sql_MINUS"
-msgstr ""
-
-#: fnschool/dbutils.py:128
-msgid "sql_MUL"
-msgstr ""
-
-#: fnschool/dbutils.py:129
-msgid "sql_DIV"
-msgstr ""
-
-#: fnschool/dbutils.py:130
-msgid "sql_EQ"
-msgstr ""
-
-#: fnschool/dbutils.py:131
-msgid "sql_LT"
-msgstr ""
-
-#: fnschool/dbutils.py:132
-msgid "sql_GT"
-msgstr ""
-
-#: fnschool/dbutils.py:133
-msgid "sql_LE"
-msgstr ""
-
-#: fnschool/dbutils.py:134
-msgid "sql_GE"
-msgstr ""
-
-#: fnschool/dbutils.py:135
-msgid "sql_NE"
-msgstr ""
-
-#: fnschool/dbutils.py:136
-msgid "sql_NE_ALT"
-msgstr ""
-
-#: fnschool/dbutils.py:137
-msgid "sql_MOD"
-msgstr ""
-
-#: fnschool/dbutils.py:138
-msgid "sql_LPAREN"
-msgstr ""
-
-#: fnschool/dbutils.py:138
-msgid "sql_LPAREN_00"
-msgstr ""
-
-#: fnschool/dbutils.py:139
-msgid "sql_RPAREN"
-msgstr ""
-
-#: fnschool/dbutils.py:139
-msgid "sql_RPAREN_00"
-msgstr ""
-
-#: fnschool/dbutils.py:140
-msgid "sql_COMMA"
-msgstr ""
-
-#: fnschool/dbutils.py:140
-msgid "sql_COMMA_00"
-msgstr ""
-
-#: fnschool/dbutils.py:141
-msgid "sql_SEMICOLON"
-msgstr ""
-
-#: fnschool/dbutils.py:141
-msgid "sql_SEMICOLON_00"
-msgstr ""
-
-#: fnschool/dbutils.py:142
-msgid "sql_DOT"
-msgstr ""
-
-#: fnschool/dbutils.py:142
-msgid "sql_DOT_00"
+#: fnschool/queryutils.py:308
+#, python-brace-format
+msgid "Unexpected token: {0} ."
 msgstr ""
 
 #: fnschool/settings.py:149
