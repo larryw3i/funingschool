@@ -55,7 +55,7 @@ from fnschool.views import (
 )
 
 from .forms import StudentProfileForm, TeacherProfileForm
-from .models import Course, StudentProfile, TeacherLeave, TeacherProfile, School
+from .models import Course, School, StudentProfile, TeacherLeave, TeacherProfile
 from .permissions import StudentRequiredMixin, TeacherRequiredMixin
 
 # Create your views here.
@@ -249,7 +249,7 @@ class SchoolListView(StudentRequiredMixin, ListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        queryset = queryset.filter(user=self.request.user)
+        queryset = queryset.filter(creator__user=self.request.user)
         return queryset
 
     def get_paginate_by(self, queryset):

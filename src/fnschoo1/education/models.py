@@ -70,7 +70,15 @@ class TeacherProfile(models.Model):
         related_name="teacher_profile",
         null=True,
     )
-
+    school = models.ForeignKey(
+        School,
+        on_delete=models.SET_NULL,
+        verbose_name=_("Affiliated School"),
+        related_name="teachers",
+        blank=True,
+        null=True,
+        help_text=_("The school this teacher belongs to"),
+    )
     teacher_certificate_number = models.CharField(
         _("Teacher Certificate Number"),
         max_length=64,

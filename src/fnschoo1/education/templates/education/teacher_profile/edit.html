@@ -9,14 +9,6 @@
 {% endblock %}
 {% block content %}
   <div class="container mt-4">
-    <h2>
-      {% if is_create %}
-        {% trans "Create Teacher Profile" %}
-      {% else %}
-        {% trans "Edit Teacher Profile" %}
-      {% endif %}
-    </h2>
-
     <form method="post" action="{% url 'education:edit_teacher_profile' %}">
       {% csrf_token %}
       {% if next %}
