@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 01:21+0800\n"
+"POT-Creation-Date: 2026-11-30 10:12+0800\n"
 "PO-Revision-Date: 2026-05-31 20:53+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -3345,6 +3345,94 @@ msgstr ""
 
 #: fnschool/dbutils.py:125
 msgid "sql_ROWID"
+msgstr ""
+
+#: fnschool/dbutils.py:126
+msgid "sql_PLUS"
+msgstr ""
+
+#: fnschool/dbutils.py:127
+msgid "sql_MINUS"
+msgstr ""
+
+#: fnschool/dbutils.py:128
+msgid "sql_MUL"
+msgstr ""
+
+#: fnschool/dbutils.py:129
+msgid "sql_DIV"
+msgstr ""
+
+#: fnschool/dbutils.py:130
+msgid "sql_EQ"
+msgstr ""
+
+#: fnschool/dbutils.py:131
+msgid "sql_LT"
+msgstr ""
+
+#: fnschool/dbutils.py:132
+msgid "sql_GT"
+msgstr ""
+
+#: fnschool/dbutils.py:133
+msgid "sql_LE"
+msgstr ""
+
+#: fnschool/dbutils.py:134
+msgid "sql_GE"
+msgstr ""
+
+#: fnschool/dbutils.py:135
+msgid "sql_NE"
+msgstr ""
+
+#: fnschool/dbutils.py:136
+msgid "sql_NE_ALT"
+msgstr ""
+
+#: fnschool/dbutils.py:137
+msgid "sql_MOD"
+msgstr ""
+
+#: fnschool/dbutils.py:138
+msgid "sql_LPAREN"
+msgstr ""
+
+#: fnschool/dbutils.py:138
+msgid "sql_LPAREN_00"
+msgstr ""
+
+#: fnschool/dbutils.py:139
+msgid "sql_RPAREN"
+msgstr ""
+
+#: fnschool/dbutils.py:139
+msgid "sql_RPAREN_00"
+msgstr ""
+
+#: fnschool/dbutils.py:140
+msgid "sql_COMMA"
+msgstr ""
+
+#: fnschool/dbutils.py:140
+msgid "sql_COMMA_00"
+msgstr ""
+
+#: fnschool/dbutils.py:141
+msgid "sql_SEMICOLON"
+msgstr ""
+
+#: fnschool/dbutils.py:141
+msgid "sql_SEMICOLON_00"
+msgstr ""
+
+#: fnschool/dbutils.py:142
+msgid "sql_DOT"
+msgstr ""
+
+#: fnschool/dbutils.py:142
+msgid "sql_DOT_00"
 msgstr ""
 
 #: fnschool/settings.py:149

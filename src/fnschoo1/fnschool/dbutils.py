@@ -123,6 +123,23 @@ def get_sql_trans(request=None):
         "TEMPORARY": [_("sql_TEMPORARY")],
         "AUTOINCREMENT": [_("sql_AUTOINCREMENT")],
         "ROWID": [_("sql_ROWID")],
+        "+": [_("sql_PLUS")],
+        "-": [_("sql_MINUS")],
+        "*": [_("sql_MUL")],
+        "/": [_("sql_DIV")],
+        "=": [_("sql_EQ")],
+        "<": [_("sql_LT")],
+        ">": [_("sql_GT")],
+        "<=": [_("sql_LE")],
+        ">=": [_("sql_GE")],
+        "!=": [_("sql_NE")],
+        "<>": [_("sql_NE_ALT")],
+        "%": [_("sql_MOD")],
+        "(": [_("sql_LPAREN"), _("sql_LPAREN_00")],
+        ")": [_("sql_RPAREN"), _("sql_RPAREN_00")],
+        ",": [_("sql_COMMA"), _("sql_COMMA_00")],
+        ";": [_("sql_SEMICOLON"), _("sql_SEMICOLON_00")],
+        ".": [_("sql_DOT"), _("sql_DOT_00")],
     }
     _sql_trans = {}
     for key, translations in sql_trans.items():
@@ -138,6 +155,7 @@ def get_sql_trans(request=None):
 
 DANGEROUS_KEYWORDS: frozenset[str] = frozenset(
     {
+        "SELECT",
         "DROP",
         "ALTER",
         "TRUNCATE",
@@ -171,10 +189,16 @@ def _get_verbose_to_field_dict(model: type[models.Model]) -> dict[str, str]:
     return verbose_to_field_dict
 
 
+def _add_spaces_to_dot(text: str) -> str:
+    result = re.sub(r"(?<=[^\s])\.(?=[^\s])", " . ", text)
+    result = re.sub(r" +", " ", result)
+    return result.strip()
+
+
 def untrans_sql(translated_sql, request=None, model=None):
     if not translated_sql or not translated_sql.strip():
         return None
-
+    translated_sql = _add_spaces_to_dot(translated_sql)
     sql_parts = [p.strip() for p in translated_sql.split() if p.strip()]
     if not sql_parts:
         return None
@@ -206,8 +230,10 @@ def untrans_sql(translated_sql, request=None, model=None):
         # 3. Literal value: parameterize it and keep the original text
         untranslated_words.append("%s")
         query_values.append(part)
-
-    return (" ".join(untranslated_words), query_values)
+    untranslated_words
+    untranslated_sql = " ".join(untranslated_words)
+    untranslated_sql = untranslated_sql.replace(" . ", ".")
+    return (untranslated_sql, query_values)
 
 
 # The end.
