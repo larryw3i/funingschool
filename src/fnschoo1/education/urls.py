@@ -41,6 +41,11 @@ urlpatterns = [
         views.SchoolListView.as_view(),
         name="list_schools",
     ),
+    path(
+        "create_school",
+        views.SchoolCreateView.as_view(),
+        name="create_school",
+    ),
 ]
 
 # The end.

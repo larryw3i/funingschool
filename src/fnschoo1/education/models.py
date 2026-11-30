@@ -71,7 +71,7 @@ class TeacherProfile(models.Model):
         null=True,
     )
     school = models.ForeignKey(
-        School,
+        "School",
         on_delete=models.SET_NULL,
         verbose_name=_("Affiliated School"),
         related_name="teachers",

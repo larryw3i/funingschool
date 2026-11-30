@@ -54,7 +54,7 @@ from fnschool.views import (
     get_search_params_from_cookie,
 )
 
-from .forms import StudentProfileForm, TeacherProfileForm
+from .forms import SchoolCreateForm, StudentProfileForm, TeacherProfileForm
 from .models import Course, School, StudentProfile, TeacherLeave, TeacherProfile
 from .permissions import StudentRequiredMixin, TeacherRequiredMixin
 
@@ -288,6 +288,22 @@ class StudentListView(StudentRequiredMixin, ListView):
         page_size = int(search_params.get("page_size", self.paginate_by))
         self.paginate_by = page_size
         return self.paginate_by
+
+
+class SchoolCreateView(TeacherRequiredMixin, CreateView):
+    model = School
+    form_class = SchoolCreateForm
+    template_name = "education/school/edit.html"
+    success_url = reverse_lazy("education:list_schools")
+
+    def form_valid(self, form):
+        form.instance.creator = self.request.user.teacher_profile
+        return super().form_valid(form)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["title"] = _("Add a School")
+        return context
 
 
 # The end.

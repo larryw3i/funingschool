@@ -6,6 +6,7 @@ from fnschool import _
 
 from .models import (
     Course,
+    School,
     StudentProfile,
     TeacherLeave,
     TeacherProfile,
@@ -111,6 +112,36 @@ class TeacherTrainingForm(forms.ModelForm):
         self.fields.pop("teacher_profile")
         for field in self.fields.values():
             field.widget.attrs.update({"class": "form-control"})
+
+
+class SchoolCreateForm(forms.ModelForm):
+    class Meta:
+        model = School
+        fields = [
+            "name",
+            "established_date",
+            "description",
+            "emblem",
+            "school_motto",
+            "learning_motto",
+            "superior_organization",
+        ]
+        widgets = {
+            "name": forms.TextInput(attrs={"class": "form-control"}),
+            "established_date": forms.DateInput(
+                attrs={"class": "form-control", "type": "date"}
+            ),
+            "description": forms.Textarea(
+                attrs={"class": "form-control", "rows": 3}
+            ),
+            "emblem": forms.ClearableFileInput(attrs={"class": "form-control"}),
+            "school_motto": forms.TextInput(attrs={"class": "form-control"}),
+            "learning_motto": forms.TextInput(attrs={"class": "form-control"}),
+            "superior_organization": forms.TextInput(
+                attrs={"class": "form-control"}
+            ),
+        }
+        pass
 
 
 # The end.
