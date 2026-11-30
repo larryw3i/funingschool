@@ -1,10 +1,6 @@
-
-
-import re
-from typing import Optional, Tuple
-from django.db.models import Q
 import re
 from decimal import Decimal
+from typing import Optional, Tuple
 
 from django.conf import settings
 from django.core.validators import MinValueValidator
@@ -12,50 +8,119 @@ from django.db import models
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
-q_quote_trans = [_("q_'"),_('q_"'),_("q_'0"),_('q_"0'),_("q_'1"),_('q_"1')]
+q_quote_trans = [_("q_'"), _('q_"'), _("q_'0"), _('q_"0'), _("q_'1"), _('q_"1')]
+
+
 def get_q_trans():
     q_tran_values = {
-        "__exact":[_("q__exact"),],
-        "__iexact":[_("q__iexact"),],
-        "__contains":[_("q__contains"),],
-        "__icontains":[_("q__icontains"),],
-        "__startswith":[_("q__startswith"),],
-        "__istartswith":[_("q__istartswith"),],
-        "__endswith":[_("q__endswith"),],
-        "__iendswith":[_("q__iendswith"),],
-        "__regex":[_("q__regex"),],
-        "__iregex":[_("q__iregex"),],
-        "__gt":[_("q__gt"),],
-        "__gte":[_("q__gte"),],
-        "__lt":[_("q__lt"),],
-        "__lte":[_("q__lte"),],
-        "__range":[_("q__range"),],
-        "__in":[_("q__in"),],
-        "__date":[_("q__date"),],
-        "__year":[_("q__year"),],
-        "__month":[_("q__month"),],
-        "__day":[_("q__day"),],
-        "__week":[_("q__week"),],
-        "__week_day":[_("q__week_day"),],
-        "__quarter":[_("q__quarter"),],
-        "__time":[_("q__time"),],
-        "__hour":[_("q__hour"),],
-        "__minute":[_("q__minute"),],
-        "__second":[_("q__second"),],
-        "__isnull":[_("q__isnull"),],
-        "not":[_("q_not"),],
-        "and":[_("q_and"),],
-        "or":[_("or"),],
-        "(":[_("q_("),],
-        ")":[_("q_)"),],
-        "'":q_quote_trans,
+        "__exact": [
+            _("q__exact"),
+        ],
+        "__iexact": [
+            _("q__iexact"),
+        ],
+        "__contains": [
+            _("q__contains"),
+        ],
+        "__icontains": [
+            _("q__icontains"),
+        ],
+        "__startswith": [
+            _("q__startswith"),
+        ],
+        "__istartswith": [
+            _("q__istartswith"),
+        ],
+        "__endswith": [
+            _("q__endswith"),
+        ],
+        "__iendswith": [
+            _("q__iendswith"),
+        ],
+        "__regex": [
+            _("q__regex"),
+        ],
+        "__iregex": [
+            _("q__iregex"),
+        ],
+        "__gt": [
+            _("q__gt"),
+        ],
+        "__gte": [
+            _("q__gte"),
+        ],
+        "__lt": [
+            _("q__lt"),
+        ],
+        "__lte": [
+            _("q__lte"),
+        ],
+        "__range": [
+            _("q__range"),
+        ],
+        "__in": [
+            _("q__in"),
+        ],
+        "__date": [
+            _("q__date"),
+        ],
+        "__year": [
+            _("q__year"),
+        ],
+        "__month": [
+            _("q__month"),
+        ],
+        "__day": [
+            _("q__day"),
+        ],
+        "__week": [
+            _("q__week"),
+        ],
+        "__week_day": [
+            _("q__week_day"),
+        ],
+        "__quarter": [
+            _("q__quarter"),
+        ],
+        "__time": [
+            _("q__time"),
+        ],
+        "__hour": [
+            _("q__hour"),
+        ],
+        "__minute": [
+            _("q__minute"),
+        ],
+        "__second": [
+            _("q__second"),
+        ],
+        "__isnull": [
+            _("q__isnull"),
+        ],
+        "not": [
+            _("q_not"),
+        ],
+        "and": [
+            _("q_and"),
+        ],
+        "or": [
+            _("q_or"),
+        ],
+        "(": [
+            _("q_("),
+        ],
+        ")": [
+            _("q_)"),
+        ],
+        "'": q_quote_trans,
     }
     q_trans = {}
     for key, values in q_tran_values.items():
         for value in values:
             if not value in q_trans:
-                q_trans[value]=key
+                q_trans[value] = key
     return q_trans
+
 
 class QLexer:
 
@@ -68,19 +133,19 @@ class QLexer:
 
     def _tokenize(self):
         rules = [
-            (r'\s+',             None),
-            (r'\(',              'LPAREN'),
-            (r'\)',              'RPAREN'),
-            (r'AND(?=\s|\(|\))', 'OP'),
-            (r'OR(?=\s|\(|\))',  'OP'),
-            (r'NOT(?=\s|\(|\))', 'OP'),
-            (r'and(?=\s|\(|\))', 'OP'),
-            (r'or(?=\s|\(|\))',  'OP'),
-            (r'not(?=\s|\(|\))', 'OP'),
-            (r'[\w\u4e00-\u9fff]+(?:__[\w]+)*=', 'FIELD'),
-            (r'"[^"]*"',         'VALUE'),
-            (r"'[^']*'",         'VALUE'),
-            (r'-?\d+\.?\d*',     'VALUE'),
+            (r"\s+", None),
+            (r"\(", "LPAREN"),
+            (r"\)", "RPAREN"),
+            (r"AND(?=\s|\(|\))", "OP"),
+            (r"OR(?=\s|\(|\))", "OP"),
+            (r"NOT(?=\s|\(|\))", "OP"),
+            (r"and(?=\s|\(|\))", "OP"),
+            (r"or(?=\s|\(|\))", "OP"),
+            (r"not(?=\s|\(|\))", "OP"),
+            (r"[\w\u4e00-\u9fff]+(?:__[\w]+)*=", "FIELD"),
+            (r'"[^"]*"', "VALUE"),
+            (r"'[^']*'", "VALUE"),
+            (r"-?\d+\.?\d*", "VALUE"),
         ]
 
         while self.pos < len(self.text):
@@ -95,7 +160,9 @@ class QLexer:
                     matched = True
                     break
             if not matched:
-                self.error = _("Encountering characters that cannot be matched, position {0}:{1}").format(self.pos, self.text[self.pos])
+                self.error = _(
+                    "Encountering characters that cannot be matched, position {0}:{1}"
+                ).format(self.pos, self.text[self.pos])
                 return
 
 
@@ -117,9 +184,9 @@ class QParser:
             self.error = _("The expression ended unexpectedly.")
             return None
         if expected_type and token[0] != expected_type:
-            self.error = _("Expected expression type is {0}, but {1} ({2}) got.").format(
-                    expected_type, token[0], token[1]
-            )
+            self.error = _(
+                "Expected expression type is {0}, but {1} ({2}) got."
+            ).format(expected_type, token[0], token[1])
             return None
         self.pos += 1
         return token
@@ -137,7 +204,11 @@ class QParser:
         left = self._parse_and()
         if self.error:
             return None
-        while self.peek() and self.peek()[0] == 'OP' and self.peek()[1].upper() == 'OR':
+        while (
+            self.peek()
+            and self.peek()[0] == "OP"
+            and self.peek()[1].upper() == "OR"
+        ):
             self.consume()
             right = self._parse_and()
             if self.error:
@@ -149,7 +220,11 @@ class QParser:
         left = self._parse_not()
         if self.error:
             return None
-        while self.peek() and self.peek()[0] == 'OP' and self.peek()[1].upper() == 'AND':
+        while (
+            self.peek()
+            and self.peek()[0] == "OP"
+            and self.peek()[1].upper() == "AND"
+        ):
             self.consume()
             right = self._parse_not()
             if self.error:
@@ -158,7 +233,11 @@ class QParser:
         return left
 
     def _parse_not(self) -> Optional[Q]:
-        if self.peek() and self.peek()[0] == 'OP' and self.peek()[1].upper() == 'NOT':
+        if (
+            self.peek()
+            and self.peek()[0] == "OP"
+            and self.peek()[1].upper() == "NOT"
+        ):
             self.consume()
             q = self._parse_primary()
             if self.error:
@@ -172,36 +251,43 @@ class QParser:
             self.error = _("The expression ended unexpectedly.")
             return None
 
-        if token[0] == 'LPAREN':
-            self.consume('LPAREN')
+        if token[0] == "LPAREN":
+            self.consume("LPAREN")
             q = self._parse_or()
             if self.error:
                 return None
-            self.consume('RPAREN')
+            self.consume("RPAREN")
             if self.error:
                 return None
             return q
 
-        if token[0] == 'FIELD':
-            field_token = self.consume('FIELD')
+        if token[0] == "FIELD":
+            field_token = self.consume("FIELD")
             if self.error:
                 return None
-            field_expr = field_token[1].rstrip('=')
+            field_expr = field_token[1].rstrip("=")
 
-            value_token = self.consume('VALUE')
+            value_token = self.consume("VALUE")
             if self.error:
                 return None
             raw_value = value_token[1]
 
-            if (raw_value.startswith('"') and raw_value.endswith('"')) or \
-               (raw_value.startswith("'") and raw_value.endswith("'")):
+            if (raw_value.startswith('"') and raw_value.endswith('"')) or (
+                raw_value.startswith("'") and raw_value.endswith("'")
+            ):
                 raw_value = raw_value[1:-1]
 
-            if raw_value.isdigit() or (raw_value.startswith('-') and raw_value[1:].isdigit()):
+            if raw_value.isdigit() or (
+                raw_value.startswith("-") and raw_value[1:].isdigit()
+            ):
                 parsed_value = int(raw_value)
-            elif raw_value.count('.') == 1 and \
-                 ((raw_value.replace('.', '').isdigit()) or \
-                  (raw_value.startswith('-') and raw_value[1:].replace('.', '').isdigit())):
+            elif raw_value.count(".") == 1 and (
+                (raw_value.replace(".", "").isdigit())
+                or (
+                    raw_value.startswith("-")
+                    and raw_value[1:].replace(".", "").isdigit()
+                )
+            ):
                 parsed_value = float(raw_value)
             else:
                 parsed_value = raw_value
@@ -215,30 +301,32 @@ class QParser:
 def parse_q(query_string: str) -> Tuple[Optional[Q], Optional[str]]:
     if not query_string or not query_string.strip():
         return Q(), None
-    
 
     _query_string = ""
     _last_index = 0
     quote_count = 0
     q_trans = get_q_trans()
     if not any([query_string.endswith(quote) for quote in q_quote_trans]):
-        query_string+= q_quote_trans[0]
-    for i,c in enumerate(query_string):
+        query_string += q_quote_trans[0]
+    for i, c in enumerate(query_string):
         if c in q_quote_trans:
             if quote_count % 2 == 0:
                 split_query_string = query_string[_last_index:i]
-                for tran,original in q_trans.items():
-                    split_query_string = split_query_string.replace(tran,original)
+                for tran, original in q_trans.items():
+                    split_query_string = split_query_string.replace(
+                        tran, original
+                    )
                 _query_string += split_query_string
-                _last_index = i+1
+                _last_index = i + 1
             else:
-                _query_string += '"'
+                _query_string += query_string[_last_index : i + 1]
+                _last_index = i + 1
 
             quote_count += 1
     _last_index = 0
     quote_count = 0
     query_string = _query_string
-    
+
     lexer = QLexer(query_string)
     if lexer.error:
         return None, lexer.error
@@ -249,5 +337,6 @@ def parse_q(query_string: str) -> Tuple[Optional[Q], Optional[str]]:
         return None, parser.error
 
     return q, None
+
 
 # The end.

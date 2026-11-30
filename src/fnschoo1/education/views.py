@@ -49,12 +49,11 @@ from django.views.generic import (
 from fnschool import _
 from fnschool.dateutils import parse_date
 from fnschool.local import get_local
+from fnschool.modelutils import get_model_fields
 from fnschool.views import (
     get_object_orders_from_cookie,
     get_search_params_from_cookie,
 )
-
-from fnschool.modelutils import get_model_fields
 
 from .forms import (
     SchoolCreateForm,
@@ -286,12 +285,12 @@ class SchoolListView(StudentRequiredMixin, ListView):
         self.paginate_by = page_size
         return self.paginate_by
 
-
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["title"] = _("Add a School")
         context["fields"] = get_model_fields(self.model)
         return context
+
 
 class StudentListView(StudentRequiredMixin, ListView):
     model = StudentProfile
