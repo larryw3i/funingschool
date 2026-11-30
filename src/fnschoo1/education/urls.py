@@ -37,6 +37,12 @@ urlpatterns = [
         name="list_teacher_leaves",
     ),
     path(
+        "create_teacher_leave",
+        views.TeacherLeaveCreateView.as_view(),
+        name="create_teacher_leave",
+    ),
+
+    path(
         "list_schools",
         views.SchoolListView.as_view(),
         name="list_schools",

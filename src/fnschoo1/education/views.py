@@ -54,7 +54,7 @@ from fnschool.views import (
     get_search_params_from_cookie,
 )
 
-from .forms import SchoolCreateForm, StudentProfileForm, TeacherProfileForm
+from .forms import SchoolCreateForm, StudentProfileForm, TeacherProfileForm, TeacherLeaveCreateForm
 from .models import Course, School, StudentProfile, TeacherLeave, TeacherProfile
 from .permissions import StudentRequiredMixin, TeacherRequiredMixin
 
@@ -165,6 +165,20 @@ class TeacherLeaveListView(TeacherRequiredMixin, ListView):
         self.paginate_by = page_size
         return self.paginate_by
 
+class TeacherLeaveCreateView(TeacherRequiredMixin, CreateView):
+    model = TeacherLeave
+    form_class = TeacherLeaveCreateForm
+    template_name = "education/teacher_leave/edit.html"
+    success_url = reverse_lazy("education:list_teacher_leaves")
+
+    def form_valid(self, form):
+        form.instance.teacher_profile = self.request.user.teacher_profile
+        return super().form_valid(form)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["title"] = _("Request Leave")
+        return context
 
 class CourseListView(TeacherRequiredMixin, ListView):
     model = Course

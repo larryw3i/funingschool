@@ -171,7 +171,7 @@ class TeacherProfile(models.Model):
         verbose_name_plural = _("Teachers")
 
     def __str__(self):
-        return f"{self.username} ({self.get_full_name()})"
+        return f"{self.user.username} ({self.user.get_full_name()})"
 
 
 class Course(models.Model):

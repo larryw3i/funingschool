@@ -4,5 +4,10 @@
   {% trans "Teachers' Leaves list" %}
 {% endblock %}
 {% block content %}
+  <div class="d-flex justify-content-end mb-3">
+    <a href="{% url 'education:create_teacher_leave' %}" class="btn btn-primary">
+      {% trans "New Leave Request" %}
+    </a>
+  </div>
   {% include "includes/_paginator.html" %}
 {% endblock %}
