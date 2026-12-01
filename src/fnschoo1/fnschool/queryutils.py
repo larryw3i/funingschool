@@ -4,7 +4,7 @@ from typing import Optional, Tuple
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
-from .modelutils import get_model_fields
+from .modelutils import get_all_model_qfields, get_model_fields
 
 
 def get_q_quote_trans():
@@ -176,13 +176,11 @@ class QParser:
     def __init__(self, tokens, model=None):
         self.tokens = tokens
         self.pos = 0
-        self.fields = get_model_fields(model) if model else None
-        if self.fields:
-            self.fields = sorted(
-                self.fields,
-                key=lambda f: len(str(f["verbose_name"])),
-                reverse=True,
-            )
+        self.qfields = get_all_model_qfields(model) if model else None
+        if self.qfields:
+            for f in self.qfields:
+                print(f[0], "\n", f[1])
+                print()
         self.error = None
 
     def peek(self) -> Optional[Tuple[str, str]]:
@@ -278,12 +276,12 @@ class QParser:
             if self.error:
                 return None
             field_expr = field_token[1].rstrip("=")
-            if self.fields:
 
-                for field in self.fields:
-                    if str(field["verbose_name"]) in field_expr:
+            if self.qfields:
+                for verbose_name_path, field_path in self.qfields:
+                    if verbose_name_path in field_expr:
                         field_expr = field_expr.replace(
-                            str(field["verbose_name"]), str(field["name"])
+                            verbose_name_path, field_path
                         )
 
             value_token = self.consume("VALUE")

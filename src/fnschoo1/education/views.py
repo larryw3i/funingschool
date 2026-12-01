@@ -306,6 +306,12 @@ class SchoolListView(StudentRequiredMixin, ListView):
         context = super().get_context_data(**kwargs)
         context["title"] = _("Add a School")
         context["fields"] = get_model_fields(self.model)
+        print(
+            parse_q(
+                "学校__校长__user__username=“larry” and description=‘aaa’",
+                School,
+            )
+        )
         return context
 
 
