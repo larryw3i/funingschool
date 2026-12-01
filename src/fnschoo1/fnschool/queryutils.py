@@ -1,17 +1,15 @@
 import re
-from decimal import Decimal
 from typing import Optional, Tuple
 
-from django.conf import settings
-from django.core.validators import MinValueValidator
-from django.db import models
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
+
 from .modelutils import get_model_fields
 
-q_quote_trans = ["'",'"']+str(_("q_'")).split()
 
-q_quote_trans = [str(t) for t in q_quote_trans]
+def get_q_quote_trans():
+    return ['"', "'"] + str(_("q_'")).split()
+
 
 def get_q_trans():
     q_tran_values = {
@@ -109,24 +107,44 @@ def get_q_trans():
             _("q_or"),
         ],
         "(": [
-                "(",
             _("q_("),
         ],
         ")": [
-                ")",
             _("q_)"),
         ],
-        "'": q_quote_trans,
+        "'": get_q_quote_trans(),
     }
     q_trans = {}
     for key, values in q_tran_values.items():
         for value in values:
+            value = str(value)
             if not value in q_trans:
                 q_trans[value] = key
+        if not key in q_trans:
+            q_trans[key] = key
+    q_trans = dict(
+        sorted(q_trans.items(), key=lambda kv: len(kv[0]), reverse=True)
+    )
     return q_trans
 
 
 class QLexer:
+
+    _RULES = [
+        (re.compile(r"\s+"), None),
+        (re.compile(r"\("), "LPAREN"),
+        (re.compile(r"\)"), "RPAREN"),
+        (re.compile(r"AND(?=\s|\(|\))"), "OP"),
+        (re.compile(r"OR(?=\s|\(|\))"), "OP"),
+        (re.compile(r"NOT(?=\s|\(|\))"), "OP"),
+        (re.compile(r"and(?=\s|\(|\))"), "OP"),
+        (re.compile(r"or(?=\s|\(|\))"), "OP"),
+        (re.compile(r"not(?=\s|\(|\))"), "OP"),
+        (re.compile(r"[\w\u4e00-\u9fff]+(?:__[\w]+)*="), "FIELD"),
+        (re.compile(r'"[^"]*"'), "VALUE"),
+        (re.compile(r"'[^']*'"), "VALUE"),
+        (re.compile(r"-?\d+\.?\d*"), "VALUE"),
+    ]
 
     def __init__(self, text: str):
         self.text = text
@@ -136,26 +154,9 @@ class QLexer:
         self._tokenize()
 
     def _tokenize(self):
-        rules = [
-            (r"\s+", None),
-            (r"\(", "LPAREN"),
-            (r"\)", "RPAREN"),
-            (r"AND(?=\s|\(|\))", "OP"),
-            (r"OR(?=\s|\(|\))", "OP"),
-            (r"NOT(?=\s|\(|\))", "OP"),
-            (r"and(?=\s|\(|\))", "OP"),
-            (r"or(?=\s|\(|\))", "OP"),
-            (r"not(?=\s|\(|\))", "OP"),
-            (r"[\w\u4e00-\u9fff]+(?:__[\w]+)*=", "FIELD"),
-            (r'"[^"]*"', "VALUE"),
-            (r"'[^']*'", "VALUE"),
-            (r"-?\d+\.?\d*", "VALUE"),
-        ]
-
         while self.pos < len(self.text):
             matched = False
-            for pattern, token_type in rules:
-                regex = re.compile(pattern)
+            for regex, token_type in self._RULES:
                 m = regex.match(self.text, self.pos)
                 if m:
                     if token_type:
@@ -176,6 +177,12 @@ class QParser:
         self.tokens = tokens
         self.pos = 0
         self.fields = get_model_fields(model) if model else None
+        if self.fields:
+            self.fields = sorted(
+                self.fields,
+                key=lambda f: len(str(f["verbose_name"])),
+                reverse=True,
+            )
         self.error = None
 
     def peek(self) -> Optional[Tuple[str, str]]:
@@ -272,10 +279,11 @@ class QParser:
                 return None
             field_expr = field_token[1].rstrip("=")
             if self.fields:
+
                 for field in self.fields:
-                    if str(field['verbose_name']) in field_expr:
+                    if str(field["verbose_name"]) in field_expr:
                         field_expr = field_expr.replace(
-                            str(field['verbose_name']), str(field['name'])
+                            str(field["verbose_name"]), str(field["name"])
                         )
 
             value_token = self.consume("VALUE")
@@ -288,20 +296,44 @@ class QParser:
             ):
                 raw_value = raw_value[1:-1]
 
-            if raw_value.isdigit() or (
-                raw_value.startswith("-") and raw_value[1:].isdigit()
+            # Handle special lookups
+            if field_expr.endswith("__in"):
+                parsed_value = re.split(r"[,\s]+", raw_value.strip())
+                parsed_value = [v for v in parsed_value if v]
+            elif field_expr.endswith("__range"):
+                parts = re.split(r"[,\s]+", raw_value.strip())
+                parts = [v for v in parts if v]
+                if len(parts) != 2:
+                    self.error = _(
+                        "__range requires exactly two values separated by comma or space."
+                    )
+                    return None
+                parsed_value = parts
+            elif field_expr.endswith("__isnull"):
+                parsed_value = raw_value.strip().lower() in ("true", "1", "yes")
+            elif field_expr.endswith("__regex") or field_expr.endswith(
+                "__iregex"
             ):
-                parsed_value = int(raw_value)
-            elif raw_value.count(".") == 1 and (
-                (raw_value.replace(".", "").isdigit())
-                or (
-                    raw_value.startswith("-")
-                    and raw_value[1:].replace(".", "").isdigit()
-                )
-            ):
-                parsed_value = float(raw_value)
-            else:
                 parsed_value = raw_value
+            else:
+                # Numeric conversion only for numeric lookups
+                NUMERIC_LOOKUPS = ("__gt", "__gte", "__lt", "__lte")
+                need_number = any(
+                    field_expr.endswith(lk) for lk in NUMERIC_LOOKUPS
+                )
+                if need_number:
+                    stripped = raw_value.strip()
+                    if stripped.lstrip("-").isdigit():
+                        parsed_value = int(stripped)
+                    elif (
+                        stripped.count(".") == 1
+                        and stripped.lstrip("-").replace(".", "").isdigit()
+                    ):
+                        parsed_value = float(stripped)
+                    else:
+                        parsed_value = stripped
+                else:
+                    parsed_value = raw_value
 
             return Q(**{field_expr: parsed_value})
 
@@ -317,8 +349,11 @@ def parse_q(query_string, model=None):
     _last_index = 0
     quote_count = 0
     q_trans = get_q_trans()
-    if not any([query_string.endswith(quote) for quote in q_quote_trans]):
+    q_quote_trans = get_q_quote_trans()
+
+    if sum(1 for c in query_string if c in q_quote_trans) % 2 == 1:
         query_string += q_quote_trans[0]
+
     for i, c in enumerate(query_string):
         if c in q_quote_trans:
             if quote_count % 2 == 0:

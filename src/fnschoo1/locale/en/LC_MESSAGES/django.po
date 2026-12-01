@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 02:36+0800\n"
+"POT-Creation-Date: 2026-12-01 08:10+0800\n"
 "PO-Revision-Date: 2026-05-31 20:53+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -1956,7 +1956,7 @@ msgstr ""
 msgid "Teachers List"
 msgstr ""
 
-#: education/views.py:270 education/views.py:306
+#: education/views.py:271 education/views.py:307
 msgid "Add a School"
 msgstr ""
 
@@ -2950,161 +2950,165 @@ msgstr ""
 msgid "Failed to delete email."
 msgstr ""
 
-#: fnschool/queryutils.py:12
+#: fnschool/queryutils.py:11
 msgid "q_'"
 msgstr ""
 
-#: fnschool/queryutils.py:19
+#: fnschool/queryutils.py:17
 msgid "q__exact"
 msgstr ""
 
-#: fnschool/queryutils.py:22
+#: fnschool/queryutils.py:20
 msgid "q__iexact"
 msgstr ""
 
-#: fnschool/queryutils.py:25
+#: fnschool/queryutils.py:23
 msgid "q__contains"
 msgstr ""
 
-#: fnschool/queryutils.py:28
+#: fnschool/queryutils.py:26
 msgid "q__icontains"
 msgstr ""
 
-#: fnschool/queryutils.py:31
+#: fnschool/queryutils.py:29
 msgid "q__startswith"
 msgstr ""
 
-#: fnschool/queryutils.py:34
+#: fnschool/queryutils.py:32
 msgid "q__istartswith"
 msgstr ""
 
-#: fnschool/queryutils.py:37
+#: fnschool/queryutils.py:35
 msgid "q__endswith"
 msgstr ""
 
-#: fnschool/queryutils.py:40
+#: fnschool/queryutils.py:38
 msgid "q__iendswith"
 msgstr ""
 
-#: fnschool/queryutils.py:43
+#: fnschool/queryutils.py:41
 msgid "q__regex"
 msgstr ""
 
-#: fnschool/queryutils.py:46
+#: fnschool/queryutils.py:44
 msgid "q__iregex"
 msgstr ""
 
-#: fnschool/queryutils.py:49
+#: fnschool/queryutils.py:47
 msgid "q__gt"
 msgstr ""
 
-#: fnschool/queryutils.py:52
+#: fnschool/queryutils.py:50
 msgid "q__gte"
 msgstr ""
 
-#: fnschool/queryutils.py:55
+#: fnschool/queryutils.py:53
 msgid "q__lt"
 msgstr ""
 
-#: fnschool/queryutils.py:58
+#: fnschool/queryutils.py:56
 msgid "q__lte"
 msgstr ""
 
-#: fnschool/queryutils.py:61
+#: fnschool/queryutils.py:59
 msgid "q__range"
 msgstr ""
 
-#: fnschool/queryutils.py:64
+#: fnschool/queryutils.py:62
 msgid "q__in"
 msgstr ""
 
-#: fnschool/queryutils.py:67
+#: fnschool/queryutils.py:65
 msgid "q__date"
 msgstr ""
 
-#: fnschool/queryutils.py:70
+#: fnschool/queryutils.py:68
 msgid "q__year"
 msgstr ""
 
-#: fnschool/queryutils.py:73
+#: fnschool/queryutils.py:71
 msgid "q__month"
 msgstr ""
 
-#: fnschool/queryutils.py:76
+#: fnschool/queryutils.py:74
 msgid "q__day"
 msgstr ""
 
-#: fnschool/queryutils.py:79
+#: fnschool/queryutils.py:77
 msgid "q__week"
 msgstr ""
 
-#: fnschool/queryutils.py:82
+#: fnschool/queryutils.py:80
 msgid "q__week_day"
 msgstr ""
 
-#: fnschool/queryutils.py:85
+#: fnschool/queryutils.py:83
 msgid "q__quarter"
 msgstr ""
 
-#: fnschool/queryutils.py:88
+#: fnschool/queryutils.py:86
 msgid "q__time"
 msgstr ""
 
-#: fnschool/queryutils.py:91
+#: fnschool/queryutils.py:89
 msgid "q__hour"
 msgstr ""
 
-#: fnschool/queryutils.py:94
+#: fnschool/queryutils.py:92
 msgid "q__minute"
 msgstr ""
 
-#: fnschool/queryutils.py:97
+#: fnschool/queryutils.py:95
 msgid "q__second"
 msgstr ""
 
-#: fnschool/queryutils.py:100
+#: fnschool/queryutils.py:98
 msgid "q__isnull"
 msgstr ""
 
-#: fnschool/queryutils.py:103
+#: fnschool/queryutils.py:101
 msgid "q_not"
 msgstr ""
 
-#: fnschool/queryutils.py:106
+#: fnschool/queryutils.py:104
 msgid "q_and"
 msgstr ""
 
-#: fnschool/queryutils.py:109
+#: fnschool/queryutils.py:107
 msgid "q_or"
 msgstr ""
 
-#: fnschool/queryutils.py:113
+#: fnschool/queryutils.py:110
 msgid "q_("
 msgstr ""
 
-#: fnschool/queryutils.py:117
+#: fnschool/queryutils.py:113
 msgid "q_)"
 msgstr ""
 
-#: fnschool/queryutils.py:168
+#: fnschool/queryutils.py:169
 #, python-brace-format
 msgid "Encountering characters that cannot be matched, position {0}:{1}"
 msgstr ""
 
-#: fnschool/queryutils.py:189 fnschool/queryutils.py:256
+#: fnschool/queryutils.py:196 fnschool/queryutils.py:263
 msgid "The expression ended unexpectedly."
 msgstr ""
 
-#: fnschool/queryutils.py:193
+#: fnschool/queryutils.py:200
 #, python-brace-format
 msgid "Expected expression type is {0}, but {1} ({2}) got."
 msgstr ""
 
-#: fnschool/queryutils.py:204
+#: fnschool/queryutils.py:211
 msgid "There is extra content after the expression ends."
 msgstr ""
 
 #: fnschool/queryutils.py:308
+msgid "__range requires exactly two values separated by comma or space."
+msgstr ""
+
+#: fnschool/queryutils.py:340
 #, python-brace-format
 msgid "Unexpected token: {0} ."
 msgstr ""
