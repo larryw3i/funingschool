@@ -35,6 +35,9 @@ def _get_all_model_qfields(
     """Recursively collect all fields from model and its FK related models"""
     if current_depth >= max_depth:
         return {}
+    
+    _prefix_verbose_name=prefix_verbose_name
+    _prefix_field_name=prefix_field_name
 
     all_fields = {}
     fields = get_model_fields(model)
@@ -60,11 +63,13 @@ def _get_all_model_qfields(
                 current_depth + 1,
             )
             all_fields.update(rel_fields)
+        prefix_verbose_name = _prefix_verbose_name
+        prefix_field_name = _prefix_field_name
 
     return all_fields
 
 
-def get_all_model_qfields(model, max_depth=3):
+def get_all_model_qfields(model, max_depth=4):
     qfields = _get_all_model_qfields(model, max_depth=max_depth)
     qfields = sorted(
         qfields.items(),

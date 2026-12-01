@@ -178,9 +178,9 @@ class QParser:
         self.pos = 0
         self.qfields = get_all_model_qfields(model) if model else None
         if self.qfields:
-            for f in self.qfields:
-                print(f[0], "\n", f[1])
-                print()
+            for v0, v1 in self.qfields:
+                print(v0)
+                print(v1)
         self.error = None
 
     def peek(self) -> Optional[Tuple[str, str]]:

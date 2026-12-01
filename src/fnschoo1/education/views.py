@@ -308,7 +308,7 @@ class SchoolListView(StudentRequiredMixin, ListView):
         context["fields"] = get_model_fields(self.model)
         print(
             parse_q(
-                "学校__校长__user__username=“larry” and description=‘aaa’",
+                "校长__user__username=“larry” and description=‘aaa’",
                 School,
             )
         )
