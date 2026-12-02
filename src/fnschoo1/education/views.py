@@ -51,7 +51,7 @@ from fnschool.dateutils import parse_date
 from fnschool.local import get_local
 from fnschool.modelutils import get_model_fields
 from fnschool.queryutils import parse_q
-from fnschool.views import (
+from fnschool.cookieutils import (
     get_object_orders_from_cookie,
     get_search_params_from_cookie,
 )
@@ -306,12 +306,6 @@ class SchoolListView(StudentRequiredMixin, ListView):
         context = super().get_context_data(**kwargs)
         context["title"] = _("Add a School")
         context["fields"] = get_model_fields(self.model)
-        print(
-            parse_q(
-                "校长__user__username=“larry” and description=‘aaa’",
-                School,
-            )
-        )
         return context
 
 

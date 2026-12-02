@@ -3,38 +3,26 @@ from urllib.parse import unquote
 from django.http import HttpResponse, QueryDict
 from django.shortcuts import get_object_or_404, redirect, render
 from fnschool._models import get_model_field_names
+from django.views.generic import ListView
 
+class FNListView(ListView):
+    def get_paginate_by(self, queryset):
+        return get_page_size_from_cookie(request)
 
-def get_search_params_from_cookie(request, name=None):
-    params = QueryDict()
-    name = name or request.path
-    if name.endswith("/"):
-        name = name.rstrip("/")
-    if name.startswith("/"):
-        name = name.lstrip("/")
-    if name in request.COOKIES:
-        params = unquote(request.COOKIES[name])
-        if params.startswith("?"):
-            params = consumptions_sort_params[1:]
-        params = QueryDict(params)
-        return params
-    return QueryDict()
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        queryset = queryset.select_related("meal_type", "category", "user")
+        return queryset
 
+    def paginate_queryset(self, queryset, page_size):
+        page_num = get_page_num_from_cookie(request)
+        self.kwargs[self.page_kwarg] = page_num
+        return super().paginate_queryset(queryset, page_size)
 
-def get_object_orders_from_cookie(request, name=None, model=None):
-    name = name or request.path
-    orders = []
-    params = get_search_params_from_cookie(request, name)
-    field_names = get_model_field_names(model) if model else None
-
-    if params:
-        for key, value in params.items():
-            if key.startswith("sort_"):
-                key = key[5:]
-                if not field_names or key in field_names:
-                    orders.append(f"-{key}" if value == "-" else key)
-    orders.reverse()
-    return orders or []
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["fields"] = get_model_fields(self.model)
+        return context
 
 
 def home_view(request):

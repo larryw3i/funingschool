@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 08:10+0800\n"
+"POT-Creation-Date: 2026-12-02 14:55+0800\n"
 "PO-Revision-Date: 2026-05-31 20:53+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -46,6 +46,8 @@ msgstr ""
 
 #: canteen/models.py:16 canteen/templates/canteen/category/delete.html:31
 #: canteen/templates/canteen/category/list.html:54
+#: canteen/templates/canteen/ingredient/list.cp.html:190
+#: canteen/templates/canteen/ingredient/list.cp.html:195
 #: canteen/templates/canteen/ingredient/list.html:190
 #: canteen/templates/canteen/ingredient/list.html:195
 #: canteen/templates/canteen/meal_type/list.html:50 fnprofile/models.py:51
@@ -110,6 +112,8 @@ msgstr ""
 #: canteen/models.py:278 canteen/models.py:286
 #: canteen/templates/canteen/consumption/create.html:22
 #: canteen/templates/canteen/consumption/create.html:41
+#: canteen/templates/canteen/ingredient/list.cp.html:22
+#: canteen/templates/canteen/ingredient/list.cp.html:39
 #: canteen/templates/canteen/ingredient/list.html:22
 #: canteen/templates/canteen/ingredient/list.html:39
 msgid "(None)"
@@ -150,6 +154,7 @@ msgstr ""
 
 #: canteen/models.py:160 canteen/templates/canteen/consumption/create.html:60
 #: canteen/templates/canteen/consumption/create.html:108
+#: canteen/templates/canteen/ingredient/list.cp.html:116
 #: canteen/templates/canteen/ingredient/list.html:116 canteen/views.py:97
 msgid "Ingredient Name"
 msgstr ""
@@ -162,7 +167,8 @@ msgstr ""
 msgid "Ingredient Category"
 msgstr ""
 
-#: canteen/models.py:182 canteen/templates/canteen/ingredient/list.html:131
+#: canteen/models.py:182 canteen/templates/canteen/ingredient/list.cp.html:131
+#: canteen/templates/canteen/ingredient/list.html:131
 msgid "Ingredient Quantity"
 msgstr ""
 
@@ -170,19 +176,23 @@ msgstr ""
 msgid "Unit Name of Ingredient Quantity"
 msgstr ""
 
-#: canteen/models.py:194 canteen/templates/canteen/ingredient/list.html:141
+#: canteen/models.py:194 canteen/templates/canteen/ingredient/list.cp.html:141
+#: canteen/templates/canteen/ingredient/list.html:141
 msgid "Ingredient Total Price"
 msgstr ""
 
-#: canteen/models.py:198 canteen/templates/canteen/ingredient/list.html:146
+#: canteen/models.py:198 canteen/templates/canteen/ingredient/list.cp.html:146
+#: canteen/templates/canteen/ingredient/list.html:146
 msgid "Is Ingredient Ignorable"
 msgstr ""
 
-#: canteen/models.py:201 canteen/templates/canteen/ingredient/list.html:151
+#: canteen/models.py:201 canteen/templates/canteen/ingredient/list.cp.html:151
+#: canteen/templates/canteen/ingredient/list.html:151
 msgid "Is Ingredient Disabled"
 msgstr ""
 
-#: canteen/models.py:258 canteen/templates/canteen/ingredient/list.html:5
+#: canteen/models.py:258 canteen/templates/canteen/ingredient/list.cp.html:5
+#: canteen/templates/canteen/ingredient/list.html:5
 msgid "Ingredient List"
 msgstr ""
 
@@ -337,6 +347,7 @@ msgstr ""
 #: canteen/templates/canteen/category/delete.html:48
 #: canteen/templates/canteen/category/list.html:64
 #: canteen/templates/canteen/ingredient/delete.html:34
+#: canteen/templates/canteen/ingredient/list.cp.html:208
 #: canteen/templates/canteen/ingredient/list.html:208
 #: canteen/templates/canteen/meal_type/delete.html:45
 #: canteen/templates/canteen/meal_type/list.html:60
@@ -364,6 +375,7 @@ msgid "Ingredients Count"
 msgstr ""
 
 #: canteen/templates/canteen/category/list.html:60
+#: canteen/templates/canteen/ingredient/list.cp.html:202
 #: canteen/templates/canteen/ingredient/list.html:202
 #: canteen/templates/canteen/meal_type/list.html:56
 msgid "Edit"
@@ -393,11 +405,13 @@ msgid "Consume Ingredients"
 msgstr ""
 
 #: canteen/templates/canteen/consumption/create.html:13
+#: canteen/templates/canteen/ingredient/list.cp.html:13
 #: canteen/templates/canteen/ingredient/list.html:13
 msgid "All Meal Types"
 msgstr ""
 
 #: canteen/templates/canteen/consumption/create.html:32
+#: canteen/templates/canteen/ingredient/list.cp.html:30
 #: canteen/templates/canteen/ingredient/list.html:30
 msgid "All Categories"
 msgstr ""
@@ -556,44 +570,54 @@ msgid ""
 "    "
 msgstr ""
 
+#: canteen/templates/canteen/ingredient/list.cp.html:52
 #: canteen/templates/canteen/ingredient/list.html:52
 msgid "Search ingredient ..."
 msgstr ""
 
+#: canteen/templates/canteen/ingredient/list.cp.html:57
 #: canteen/templates/canteen/ingredient/list.html:57
 msgid "Search"
 msgstr ""
 
+#: canteen/templates/canteen/ingredient/list.cp.html:60
 #: canteen/templates/canteen/ingredient/list.html:60
 msgid "Clear"
 msgstr ""
 
+#: canteen/templates/canteen/ingredient/list.cp.html:68
 #: canteen/templates/canteen/ingredient/list.html:68
 msgid "Add via template"
 msgstr ""
 
+#: canteen/templates/canteen/ingredient/list.cp.html:70
 #: canteen/templates/canteen/ingredient/list.html:70
 msgid "Add one"
 msgstr ""
 
+#: canteen/templates/canteen/ingredient/list.cp.html:71
 #: canteen/templates/canteen/ingredient/list.html:71
 msgid ""
 "Click twice within one minute to delete the selected ingredients. (Note: "
 "This is an irreversible operation.)"
 msgstr ""
 
+#: canteen/templates/canteen/ingredient/list.cp.html:73
 #: canteen/templates/canteen/ingredient/list.html:73
 msgid "Delete selected Ingredients"
 msgstr ""
 
+#: canteen/templates/canteen/ingredient/list.cp.html:83
 #: canteen/templates/canteen/ingredient/list.html:83
 msgid "Locate the updated element."
 msgstr ""
 
+#: canteen/templates/canteen/ingredient/list.cp.html:95
 #: canteen/templates/canteen/ingredient/list.html:95
 msgid "Select all ingredients."
 msgstr ""
 
+#: canteen/templates/canteen/ingredient/list.cp.html:104
 #: canteen/templates/canteen/ingredient/list.html:104
 #, python-format
 msgid ""
@@ -602,22 +626,27 @@ msgid ""
 "                  "
 msgstr ""
 
+#: canteen/templates/canteen/ingredient/list.cp.html:113
 #: canteen/templates/canteen/ingredient/list.html:113
 msgid "Ingredient Storage Data"
 msgstr ""
 
+#: canteen/templates/canteen/ingredient/list.cp.html:121
 #: canteen/templates/canteen/ingredient/list.html:121
 msgid "Ingredient Meal Type Name"
 msgstr ""
 
+#: canteen/templates/canteen/ingredient/list.cp.html:126
 #: canteen/templates/canteen/ingredient/list.html:126
 msgid "Ingredient Category Name"
 msgstr ""
 
+#: canteen/templates/canteen/ingredient/list.cp.html:136
 #: canteen/templates/canteen/ingredient/list.html:136
 msgid "Ingredient Quantity Unit Name"
 msgstr ""
 
+#: canteen/templates/canteen/ingredient/list.cp.html:163
 #: canteen/templates/canteen/ingredient/list.html:163
 msgid "It helps you check/delete the ingredients."
 msgstr ""
@@ -705,11 +734,11 @@ msgid ""
 "      Edit Meal Type %(instance_name)s ."
 msgstr ""
 
-#: canteen/views.py:81 canteen/views.py:1242
+#: canteen/views.py:81 canteen/views.py:1268
 msgid "(1)"
 msgstr ""
 
-#: canteen/views.py:81 canteen/views.py:1234
+#: canteen/views.py:81 canteen/views.py:1260
 msgid "(2)"
 msgstr ""
 
@@ -809,44 +838,44 @@ msgid ""
 "and cannot be saved. Please modify it again."
 msgstr ""
 
-#: canteen/views.py:769
+#: canteen/views.py:795
 #, python-brace-format
 msgid "{meal_type}:{meal_type_total_price}"
 msgstr ""
 
-#: canteen/views.py:778
+#: canteen/views.py:804
 #, python-brace-format
 msgid "{month}:{total_price}"
 msgstr ""
 
-#: canteen/views.py:779
+#: canteen/views.py:805
 #, python-brace-format
 msgid "{year}.{month}"
 msgstr ""
 
-#: canteen/views.py:818
+#: canteen/views.py:844
 msgid "Please upload a file in \"xlsx\" format."
 msgstr ""
 
-#: canteen/views.py:972
+#: canteen/views.py:998
 msgid "Purchased Ingredients Sheet"
 msgstr ""
 
-#: canteen/views.py:992
+#: canteen/views.py:1018
 msgid "the FNSCHOOL Authors"
-msgstr ""
-
-#: canteen/views.py:1008
-#, python-brace-format
-msgid "Purchased Ingredients WorkBook ({0})"
 msgstr ""
 
 #: canteen/views.py:1034
 #, python-brace-format
+msgid "Purchased Ingredients WorkBook ({0})"
+msgstr ""
+
+#: canteen/views.py:1060
+#, python-brace-format
 msgid "Canteen Daybook WorkBook ({month}) of {affiliation} ({timestamp})"
 msgstr ""
 
-#: canteen/views.py:1267
+#: canteen/views.py:1293
 msgid "Canteen manager profile saved successfully."
 msgstr ""
 
@@ -3091,24 +3120,24 @@ msgstr ""
 msgid "Encountering characters that cannot be matched, position {0}:{1}"
 msgstr ""
 
-#: fnschool/queryutils.py:196 fnschool/queryutils.py:263
+#: fnschool/queryutils.py:194 fnschool/queryutils.py:261
 msgid "The expression ended unexpectedly."
 msgstr ""
 
-#: fnschool/queryutils.py:200
+#: fnschool/queryutils.py:198
 #, python-brace-format
 msgid "Expected expression type is {0}, but {1} ({2}) got."
 msgstr ""
 
-#: fnschool/queryutils.py:211
+#: fnschool/queryutils.py:209
 msgid "There is extra content after the expression ends."
 msgstr ""
 
-#: fnschool/queryutils.py:308
+#: fnschool/queryutils.py:306
 msgid "__range requires exactly two values separated by comma or space."
 msgstr ""
 
-#: fnschool/queryutils.py:340
+#: fnschool/queryutils.py:338
 #, python-brace-format
 msgid "Unexpected token: {0} ."
 msgstr ""

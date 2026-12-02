@@ -41,16 +41,16 @@ from django.views.generic import (
     CreateView,
     DeleteView,
     DetailView,
-    ListView,
     UpdateView,
 )
-from fnschool import _
+from fnschool import FNListView
 from fnschool.dateutils import parse_date
 from fnschool.local import get_local
-from fnschool.views import (
+from fnschool.cookieutils import (
     get_object_orders_from_cookie,
     get_search_params_from_cookie,
 )
+from fnschool.modelutils import get_model_fields
 from openpyxl import Workbook
 from openpyxl.comments import Comment
 from openpyxl.styles import Alignment, Font
@@ -586,6 +586,32 @@ def edit_ingredient(request, ingredient_id):
     return render(request, "canteen/ingredient/update.html", {"form": form})
 
 
+class IngredientListView(CanteenManagerRequiredMixin,FNListView):
+    model = Ingredient
+    template_name = "canteen/ingredient_list.html"
+    context_object_name = "ingredients"
+    paginate_by = 20
+    max_page_size = 200
+
+    def get_paginate_by(self, queryset):
+        return get_page_size_from_cookie(request)
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        queryset = queryset.select_related("meal_type", "category", "user")
+        return queryset
+
+    def paginate_queryset(self, queryset, page_size):
+        page_num = get_page_num_from_cookie(request)
+        self.kwargs[self.page_kwarg] = page_num
+        return super().paginate_queryset(queryset, page_size)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["fields"] = get_model_fields(self.model)
+        return context
+
+
 @canteen_manager_required
 def list_ingredients(request):
     search_params = get_search_params_from_cookie(request)
@@ -1095,7 +1121,7 @@ class MealTypeCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-class MealTypeListView(LoginRequiredMixin, ListView):
+class MealTypeListView(LoginRequiredMixin, FNListView):
     model = MealType
     template_name = "canteen/meal_type/list.html"
     context_object_name = "meal_types"
@@ -1175,7 +1201,7 @@ class CategoryCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-class CategoryListView(LoginRequiredMixin, ListView):
+class CategoryListView(LoginRequiredMixin, FNListView):
     model = Category
     template_name = "canteen/category/list.html"
     context_object_name = "categories"

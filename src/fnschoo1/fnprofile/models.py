@@ -36,7 +36,7 @@ from django.views.generic import CreateView
 from fnschool import *
 from fnschool import _
 from fnschool.local import get_local
-from fnschool.views import get_object_orders_from_cookie
+from fnschool.cookieutils import get_object_orders_from_cookie
 
 default_timedelta = timedelta(minutes=5)
 resend_verification_email_timedelta = 1 * default_timedelta

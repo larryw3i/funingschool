@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 08:10+0800\n"
+"POT-Creation-Date: 2026-12-02 14:55+0800\n"
 "PO-Revision-Date: 2026-12-01 08:11+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -43,6 +43,8 @@ msgstr "默认类"
 
 #: canteen/models.py:16 canteen/templates/canteen/category/delete.html:31
 #: canteen/templates/canteen/category/list.html:54
+#: canteen/templates/canteen/ingredient/list.cp.html:190
+#: canteen/templates/canteen/ingredient/list.cp.html:195
 #: canteen/templates/canteen/ingredient/list.html:190
 #: canteen/templates/canteen/ingredient/list.html:195
 #: canteen/templates/canteen/meal_type/list.html:50 fnprofile/models.py:51
@@ -107,6 +109,8 @@ msgstr "已禁用"
 #: canteen/models.py:278 canteen/models.py:286
 #: canteen/templates/canteen/consumption/create.html:22
 #: canteen/templates/canteen/consumption/create.html:41
+#: canteen/templates/canteen/ingredient/list.cp.html:22
+#: canteen/templates/canteen/ingredient/list.cp.html:39
 #: canteen/templates/canteen/ingredient/list.html:22
 #: canteen/templates/canteen/ingredient/list.html:39
 msgid "(None)"
@@ -147,6 +151,7 @@ msgstr "创建时间"
 
 #: canteen/models.py:160 canteen/templates/canteen/consumption/create.html:60
 #: canteen/templates/canteen/consumption/create.html:108
+#: canteen/templates/canteen/ingredient/list.cp.html:116
 #: canteen/templates/canteen/ingredient/list.html:116 canteen/views.py:97
 msgid "Ingredient Name"
 msgstr "食材名"
@@ -159,7 +164,8 @@ msgstr "餐类"
 msgid "Ingredient Category"
 msgstr "大类"
 
-#: canteen/models.py:182 canteen/templates/canteen/ingredient/list.html:131
+#: canteen/models.py:182 canteen/templates/canteen/ingredient/list.cp.html:131
+#: canteen/templates/canteen/ingredient/list.html:131
 msgid "Ingredient Quantity"
 msgstr "数量"
 
@@ -167,19 +173,23 @@ msgstr "数量"
 msgid "Unit Name of Ingredient Quantity"
 msgstr "数量单位"
 
-#: canteen/models.py:194 canteen/templates/canteen/ingredient/list.html:141
+#: canteen/models.py:194 canteen/templates/canteen/ingredient/list.cp.html:141
+#: canteen/templates/canteen/ingredient/list.html:141
 msgid "Ingredient Total Price"
 msgstr "总价"
 
-#: canteen/models.py:198 canteen/templates/canteen/ingredient/list.html:146
+#: canteen/models.py:198 canteen/templates/canteen/ingredient/list.cp.html:146
+#: canteen/templates/canteen/ingredient/list.html:146
 msgid "Is Ingredient Ignorable"
 msgstr "不入库"
 
-#: canteen/models.py:201 canteen/templates/canteen/ingredient/list.html:151
+#: canteen/models.py:201 canteen/templates/canteen/ingredient/list.cp.html:151
+#: canteen/templates/canteen/ingredient/list.html:151
 msgid "Is Ingredient Disabled"
 msgstr "禁用"
 
-#: canteen/models.py:258 canteen/templates/canteen/ingredient/list.html:5
+#: canteen/models.py:258 canteen/templates/canteen/ingredient/list.cp.html:5
+#: canteen/templates/canteen/ingredient/list.html:5
 msgid "Ingredient List"
 msgstr "食材列表"
 
@@ -343,6 +353,7 @@ msgstr ""
 #: canteen/templates/canteen/category/delete.html:48
 #: canteen/templates/canteen/category/list.html:64
 #: canteen/templates/canteen/ingredient/delete.html:34
+#: canteen/templates/canteen/ingredient/list.cp.html:208
 #: canteen/templates/canteen/ingredient/list.html:208
 #: canteen/templates/canteen/meal_type/delete.html:45
 #: canteen/templates/canteen/meal_type/list.html:60
@@ -373,6 +384,7 @@ msgid "Ingredients Count"
 msgstr "食材数量"
 
 #: canteen/templates/canteen/category/list.html:60
+#: canteen/templates/canteen/ingredient/list.cp.html:202
 #: canteen/templates/canteen/ingredient/list.html:202
 #: canteen/templates/canteen/meal_type/list.html:56
 msgid "Edit"
@@ -407,11 +419,13 @@ msgid "Consume Ingredients"
 msgstr "食材出库"
 
 #: canteen/templates/canteen/consumption/create.html:13
+#: canteen/templates/canteen/ingredient/list.cp.html:13
 #: canteen/templates/canteen/ingredient/list.html:13
 msgid "All Meal Types"
 msgstr "所有餐类"
 
 #: canteen/templates/canteen/consumption/create.html:32
+#: canteen/templates/canteen/ingredient/list.cp.html:30
 #: canteen/templates/canteen/ingredient/list.html:30
 msgid "All Categories"
 msgstr "所有大类"
@@ -581,44 +595,54 @@ msgstr ""
 "    确定要删除这个 食材 吗？此操作不可恢复。\n"
 "    "
 
+#: canteen/templates/canteen/ingredient/list.cp.html:52
 #: canteen/templates/canteen/ingredient/list.html:52
 msgid "Search ingredient ..."
 msgstr "搜索食材......"
 
+#: canteen/templates/canteen/ingredient/list.cp.html:57
 #: canteen/templates/canteen/ingredient/list.html:57
 msgid "Search"
 msgstr "搜索"
 
+#: canteen/templates/canteen/ingredient/list.cp.html:60
 #: canteen/templates/canteen/ingredient/list.html:60
 msgid "Clear"
 msgstr "清除"
 
+#: canteen/templates/canteen/ingredient/list.cp.html:68
 #: canteen/templates/canteen/ingredient/list.html:68
 msgid "Add via template"
 msgstr "通过模板添加"
 
+#: canteen/templates/canteen/ingredient/list.cp.html:70
 #: canteen/templates/canteen/ingredient/list.html:70
 msgid "Add one"
 msgstr "添加一个"
 
+#: canteen/templates/canteen/ingredient/list.cp.html:71
 #: canteen/templates/canteen/ingredient/list.html:71
 msgid ""
 "Click twice within one minute to delete the selected ingredients. (Note: "
 "This is an irreversible operation.)"
 msgstr "60 秒内点两次此按钮才会触发删除操作。（注意：食材被删除后不可恢复。）"
 
+#: canteen/templates/canteen/ingredient/list.cp.html:73
 #: canteen/templates/canteen/ingredient/list.html:73
 msgid "Delete selected Ingredients"
 msgstr "删除已选食材"
 
+#: canteen/templates/canteen/ingredient/list.cp.html:83
 #: canteen/templates/canteen/ingredient/list.html:83
 msgid "Locate the updated element."
 msgstr "更新后定位。"
 
+#: canteen/templates/canteen/ingredient/list.cp.html:95
 #: canteen/templates/canteen/ingredient/list.html:95
 msgid "Select all ingredients."
 msgstr "选择全部食材。"
 
+#: canteen/templates/canteen/ingredient/list.cp.html:104
 #: canteen/templates/canteen/ingredient/list.html:104
 #, python-format
 msgid ""
@@ -630,22 +654,27 @@ msgstr ""
 "                    （%(ingredients_len)s）\n"
 "                  "
 
+#: canteen/templates/canteen/ingredient/list.cp.html:113
 #: canteen/templates/canteen/ingredient/list.html:113
 msgid "Ingredient Storage Data"
 msgstr "入库日期"
 
+#: canteen/templates/canteen/ingredient/list.cp.html:121
 #: canteen/templates/canteen/ingredient/list.html:121
 msgid "Ingredient Meal Type Name"
 msgstr "餐类"
 
+#: canteen/templates/canteen/ingredient/list.cp.html:126
 #: canteen/templates/canteen/ingredient/list.html:126
 msgid "Ingredient Category Name"
 msgstr "大类"
 
+#: canteen/templates/canteen/ingredient/list.cp.html:136
 #: canteen/templates/canteen/ingredient/list.html:136
 msgid "Ingredient Quantity Unit Name"
 msgstr "数量单位"
 
+#: canteen/templates/canteen/ingredient/list.cp.html:163
 #: canteen/templates/canteen/ingredient/list.html:163
 msgid "It helps you check/delete the ingredients."
 msgstr "自由标记，用于检查和删除食材、核对单据等等。"
@@ -755,11 +784,11 @@ msgstr ""
 "\n"
 "编辑餐类（ %(instance_name)s ）。"
 
-#: canteen/views.py:81 canteen/views.py:1242
+#: canteen/views.py:81 canteen/views.py:1268
 msgid "(1)"
 msgstr "（1）"
 
-#: canteen/views.py:81 canteen/views.py:1234
+#: canteen/views.py:81 canteen/views.py:1260
 msgid "(2)"
 msgstr "（2）"
 
@@ -869,44 +898,44 @@ msgstr ""
 "单价（{unit_price}）的小数位数已经多于 {decimal_prec} 位，保存失败，请更改总"
 "价和数量。"
 
-#: canteen/views.py:769
+#: canteen/views.py:795
 #, python-brace-format
 msgid "{meal_type}:{meal_type_total_price}"
 msgstr "{meal_type}：{meal_type_total_price}"
 
-#: canteen/views.py:778
+#: canteen/views.py:804
 #, python-brace-format
 msgid "{month}:{total_price}"
 msgstr "{month}：{total_price}"
 
-#: canteen/views.py:779
+#: canteen/views.py:805
 #, python-brace-format
 msgid "{year}.{month}"
 msgstr "{year}年{month}月"
 
-#: canteen/views.py:818
+#: canteen/views.py:844
 msgid "Please upload a file in \"xlsx\" format."
 msgstr "请上传 “xlsx” 格式的文件。"
 
-#: canteen/views.py:972
+#: canteen/views.py:998
 msgid "Purchased Ingredients Sheet"
 msgstr "购入食材表"
 
-#: canteen/views.py:992
+#: canteen/views.py:1018
 msgid "the FNSCHOOL Authors"
 msgstr "FNSCHOOL 的作者们"
 
-#: canteen/views.py:1008
+#: canteen/views.py:1034
 #, python-brace-format
 msgid "Purchased Ingredients WorkBook ({0})"
 msgstr "购入食材工作表（{0}）"
 
-#: canteen/views.py:1034
+#: canteen/views.py:1060
 #, python-brace-format
 msgid "Canteen Daybook WorkBook ({month}) of {affiliation} ({timestamp})"
 msgstr "（{month}）{affiliation}食堂出入库工作簿（{timestamp}）"
 
-#: canteen/views.py:1267
+#: canteen/views.py:1293
 msgid "Canteen manager profile saved successfully."
 msgstr "食堂管理员的信息保存成功。"
 
@@ -3257,24 +3286,24 @@ msgstr "）"
 msgid "Encountering characters that cannot be matched, position {0}:{1}"
 msgstr "遇到无法匹配的字符，位置 {0}：{1}"
 
-#: fnschool/queryutils.py:196 fnschool/queryutils.py:263
+#: fnschool/queryutils.py:194 fnschool/queryutils.py:261
 msgid "The expression ended unexpectedly."
 msgstr "表达式异常结束。"
 
-#: fnschool/queryutils.py:200
+#: fnschool/queryutils.py:198
 #, python-brace-format
 msgid "Expected expression type is {0}, but {1} ({2}) got."
 msgstr "期待的表达式类型是 {0}，但是得到 {1} （{2}）。"
 
-#: fnschool/queryutils.py:211
+#: fnschool/queryutils.py:209
 msgid "There is extra content after the expression ends."
 msgstr "表达式结尾有多余的内容。"
 
-#: fnschool/queryutils.py:308
+#: fnschool/queryutils.py:306
 msgid "__range requires exactly two values separated by comma or space."
 msgstr "__range 需要两个用逗号或空格分隔的值。"
 
-#: fnschool/queryutils.py:340
+#: fnschool/queryutils.py:338
 #, python-brace-format
 msgid "Unexpected token: {0} ."
 msgstr "异常词元：{0} 。"
