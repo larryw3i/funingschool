@@ -40,7 +40,7 @@ from django.utils.encoding import escape_uri_path
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 from fnschool.cookieutils import (
-    get_object_orders_from_cookie,
+    get_ordering_from_cookie,
     get_search_params_from_cookie,
 )
 from fnschool.dateutils import parse_date
@@ -332,7 +332,7 @@ def create_consumptions(request, ingredient_id=None):
     )
 
     ingredients = Ingredient.objects
-    orders = get_object_orders_from_cookie(request, model=Ingredient)
+    orders = get_ordering_from_cookie(request, model=Ingredient)
     ingredients = (
         ingredients.filter(queries).order_by(*orders)
         if orders
@@ -747,7 +747,7 @@ def list_ingredients(request):
     ingredients = ingredients.filter(queries)
 
     if ingredients.count():
-        orders = get_object_orders_from_cookie(request, model=Ingredient)
+        orders = get_ordering_from_cookie(request, model=Ingredient)
         if len(orders) < 1:
             ingredients = ingredients.order_by("storage_date", "category")
         else:
@@ -1134,7 +1134,7 @@ class MealTypeListView(LoginRequiredMixin, FNListView):
 
     def get_ordering(self):
         request = self.request
-        self.ordering = get_object_orders_from_cookie(request, model=self.model)
+        self.ordering = get_ordering_from_cookie(request, model=self.model)
         return self.ordering
 
     def paginate_queryset(self, queryset, page_size):
@@ -1213,7 +1213,7 @@ class CategoryListView(LoginRequiredMixin, FNListView):
 
     def get_ordering(self):
         request = self.request
-        self.ordering = get_object_orders_from_cookie(request, model=self.model)
+        self.ordering = get_ordering_from_cookie(request, model=self.model)
         return self.ordering
 
     def paginate_queryset(self, queryset, page_size):

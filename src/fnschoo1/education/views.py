@@ -40,7 +40,7 @@ from django.utils.translation import activate
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 from fnschool.cookieutils import (
-    get_object_orders_from_cookie,
+    get_ordering_from_cookie,
     get_search_params_from_cookie,
 )
 from fnschool.dateutils import parse_date
@@ -145,7 +145,7 @@ class TeacherLeaveListView(TeacherRequiredMixin, FNListView):
 
     def get_ordering(self):
         request = self.request
-        self.ordering = get_object_orders_from_cookie(request, model=self.model)
+        self.ordering = get_ordering_from_cookie(request, model=self.model)
         return self.ordering
 
     def paginate_queryset(self, queryset, page_size):
@@ -192,7 +192,7 @@ class CourseListView(TeacherRequiredMixin, FNListView):
 
     def get_ordering(self):
         request = self.request
-        self.ordering = get_object_orders_from_cookie(request, model=self.model)
+        self.ordering = get_ordering_from_cookie(request, model=self.model)
         return self.ordering
 
     def paginate_queryset(self, queryset, page_size):
@@ -223,7 +223,7 @@ class TeacherListView(TeacherRequiredMixin, FNListView):
 
     def get_ordering(self):
         request = self.request
-        self.ordering = get_object_orders_from_cookie(request, model=self.model)
+        self.ordering = get_ordering_from_cookie(request, model=self.model)
         return self.ordering
 
     def paginate_queryset(self, queryset, page_size):
@@ -275,7 +275,7 @@ class SchoolListView(StudentRequiredMixin, FNListView):
 
     def get_ordering(self):
         request = self.request
-        self.ordering = get_object_orders_from_cookie(request, model=self.model)
+        self.ordering = get_ordering_from_cookie(request, model=self.model)
         return self.ordering
 
     def paginate_queryset(self, queryset, page_size):
@@ -313,7 +313,7 @@ class StudentListView(StudentRequiredMixin, FNListView):
 
     def get_ordering(self):
         request = self.request
-        self.ordering = get_object_orders_from_cookie(request, model=self.model)
+        self.ordering = get_ordering_from_cookie(request, model=self.model)
         return self.ordering
 
     def paginate_queryset(self, queryset, page_size):

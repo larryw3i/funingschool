@@ -7,7 +7,11 @@
   <thead>
     <tr>
       {% for f in fields %}
-        <th>{{ f.verbose_name }}</th>
+        <th onclick='set_ordering_to_cookie("{{ f.name }}")'>
+          {% if f.name in ordering %}&#8593;{% endif %}
+          {% if '-'|add:f.name in ordering %}&#8595;{% endif %}
+          {{ f.verbose_name }}
+        </th>
       {% endfor %}
       <th>
         {% if new_item_url %}

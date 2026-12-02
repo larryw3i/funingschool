@@ -12,7 +12,7 @@ from django.views.generic import (
 )
 from fnschool.cookieutils import (
     get_model_field_names,
-    get_object_orders_from_cookie,
+    get_ordering_from_cookie,
     get_page_num_from_cookie,
     get_page_size_from_cookie,
     get_search_params_from_cookie,
@@ -37,6 +37,18 @@ class FNCreateView(CreateView):
 
 
 class FNListView(ListView):
+
+    def get_ordering(self):
+        sort_field = self.request.GET.get("sort", "")
+        sort_dir = self.request.GET.get("dir", "asc")
+
+        if sort_field:
+            if sort_dir == "desc":
+                return f"-{sort_field}"
+            return sort_field
+
+        return ["-updated_at"]
+
     def get_paginate_by(self, queryset):
         return get_page_size_from_cookie(self.request)
 
@@ -51,6 +63,7 @@ class FNListView(ListView):
         context["new_item_label"] = _("New {0}").format(
             self.model._meta.verbose_name
         )
+        context["ordering"] = self.get_ordering()
         return context
 
 

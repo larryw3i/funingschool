@@ -53,12 +53,10 @@ function make_table_row_highlight(query, time_data) {
 }
 
 function get_cookie(name) {
-  var value = `; ${document.cookie}`
-  var parts = value.split(`; ${name}=`)
-  if (parts.length === 2) {
-    return parts.pop().split(';').shift()
-  }
-  return null
+  var cookie_value = document.cookie.match(
+    '(^|;)\\s*' + name + '\\s*=\\s*([^;]+)'
+  )
+  return cookie_value ? decodeURIComponent(cookie_value.pop()) : null
 }
 
 function delete_cookie(name) {
@@ -79,10 +77,11 @@ function set_simple_cookie(key, value) {
   }
   var expiry_date = new Date()
   expiry_date.setFullYear(expiry_date.getFullYear() + 6)
+  value = encodeURIComponent(value)
   document.cookie = `${key}=${value}; expires=${expiry_date.toUTCString()}; path=/`
 }
 
-function get_search_params_from_cookie(name) {
+function get_search_params_from_cookie(name = window.location.path) {
   name = name.replace(/^\/+|\/+$/g, '')
   var cookie_value = get_cookie(name)
   if (cookie_value == null) {
@@ -92,7 +91,11 @@ function get_search_params_from_cookie(name) {
   return search_params
 }
 
-function set_search_params_to_cookie(name, key, value) {
+function set_search_params_to_cookie(
+  key,
+  value,
+  name = window.location.pathname
+) {
   name = name.replace(/^\/+|\/+$/g, '')
   var params = get_search_params_from_cookie(name)
   params = params == null ? new URLSearchParams() : params
@@ -108,11 +111,41 @@ function set_search_params_to_cookie(name, key, value) {
   return params
 }
 
-function set_sort_params_to_cookie(name, key) {
-  var cookie_name = name
-  key = 'sort_' + key
-  var params = get_search_params_from_cookie(cookie_name)
-  var value = params == null ? '' : params.get(key, '')
+function set_ordering_to_cookie(field_name) {
+  const _name = window.location.pathname
+  const param_name = 'ordering'
+  let params = get_search_params_from_cookie(name)
+
+  if (!params) {
+    params = new URLSearchParams()
+  }
+
+  const current_ordering = params.get(param_name) || ''
+  const ascending_field = '+' + field_name
+  const descending_field = '-' + field_name
+
+  let new_ordering = ''
+
+  if (current_ordering.includes(ascending_field)) {
+    new_ordering = current_ordering.replace(ascending_field, '')
+    new_ordering = descending_field + new_ordering
+  } else if (current_ordering.includes(descending_field)) {
+    new_ordering = current_ordering.replace(descending_field, '')
+    new_ordering = ascending_field + new_ordering
+  } else {
+    new_ordering = ascending_field + current_ordering
+  }
+
+  params.set(param_name, new_ordering)
+  set_search_params_to_cookie(param_name, new_ordering)
+  window.location.reload()
+}
+
+function set_sort_params_to_cookie(field_name) {
+  var name = window.location.pathname
+  var params = get_search_params_from_cookie(name)
+  var ordering = params == null ? '' : params.get('ordering', '')
+
   value =
     value == '' || value == null
       ? '+'

@@ -26,7 +26,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import CreateView
 from fnschool import _
 from fnschool.cookieutils import (
-    get_object_orders_from_cookie,
+    get_ordering_from_cookie,
     get_search_params_from_cookie,
 )
 
