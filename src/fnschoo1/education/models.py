@@ -509,6 +509,11 @@ class School(models.Model):
         help_text=_("Higher-level school or education department"),
     )
 
+    is_active = models.BooleanField(
+        _("Active"),
+        default=True,
+        help_text=_("Whether this school is active"),
+    )
     created_at = models.DateTimeField(
         _("Created At"),
         auto_now_add=True,

@@ -139,10 +139,16 @@ class SchoolCreateForm(forms.ModelForm):
             "emblem": forms.ClearableFileInput(attrs={"class": "form-control"}),
             "school_motto": forms.TextInput(attrs={"class": "form-control"}),
             "learning_motto": forms.TextInput(attrs={"class": "form-control"}),
-            "superior_organization": forms.TextInput(
-                attrs={"class": "form-control"}
-            ),
         }
+        pass
+
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        if instance.superior_organization:
+            instance.is_active = False
+        if commit:
+            instance.save()
+        return instance
         pass
 
 
