@@ -1,0 +1,37 @@
+{# includes/_list_table.html #}
+{% load i18n %}
+{% load fnschool_tags %}
+{% load crispy_forms_tags %}
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      {% for f in fields %}
+        <th>{{ f.verbose_name }}</th>
+      {% endfor %}
+      <th>
+        {% if new_item_url %}
+          <a href="{{ new_item_url }}"
+             target="{{ new_item_url }}"
+             class="text-link"
+             class="btn btn-primary">{{ new_item_label }}</a>
+        {% endif %}
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for obj in object_list %}
+      <tr>
+        {% for f in fields %}
+          <td>{{ obj|auto_format:f.name }}</td>
+        {% endfor %}
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="{{ fields|length }}">{% trans "No data found." %}</td>
+        <td></td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% include "includes/_paginator.html" %}

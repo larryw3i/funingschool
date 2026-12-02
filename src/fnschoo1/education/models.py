@@ -499,9 +499,11 @@ class School(models.Model):
         help_text=_("Learning motto or academic atmosphere"),
     )
 
-    superior_organization = models.CharField(
-        _("Superior Organization"),
-        max_length=256,
+    superior_organization = models.ForeignKey(
+        "self",
+        on_delete=models.SET_NULL,
+        verbose_name=_("Superior Organization"),
+        related_name="subordinate_schools",
         blank=True,
         null=True,
         help_text=_("Higher-level school or education department"),

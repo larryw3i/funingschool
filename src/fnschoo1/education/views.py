@@ -297,8 +297,9 @@ class SchoolListView(StudentRequiredMixin, FNListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["title"] = _("Add a School")
+        context["title"] = _("Schools' List")
         context["fields"] = get_model_fields(self.model)
+        context["new_item_url"] = reverse_lazy("education:create_school")
         return context
 
 
