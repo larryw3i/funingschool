@@ -29,6 +29,11 @@
         {% for f in fields %}
           <td>{{ obj|auto_format:f.name }}</td>
         {% endfor %}
+        <td>
+          {% if update_url_prefix %}
+            <a href="{% url update_url_prefix pk=obj.pk %}">{% trans "Edit" %}</a>
+          {% endif %}
+        </td>
       </tr>
     {% empty %}
       <tr>

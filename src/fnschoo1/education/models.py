@@ -514,6 +514,14 @@ class School(models.Model):
         default=True,
         help_text=_("Whether this school is active"),
     )
+    activation_remark = models.TextField(
+        _("Activation Remark"),
+        blank=True,
+        null=True,
+        help_text=_(
+            "Remark explaining why the school's active status was changed"
+        ),
+    )
     created_at = models.DateTimeField(
         _("Created At"),
         auto_now_add=True,

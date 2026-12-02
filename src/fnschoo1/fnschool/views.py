@@ -2,6 +2,7 @@ from urllib.parse import unquote
 
 from django.http import HttpResponse, QueryDict
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import (
     CreateView,
@@ -64,6 +65,10 @@ class FNListView(ListView):
             self.model._meta.verbose_name
         )
         context["ordering"] = self.get_ordering()
+        context["update_url_prefix"] = getattr(self, "update_url_prefix", None)
+        new_item_url = getattr(self, "new_item_url", None)
+        if new_item_url:
+            context["new_item_url"] = reverse_lazy(new_item_url)
         return context
 
 

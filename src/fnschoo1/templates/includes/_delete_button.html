@@ -1,0 +1,9 @@
+{% load i18n %}
+{% if delete_url %}
+  <button type="button"
+          class="btn btn-danger"
+          data-delete-url="{{ delete_url }}"
+          data-csrf-token="{{ csrf_token }}"
+          data-confirm-message='{% trans "Are you sure you want to delete this item?" %}'
+          onclick="delete_object(this)">{% trans "Delete" %}</button>
+{% endif %}

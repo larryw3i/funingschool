@@ -47,10 +47,17 @@ from fnschool.dateutils import parse_date
 from fnschool.local import get_local
 from fnschool.modelutils import get_model_fields
 from fnschool.queryutils import parse_q
-from fnschool.views import FNCreateView, FNDetailView, FNListView, FNUpdateView
+from fnschool.views import (
+    FNCreateView,
+    FNDeleteView,
+    FNDetailView,
+    FNListView,
+    FNUpdateView,
+)
 
 from .forms import (
     SchoolCreateForm,
+    SchoolUpdateForm,
     StudentProfileForm,
     TeacherLeaveCreateForm,
     TeacherProfileForm,
@@ -270,6 +277,9 @@ class SchoolListView(StudentRequiredMixin, FNListView):
     template_name = "education/school/list.html"
     context_object_name = "schools"
 
+    new_item_url = "education:create_school"
+    update_url_prefix = "education:update_school"
+
     paginate_by = 10
     paginate_orphans = 2
 
@@ -299,8 +309,34 @@ class SchoolListView(StudentRequiredMixin, FNListView):
         context = super().get_context_data(**kwargs)
         context["title"] = _("Schools' List")
         context["fields"] = get_model_fields(self.model)
-        context["new_item_url"] = reverse_lazy("education:create_school")
         return context
+
+
+class SchoolUpdateView(TeacherRequiredMixin, FNUpdateView):
+    model = School
+    form_class = SchoolUpdateForm
+    template_name = "education/school/edit.html"
+    success_url = reverse_lazy("education:list_schools")
+
+    def get_queryset(self):
+        # Only allow editing schools created by current user
+        return super().get_queryset().filter(creator__user=self.request.user)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["title"] = _("Edit School")
+        context["delete_url"] = reverse_lazy(
+            "education:delete_school", kwargs={"pk": self.object.pk}
+        )
+        return context
+
+
+class SchoolDeleteView(TeacherRequiredMixin, FNDeleteView):
+    model = School
+    success_url = reverse_lazy("education:list_schools")
+
+    def get_queryset(self):
+        return super().get_queryset().filter(creator__user=self.request.user)
 
 
 class StudentListView(StudentRequiredMixin, FNListView):

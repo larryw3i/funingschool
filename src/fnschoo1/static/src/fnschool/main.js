@@ -265,4 +265,27 @@ function set_page(num) {
   location.reload()
 }
 
+function delete_object(button) {
+  var delete_url = button.getAttribute('data-delete-url')
+  var csrf_token = button.getAttribute('data-csrf-token')
+  var confirm_message = button.getAttribute('data-confirm-message')
+
+  if (!confirm(confirm_message)) {
+    return
+  }
+
+  var form = document.createElement('form')
+  form.method = 'POST'
+  form.action = delete_url
+
+  var csrf_input = document.createElement('input')
+  csrf_input.type = 'hidden'
+  csrf_input.name = 'csrfmiddlewaretoken'
+  csrf_input.value = csrf_token
+
+  form.appendChild(csrf_input)
+  document.body.appendChild(form)
+  form.submit()
+}
+
 // The end.

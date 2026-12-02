@@ -13,7 +13,6 @@ def get_ordering_from_cookie(request, model=None, name=None):
 
     ordering = []
     ordering_param = params.get("ordering", "")
-    print(params, ordering_param)
     if ordering_param:
         field_orders = re.findall(r"[+-][^+-]+", ordering_param)
         for field_order in field_orders:

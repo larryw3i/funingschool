@@ -152,4 +152,110 @@ class SchoolCreateForm(forms.ModelForm):
         pass
 
 
+class SchoolReviewForm(forms.ModelForm):
+    class Meta:
+        model = School
+        fields = "__all__"
+
+        current_year = date.today().year
+        year_range = list(range(current_year - 100, current_year + 1))
+        widgets = {
+            "established_date": forms.SelectDateWidget(
+                years=year_range,
+                attrs={"style": "width: 33.33%; display: inline-block;"},
+            ),
+            "abolished_date": forms.SelectDateWidget(
+                years=year_range,
+                attrs={"style": "width: 33.33%; display: inline-block;"},
+            ),
+            "description": forms.Textarea(attrs={"rows": 4}),
+            "activation_remark": forms.Textarea(attrs={"rows": 3}),
+        }
+        help_texts = {
+            field.name: field.help_text
+            for field in School._meta.fields
+            if field.help_text
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        editable_fields = ["is_active", "activation_remark"]
+
+        for field_name in self.fields:
+            self.fields[field_name].widget.attrs.setdefault("class", "")
+            if (
+                "form-control"
+                not in self.fields[field_name].widget.attrs["class"]
+            ):
+                self.fields[field_name].widget.attrs["class"] += " form-control"
+
+            # Disable all fields except the editable ones
+            if field_name not in editable_fields:
+                self.fields[field_name].disabled = True
+
+    def clean_is_active(self):
+        is_active = self.cleaned_data.get("is_active")
+        activation_remark = self.cleaned_data.get("activation_remark")
+
+        if not is_active and not activation_remark:
+            raise forms.ValidationError(
+                _(
+                    "An activation remark is required when deactivating a school."
+                )
+            )
+        return is_active
+
+
+class SchoolUpdateForm(forms.ModelForm):
+    class Meta:
+        model = School
+        exclude = [
+            "is_active",
+            "activation_remark",
+            "creator",  # Set automatically, should not be changed
+            "created_at",  # Auto-set timestamp
+            "updated_at",  # Auto-set timestamp
+        ]
+        widgets = {
+            "established_date": forms.SelectDateWidget(
+                years=year_range,
+                attrs={"style": "width: 33.33%; display: inline-block;"},
+            ),
+            "abolished_date": forms.SelectDateWidget(
+                years=year_range,
+                attrs={"style": "width: 33.33%; display: inline-block;"},
+            ),
+            "description": forms.Textarea(attrs={"rows": 4}),
+        }
+        help_texts = {
+            field.name: field.help_text
+            for field in School._meta.fields
+            if field.help_text
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # Add form-control class to all fields
+        for field_name in self.fields:
+            self.fields[field_name].widget.attrs.setdefault("class", "")
+            if (
+                "form-control"
+                not in self.fields[field_name].widget.attrs["class"]
+            ):
+                self.fields[field_name].widget.attrs["class"] += " form-control"
+
+    def clean_is_active(self):
+        """Validate is_active based on superior organization logic."""
+        is_active = self.cleaned_data.get("is_active")
+        superior = self.cleaned_data.get("superior_organization")
+
+        if superior and is_active:
+            raise forms.ValidationError(
+                _("Schools with a superior organization must be inactive.")
+            )
+        return is_active
+
+
 # The end.
