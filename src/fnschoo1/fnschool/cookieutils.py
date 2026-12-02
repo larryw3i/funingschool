@@ -2,7 +2,8 @@ from urllib.parse import unquote
 
 from django.http import HttpResponse, QueryDict
 from django.shortcuts import get_object_or_404, redirect, render
-from fnschool._models import get_model_field_names
+from django.utils.translation import gettext_lazy as _
+from fnschool.modelutils import get_model_field_names
 
 
 def get_page_size_from_cookie(request, name=None):

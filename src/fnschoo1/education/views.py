@@ -39,7 +39,6 @@ from django.utils.encoding import escape_uri_path
 from django.utils.translation import activate
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
-from django.views.generic import CreateView, DeleteView, DetailView, UpdateView
 from fnschool.cookieutils import (
     get_object_orders_from_cookie,
     get_search_params_from_cookie,
@@ -48,7 +47,7 @@ from fnschool.dateutils import parse_date
 from fnschool.local import get_local
 from fnschool.modelutils import get_model_fields
 from fnschool.queryutils import parse_q
-from fnschool.views import FNListView
+from fnschool.views import FNCreateView, FNDetailView, FNListView, FNUpdateView
 
 from .forms import (
     SchoolCreateForm,
@@ -167,7 +166,7 @@ class TeacherLeaveListView(TeacherRequiredMixin, FNListView):
         return self.paginate_by
 
 
-class TeacherLeaveCreateView(TeacherRequiredMixin, CreateView):
+class TeacherLeaveCreateView(TeacherRequiredMixin, FNCreateView):
     model = TeacherLeave
     form_class = TeacherLeaveCreateForm
     template_name = "education/teacher_leave/edit.html"
@@ -250,7 +249,7 @@ class TeacherListView(TeacherRequiredMixin, FNListView):
         return context
 
 
-class SchoolCreateView(TeacherRequiredMixin, CreateView):
+class SchoolCreateView(TeacherRequiredMixin, FNCreateView):
     model = School
     form_class = SchoolCreateForm
     template_name = "education/school/edit.html"

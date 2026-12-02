@@ -15,6 +15,7 @@ from urllib.parse import parse_qs, unquote
 
 import numpy as np
 import pandas as pd
+from canteen.permissions import CanteenManagerRequiredMixin
 from dateutil import parser as date_parser
 from dateutil.relativedelta import relativedelta
 from django.conf import settings
@@ -36,9 +37,8 @@ from django.http import HttpResponse, JsonResponse, QueryDict
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.utils.encoding import escape_uri_path
+from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
-from django.views.generic import CreateView, DeleteView, DetailView, UpdateView
-from fnschool import FNListView
 from fnschool.cookieutils import (
     get_object_orders_from_cookie,
     get_search_params_from_cookie,
@@ -46,6 +46,13 @@ from fnschool.cookieutils import (
 from fnschool.dateutils import parse_date
 from fnschool.local import get_local
 from fnschool.modelutils import get_model_fields
+from fnschool.views import (
+    FNCreateView,
+    FNDeleteView,
+    FNDetailView,
+    FNListView,
+    FNUpdateView,
+)
 from openpyxl import Workbook
 from openpyxl.comments import Comment
 from openpyxl.styles import Alignment, Font
@@ -1067,7 +1074,7 @@ def generate_spreadsheet(request, month):
     return response
 
 
-class MealTypeDeleteView(LoginRequiredMixin, DeleteView):
+class MealTypeDeleteView(LoginRequiredMixin, FNDeleteView):
     model = MealType
     template_name = "canteen/meal_type/delete.html"
     success_url = reverse_lazy("canteen:close_window")
@@ -1080,7 +1087,7 @@ class MealTypeDeleteView(LoginRequiredMixin, DeleteView):
         return meal_type
 
 
-class MealTypeUpdateView(LoginRequiredMixin, UpdateView):
+class MealTypeUpdateView(LoginRequiredMixin, FNUpdateView):
     model = MealType
     template_name = "canteen/meal_type/update.html"
     success_url = reverse_lazy("canteen:close_window")
@@ -1096,7 +1103,7 @@ class MealTypeUpdateView(LoginRequiredMixin, UpdateView):
         return {"user": self.request.user, "created_at": datetime.now().date}
 
 
-class MealTypeCreateView(LoginRequiredMixin, CreateView):
+class MealTypeCreateView(LoginRequiredMixin, FNCreateView):
     model = MealType
     template_name = "canteen/meal_type/create.html"
     success_url = reverse_lazy("canteen:close_window")
@@ -1147,7 +1154,7 @@ class MealTypeListView(LoginRequiredMixin, FNListView):
         return page_size
 
 
-class CategoryDeleteView(LoginRequiredMixin, DeleteView):
+class CategoryDeleteView(LoginRequiredMixin, FNDeleteView):
     model = Category
     template_name = "canteen/category/delete.html"
     success_url = reverse_lazy("canteen:close_window")
@@ -1160,7 +1167,7 @@ class CategoryDeleteView(LoginRequiredMixin, DeleteView):
         return category
 
 
-class CategoryUpdateView(LoginRequiredMixin, UpdateView):
+class CategoryUpdateView(LoginRequiredMixin, FNUpdateView):
     model = Category
     template_name = "canteen/category/update.html"
     success_url = reverse_lazy("canteen:close_window")
@@ -1176,7 +1183,7 @@ class CategoryUpdateView(LoginRequiredMixin, UpdateView):
         return {"user": self.request.user, "created_at": datetime.now().date}
 
 
-class CategoryCreateView(LoginRequiredMixin, CreateView):
+class CategoryCreateView(LoginRequiredMixin, FNCreateView):
     model = Category
     template_name = "canteen/category/create.html"
     success_url = reverse_lazy("canteen:close_window")
@@ -1227,7 +1234,7 @@ class CategoryListView(LoginRequiredMixin, FNListView):
         return self.paginate_by
 
 
-class IngredientCreateView(LoginRequiredMixin, CreateView):
+class IngredientCreateView(LoginRequiredMixin, FNCreateView):
     model = Ingredient
     template_name = "canteen/ingredient/create_one.html"
     success_url = reverse_lazy("canteen:close_window")

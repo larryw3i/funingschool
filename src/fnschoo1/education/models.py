@@ -56,6 +56,7 @@ class StudentProfile(models.Model):
     )
 
     class Meta:
+        ordering = ["-updated_at"]
         verbose_name = _("Student")
         verbose_name_plural = _("Students")
 
@@ -167,6 +168,7 @@ class TeacherProfile(models.Model):
     )
 
     class Meta:
+        ordering = ["-updated_at"]
         verbose_name = _("Teacher")
         verbose_name_plural = _("Teachers")
 
