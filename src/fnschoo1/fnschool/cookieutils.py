@@ -4,21 +4,23 @@ from django.http import HttpResponse, QueryDict
 from django.shortcuts import get_object_or_404, redirect, render
 from fnschool._models import get_model_field_names
 
-def get_page_size_from_cookie(request,name=None):
+
+def get_page_size_from_cookie(request, name=None):
     max_page_size = 100
     page_size = 10
-    params = get_search_params_from_cookie(request,name)
-    _page_size = params.get("page_size",page_size)
+    params = get_search_params_from_cookie(request, name)
+    _page_size = params.get("page_size", page_size)
     if not _page_size.isdigit() or int(_page_size) < 1:
-        page_size = min(_page_size,max_page_size)
+        page_size = min(_page_size, max_page_size)
 
     return page_size
 
-def get_page_num_from_cookie(request,name=None):
-    params = get_search_params_from_cookie(request,name)
-    page_num = params.get("page_num",1)
+
+def get_page_num_from_cookie(request, name=None):
+    params = get_search_params_from_cookie(request, name)
+    page_num = params.get("page_num", 1)
     return page_num
-    
+
 
 def get_search_params_from_cookie(request, name=None):
     params = QueryDict()

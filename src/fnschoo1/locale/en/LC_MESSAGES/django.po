@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:55+0800\n"
+"POT-Creation-Date: 2026-12-02 15:10+0800\n"
 "PO-Revision-Date: 2026-05-31 20:53+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -879,112 +879,112 @@ msgstr ""
 msgid "Canteen manager profile saved successfully."
 msgstr ""
 
-#: canteen/workbook/generate.py:115
+#: canteen/workbook/generate.py:114
 #, python-brace-format
 msgid "Canteen Daybook WorkBook ({month}) of {affiliation}({timestamp})"
 msgstr ""
 
-#: canteen/workbook/generate.py:123
+#: canteen/workbook/generate.py:122
 #, python-brace-format
 msgid ""
 "Canteen {meal_type} Daybook WorkBook ({month}) of {affiliation}({timestamp})"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:87
+#: canteen/workbook/spreadsheet.py:86
 msgid "Sheet Cover"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:88
+#: canteen/workbook/spreadsheet.py:87
 msgid "Sheet Storage"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:90
+#: canteen/workbook/spreadsheet.py:89
 msgid "Sheet Storage List"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:93
+#: canteen/workbook/spreadsheet.py:92
 msgid "Sheet Non-Storage"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:96
+#: canteen/workbook/spreadsheet.py:95
 msgid "Sheet Non-Storage List"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:99
+#: canteen/workbook/spreadsheet.py:98
 msgid "Sheet Consumption"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:102
+#: canteen/workbook/spreadsheet.py:101
 msgid "Sheet Consumption List"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:104
+#: canteen/workbook/spreadsheet.py:103
 msgid "Sheet Surplus"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:183
+#: canteen/workbook/spreadsheet.py:182
 #, python-brace-format
 msgid ""
 "Table of {superior_department} Canteen Non-Storaged Ingredients Statistics"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:202 canteen/workbook/spreadsheet.py:364
-#: canteen/workbook/spreadsheet.py:554
+#: canteen/workbook/spreadsheet.py:201 canteen/workbook/spreadsheet.py:363
+#: canteen/workbook/spreadsheet.py:553
 #, python-brace-format
 msgid ""
 "Affiliation: {affiliation}        Monetary Unit:         {year}.{month:0>2}."
 "{day:0>2}"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:212 canteen/workbook/spreadsheet.py:564
+#: canteen/workbook/spreadsheet.py:211 canteen/workbook/spreadsheet.py:563
 msgid "Ingredient Categories (storage sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:216 canteen/workbook/spreadsheet.py:568
+#: canteen/workbook/spreadsheet.py:215 canteen/workbook/spreadsheet.py:567
 msgid "Ingredient Total Prices (storage sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:220 canteen/workbook/spreadsheet.py:572
-#: canteen/workbook/spreadsheet.py:1436
+#: canteen/workbook/spreadsheet.py:219 canteen/workbook/spreadsheet.py:571
+#: canteen/workbook/spreadsheet.py:1435
 msgid "Procurement Note"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:271 canteen/workbook/spreadsheet.py:280
-#: canteen/workbook/spreadsheet.py:460 canteen/workbook/spreadsheet.py:469
-#: canteen/workbook/spreadsheet.py:624 canteen/workbook/spreadsheet.py:633
+#: canteen/workbook/spreadsheet.py:270 canteen/workbook/spreadsheet.py:279
+#: canteen/workbook/spreadsheet.py:459 canteen/workbook/spreadsheet.py:468
+#: canteen/workbook/spreadsheet.py:623 canteen/workbook/spreadsheet.py:632
 #, python-brace-format
 msgid "Total Price Text: {total_price_text}        {total_price}"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:292 canteen/workbook/spreadsheet.py:482
-#: canteen/workbook/spreadsheet.py:646
+#: canteen/workbook/spreadsheet.py:291 canteen/workbook/spreadsheet.py:481
+#: canteen/workbook/spreadsheet.py:645
 #, python-brace-format
 msgid "Handler: {handler}"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:301 canteen/workbook/spreadsheet.py:491
-#: canteen/workbook/spreadsheet.py:655
+#: canteen/workbook/spreadsheet.py:300 canteen/workbook/spreadsheet.py:490
+#: canteen/workbook/spreadsheet.py:654
 msgid "Reviewer:"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:309 canteen/workbook/spreadsheet.py:499
-#: canteen/workbook/spreadsheet.py:663
+#: canteen/workbook/spreadsheet.py:308 canteen/workbook/spreadsheet.py:498
+#: canteen/workbook/spreadsheet.py:662
 msgid "Principal's Signature:"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:311 canteen/workbook/spreadsheet.py:501
-#: canteen/workbook/spreadsheet.py:665
+#: canteen/workbook/spreadsheet.py:310 canteen/workbook/spreadsheet.py:500
+#: canteen/workbook/spreadsheet.py:664
 msgid "Supervisor's Signature:"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:321 canteen/workbook/spreadsheet.py:675
+#: canteen/workbook/spreadsheet.py:320 canteen/workbook/spreadsheet.py:674
 msgid ""
 "Note: This form is a summary of all monthly food and material inventory "
 "receipts from the cafeteria. After verification, it will be signed and "
 "stamped with the school seal by the principal as reimbursement evidence."
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:329 canteen/workbook/spreadsheet.py:683
+#: canteen/workbook/spreadsheet.py:328 canteen/workbook/spreadsheet.py:682
 msgid ""
 "Note: This form is a summary of all monthly food and material inventory "
 "receipts from the cafeteria. After verification, it will be signed and "
@@ -992,31 +992,31 @@ msgid ""
 "evidence."
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:345
+#: canteen/workbook/spreadsheet.py:344
 #, python-brace-format
 msgid "Table of {superior_department} Canteen Consumed Ingredients Statistics"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:375
+#: canteen/workbook/spreadsheet.py:374
 msgid "Ingredient Categories (Consumption Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:380
+#: canteen/workbook/spreadsheet.py:379
 msgid "Ingredient Total Prices (Consumption Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:384
+#: canteen/workbook/spreadsheet.py:383
 msgid "Procurement Note (Consumption Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:511
+#: canteen/workbook/spreadsheet.py:510
 msgid ""
 "Note: This form is a summary of all monthly food and material consumption "
 "receipts from the cafeteria. After verification, it will be signed and "
 "stamped with the school seal by the principal as reimbursement evidence."
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:519
+#: canteen/workbook/spreadsheet.py:518
 msgid ""
 "Note: This form is a summary of all monthly food and material consumption "
 "receipts from the cafeteria. After verification, it will be signed and "
@@ -1024,424 +1024,424 @@ msgid ""
 "evidence."
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:535
+#: canteen/workbook/spreadsheet.py:534
 #, python-brace-format
 msgid "Table of {superior_department} Canteen Storaged Ingredients Statistics"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:821
+#: canteen/workbook/spreadsheet.py:820
 msgid "Consumption List Title (Consumption List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:833 canteen/workbook/spreadsheet.py:1193
+#: canteen/workbook/spreadsheet.py:832 canteen/workbook/spreadsheet.py:1192
 #, python-brace-format
 msgid "Affiliation Name: {affiliation_name}"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:835 canteen/workbook/spreadsheet.py:1195
+#: canteen/workbook/spreadsheet.py:834 canteen/workbook/spreadsheet.py:1194
 #, python-brace-format
 msgid "Principal Name: {affiliation_name}"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:844 canteen/workbook/spreadsheet.py:1204
+#: canteen/workbook/spreadsheet.py:843 canteen/workbook/spreadsheet.py:1203
 #, python-brace-format
 msgid "{day:0>2} {month:0>2} {year}  Quantity Unit Name: CNY"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:864
+#: canteen/workbook/spreadsheet.py:863
 #, python-brace-format
 msgid "Storage No. {consumption_num}"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:872
+#: canteen/workbook/spreadsheet.py:871
 #, python-brace-format
 msgid "(Sub Storage No. {sub_consumption_num})"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:901
+#: canteen/workbook/spreadsheet.py:900
 msgid "Category (Consumption List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:905
+#: canteen/workbook/spreadsheet.py:904
 msgid "Ingredient Name (Consumption List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:910
+#: canteen/workbook/spreadsheet.py:909
 msgid "Quantity Unit Name (Consumption List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:914
+#: canteen/workbook/spreadsheet.py:913
 msgid "Quantity (Consumption List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:918
+#: canteen/workbook/spreadsheet.py:917
 msgid "Unit Price (Consumption List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:923
+#: canteen/workbook/spreadsheet.py:922
 msgid "Total Price (Consumption List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:928
+#: canteen/workbook/spreadsheet.py:927
 msgid "Ingredients Total Price (Consumption List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:932
+#: canteen/workbook/spreadsheet.py:931
 msgid "Note (Consumption List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1005
+#: canteen/workbook/spreadsheet.py:1004
 #, python-brace-format
 msgid "{meal_type}({category}, Storaged/Checked at {storage_date})."
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1060 canteen/workbook/spreadsheet.py:1377
+#: canteen/workbook/spreadsheet.py:1059 canteen/workbook/spreadsheet.py:1376
 msgid "Summary (Storage List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1070
+#: canteen/workbook/spreadsheet.py:1069
 #, python-brace-format
 msgid ""
 "   Reviewer:        Handler:{handler} 　    Weigher:      Warehouseman: 　"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1182
+#: canteen/workbook/spreadsheet.py:1181
 msgid "Storage List (Storage Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1223
+#: canteen/workbook/spreadsheet.py:1222
 #, python-brace-format
 msgid "Storage No. {storage_num}"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1230
+#: canteen/workbook/spreadsheet.py:1229
 #, python-brace-format
 msgid "(Sub Storage No. {sub_storage_num})"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1253
+#: canteen/workbook/spreadsheet.py:1252
 msgid "Category (Storage List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1257
+#: canteen/workbook/spreadsheet.py:1256
 msgid "Ingredient Name (Storage List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1262
+#: canteen/workbook/spreadsheet.py:1261
 msgid "Quantity Unit Name (Storage List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1266
+#: canteen/workbook/spreadsheet.py:1265
 msgid "Quantity (Storage List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1269
+#: canteen/workbook/spreadsheet.py:1268
 msgid "Unit Price (Storage List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1273
+#: canteen/workbook/spreadsheet.py:1272
 msgid "Total Price (Storage List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1278
+#: canteen/workbook/spreadsheet.py:1277
 msgid "Ingredients Total Price (Storage List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1282
+#: canteen/workbook/spreadsheet.py:1281
 msgid "Note (Storage List Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1387
+#: canteen/workbook/spreadsheet.py:1386
 #, python-brace-format
 msgid ""
 "   Reviewer:        Handler: {handler} 　    Weigher:      Warehouseman: 　"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1412
+#: canteen/workbook/spreadsheet.py:1411
 #, python-brace-format
 msgid ""
 "Table of {affiliation} Canteen Ingredients Procurement Statistics in "
 "{month:0>2} {year}"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1430
+#: canteen/workbook/spreadsheet.py:1429
 msgid "Ingredient Categories (cover sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1433
+#: canteen/workbook/spreadsheet.py:1432
 msgid "Ingredient Total Prices"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1469 canteen/workbook/spreadsheet.py:1496
+#: canteen/workbook/spreadsheet.py:1468 canteen/workbook/spreadsheet.py:1495
 #, python-brace-format
 msgid ""
 "Total price of storaged ingredients is {0}, total price of non-storaged "
 "ingredients is {1}."
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1487
+#: canteen/workbook/spreadsheet.py:1486
 msgid "Procurement Summary"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1628
+#: canteen/workbook/spreadsheet.py:1627
 msgid "Table of Surplus Ingredients"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1639
+#: canteen/workbook/spreadsheet.py:1638
 #, python-brace-format
 msgid ""
 "Principal Name: {affiliation}                {year}.{month:0>2}.{day:0>2} "
 "(Sub-title of Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1643
+#: canteen/workbook/spreadsheet.py:1642
 #, python-brace-format
 msgid ""
 "Affiliation Name: {affiliation}                {year}.{month:0>2}.{day:0>2} "
 "(Sub-title of Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1672
+#: canteen/workbook/spreadsheet.py:1671
 msgid "Ingredient Name (Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1677
+#: canteen/workbook/spreadsheet.py:1676
 msgid "Ingredient Quantity Unit Name (Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1681
+#: canteen/workbook/spreadsheet.py:1680
 msgid "Recorded (Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1684
+#: canteen/workbook/spreadsheet.py:1683
 msgid "Actual (Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1687
+#: canteen/workbook/spreadsheet.py:1686
 msgid "Difference (Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1690
+#: canteen/workbook/spreadsheet.py:1689
 msgid "Reason (Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1696
+#: canteen/workbook/spreadsheet.py:1695
 msgid "Recorded Quantity (Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1700
+#: canteen/workbook/spreadsheet.py:1699
 msgid "Recorded Total Price (Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1704
+#: canteen/workbook/spreadsheet.py:1703
 msgid "Actual Quantity (Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1708
+#: canteen/workbook/spreadsheet.py:1707
 msgid "Actual Total Price (Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1712
+#: canteen/workbook/spreadsheet.py:1711
 msgid "Difference Quantity (Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1716
+#: canteen/workbook/spreadsheet.py:1715
 msgid "Difference Total Price (Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1746
+#: canteen/workbook/spreadsheet.py:1745
 #, python-brace-format
 msgid "{meal_type} ({category}, Checked/Storaged at {storage_date})"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1786
+#: canteen/workbook/spreadsheet.py:1785
 msgid "Sub0-summary Total Price (Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1789
+#: canteen/workbook/spreadsheet.py:1788
 msgid "Summary Total Price (Surplus Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1821
+#: canteen/workbook/spreadsheet.py:1820
 msgid "Note: Inventory once a week."
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1828
+#: canteen/workbook/spreadsheet.py:1827
 #, python-brace-format
 msgid ""
 "   Reviewer:        Handler: {handler_name}    Weigher:        Warehouseman: "
 "　     "
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1892
+#: canteen/workbook/spreadsheet.py:1891
 #, python-brace-format
 msgid "Table of Non-storaged Ingredients ({category})"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1903
+#: canteen/workbook/spreadsheet.py:1902
 #, python-brace-format
 msgid "Principal Name: {affiliation}"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1905
+#: canteen/workbook/spreadsheet.py:1904
 #, python-brace-format
 msgid "Affiliation Name: {affiliation}"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1910
+#: canteen/workbook/spreadsheet.py:1909
 #, python-brace-format
 msgid "{year}.{month:0>2}.{day:0>2} (Non-storage list sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1928
+#: canteen/workbook/spreadsheet.py:1927
 msgid "Procurement Date (Non-storage list sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1929
+#: canteen/workbook/spreadsheet.py:1928
 msgid "Ingredient Name (Non-storage list sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1930
+#: canteen/workbook/spreadsheet.py:1929
 msgid "Unit Name of Quantity (Non-storage list sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1931
+#: canteen/workbook/spreadsheet.py:1930
 msgid "Quantity (Non-storage list sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1932
+#: canteen/workbook/spreadsheet.py:1931
 msgid "Unit Price (Non-storage list sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1933
+#: canteen/workbook/spreadsheet.py:1932
 msgid "Total Price (Non-storage list sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1934
+#: canteen/workbook/spreadsheet.py:1933
 msgid "Note (Non-storage list sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1950
+#: canteen/workbook/spreadsheet.py:1949
 #, python-brace-format
 msgid "{year}.{month:0>2}.{day:0>2} (Column of Non-storage list sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:1998
+#: canteen/workbook/spreadsheet.py:1997
 msgid "Summary (Non-storage list sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2015
+#: canteen/workbook/spreadsheet.py:2014
 msgid "Sub-summary (Non-storage list sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2096
+#: canteen/workbook/spreadsheet.py:2095
 msgid "Ingredients Storage and Consumption Records of Principal Canteen"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2100
+#: canteen/workbook/spreadsheet.py:2099
 msgid "Ingredients Storage and Consumption Records of Affiliation Canteen"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2117
+#: canteen/workbook/spreadsheet.py:2116
 #, python-brace-format
 msgid "Ingredient Name: {ingredient_name} ({quantity_unit_name})"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2139
+#: canteen/workbook/spreadsheet.py:2138
 #, python-brace-format
 msgid "Year {year}"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2149
+#: canteen/workbook/spreadsheet.py:2148
 msgid "Storage (Food Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2161
+#: canteen/workbook/spreadsheet.py:2160
 msgid "Consumption (Food Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2171
+#: canteen/workbook/spreadsheet.py:2170
 msgid "Surplus (Food Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2182
+#: canteen/workbook/spreadsheet.py:2181
 msgid "Storage/Consumption No. (Food Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2193
+#: canteen/workbook/spreadsheet.py:2192
 msgid "Month (Food Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2200
+#: canteen/workbook/spreadsheet.py:2199
 msgid "Day (Food Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2214
+#: canteen/workbook/spreadsheet.py:2213
 msgid "Quantity (Food Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2222
+#: canteen/workbook/spreadsheet.py:2221
 msgid "Unit Price (Food Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2231
+#: canteen/workbook/spreadsheet.py:2230
 msgid "Total Price (Food Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2242
+#: canteen/workbook/spreadsheet.py:2241
 msgid "Surplus for last month"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2244
+#: canteen/workbook/spreadsheet.py:2243
 msgid "Surplus for last year"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2442
+#: canteen/workbook/spreadsheet.py:2441
 msgid "and (Food Sheet)"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2480
+#: canteen/workbook/spreadsheet.py:2479
 msgid "Monthly Summary"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2488
+#: canteen/workbook/spreadsheet.py:2487
 msgid "Year Accumulation"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2508
+#: canteen/workbook/spreadsheet.py:2507
 msgid ""
 "Note: The 'Principal Canteen Material Storage and Outbound Ledger' is "
 "registered on a daily basis based on the storage and outbound receipts."
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2512
+#: canteen/workbook/spreadsheet.py:2511
 msgid ""
 "Note: The 'Affiliation Canteen Material Storage and Outbound Ledger' is "
 "registered on a daily basis based on the storage and outbound receipts."
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2534
+#: canteen/workbook/spreadsheet.py:2533
 msgid ""
 "This file is generated by the FNSCHOOL based on the user-provided data. For "
 "more information about the FNSCHOOL, please visit https://github.com/"
 "larryw3i/funingschool ."
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2538
+#: canteen/workbook/spreadsheet.py:2537
 #, python-brace-format
 msgid "Canteen Daybook WorkBook ({month}) of {affiliation}"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2544
+#: canteen/workbook/spreadsheet.py:2543
 #, python-brace-format
 msgid "Canteen {meal_type} Daybook WorkBook ({month}) of {affiliation}"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2551
+#: canteen/workbook/spreadsheet.py:2550
 msgid "Daybook Workbook"
 msgstr ""
 
-#: canteen/workbook/spreadsheet.py:2554
+#: canteen/workbook/spreadsheet.py:2553
 msgid "Daybook"
 msgstr ""
 

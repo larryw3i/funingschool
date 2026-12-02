@@ -37,19 +37,14 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.utils.encoding import escape_uri_path
 from django.views.decorators.http import require_POST
-from django.views.generic import (
-    CreateView,
-    DeleteView,
-    DetailView,
-    UpdateView,
-)
+from django.views.generic import CreateView, DeleteView, DetailView, UpdateView
 from fnschool import FNListView
-from fnschool.dateutils import parse_date
-from fnschool.local import get_local
 from fnschool.cookieutils import (
     get_object_orders_from_cookie,
     get_search_params_from_cookie,
 )
+from fnschool.dateutils import parse_date
+from fnschool.local import get_local
 from fnschool.modelutils import get_model_fields
 from openpyxl import Workbook
 from openpyxl.comments import Comment
@@ -586,7 +581,7 @@ def edit_ingredient(request, ingredient_id):
     return render(request, "canteen/ingredient/update.html", {"form": form})
 
 
-class IngredientListView(CanteenManagerRequiredMixin,FNListView):
+class IngredientListView(CanteenManagerRequiredMixin, FNListView):
     model = Ingredient
     template_name = "canteen/ingredient_list.html"
     context_object_name = "ingredients"

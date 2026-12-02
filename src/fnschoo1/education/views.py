@@ -39,22 +39,16 @@ from django.utils.encoding import escape_uri_path
 from django.utils.translation import activate
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
-from django.views.generic import (
-    CreateView,
-    DeleteView,
-    DetailView,
-    ListView,
-    UpdateView,
-)
-from fnschool import _
-from fnschool.dateutils import parse_date
-from fnschool.local import get_local
-from fnschool.modelutils import get_model_fields
-from fnschool.queryutils import parse_q
+from django.views.generic import CreateView, DeleteView, DetailView, UpdateView
 from fnschool.cookieutils import (
     get_object_orders_from_cookie,
     get_search_params_from_cookie,
 )
+from fnschool.dateutils import parse_date
+from fnschool.local import get_local
+from fnschool.modelutils import get_model_fields
+from fnschool.queryutils import parse_q
+from fnschool.views import FNListView
 
 from .forms import (
     SchoolCreateForm,
@@ -142,7 +136,7 @@ def edit_student_profile(request):
     )
 
 
-class TeacherLeaveListView(TeacherRequiredMixin, ListView):
+class TeacherLeaveListView(TeacherRequiredMixin, FNListView):
     model = TeacherLeave
     template_name = "education/teacher_leave/list.html"
     context_object_name = "teacher_leaves"
@@ -189,7 +183,7 @@ class TeacherLeaveCreateView(TeacherRequiredMixin, CreateView):
         return context
 
 
-class CourseListView(TeacherRequiredMixin, ListView):
+class CourseListView(TeacherRequiredMixin, FNListView):
     model = Course
     template_name = "education/course/list.html"
     context_object_name = "courses"
@@ -220,7 +214,7 @@ class CourseListView(TeacherRequiredMixin, ListView):
         return self.paginate_by
 
 
-class TeacherListView(TeacherRequiredMixin, ListView):
+class TeacherListView(TeacherRequiredMixin, FNListView):
     model = TeacherProfile
     template_name = "education/teacher_profile/list.html"
     context_object_name = "teachers"
@@ -272,7 +266,7 @@ class SchoolCreateView(TeacherRequiredMixin, CreateView):
         return context
 
 
-class SchoolListView(StudentRequiredMixin, ListView):
+class SchoolListView(StudentRequiredMixin, FNListView):
     model = School
     template_name = "education/school/list.html"
     context_object_name = "schools"
@@ -309,7 +303,7 @@ class SchoolListView(StudentRequiredMixin, ListView):
         return context
 
 
-class StudentListView(StudentRequiredMixin, ListView):
+class StudentListView(StudentRequiredMixin, FNListView):
     model = StudentProfile
     template_name = "education/student_profile/list.html"
     context_object_name = "students"

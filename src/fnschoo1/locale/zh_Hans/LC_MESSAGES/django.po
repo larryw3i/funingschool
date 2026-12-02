@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:55+0800\n"
+"POT-Creation-Date: 2026-12-02 15:10+0800\n"
 "PO-Revision-Date: 2026-12-01 08:11+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -939,57 +939,57 @@ msgstr "（{month}）{affiliation}食堂出入库工作簿（{timestamp}）"
 msgid "Canteen manager profile saved successfully."
 msgstr "食堂管理员的信息保存成功。"
 
-#: canteen/workbook/generate.py:115
+#: canteen/workbook/generate.py:114
 #, python-brace-format
 msgid "Canteen Daybook WorkBook ({month}) of {affiliation}({timestamp})"
 msgstr "（{month}）{affiliation}食堂出入库工作簿（{timestamp}）"
 
-#: canteen/workbook/generate.py:123
+#: canteen/workbook/generate.py:122
 #, python-brace-format
 msgid ""
 "Canteen {meal_type} Daybook WorkBook ({month}) of {affiliation}({timestamp})"
 msgstr "（{month}{meal_type}）{affiliation}食堂出入库工作簿（{timestamp}）"
 
-#: canteen/workbook/spreadsheet.py:87
+#: canteen/workbook/spreadsheet.py:86
 msgid "Sheet Cover"
 msgstr "六大类总封面"
 
-#: canteen/workbook/spreadsheet.py:88
+#: canteen/workbook/spreadsheet.py:87
 msgid "Sheet Storage"
 msgstr "入库汇总表"
 
-#: canteen/workbook/spreadsheet.py:90
+#: canteen/workbook/spreadsheet.py:89
 msgid "Sheet Storage List"
 msgstr "入库单"
 
-#: canteen/workbook/spreadsheet.py:93
+#: canteen/workbook/spreadsheet.py:92
 msgid "Sheet Non-Storage"
 msgstr "未入库汇总表"
 
-#: canteen/workbook/spreadsheet.py:96
+#: canteen/workbook/spreadsheet.py:95
 msgid "Sheet Non-Storage List"
 msgstr "未入库明细表"
 
-#: canteen/workbook/spreadsheet.py:99
+#: canteen/workbook/spreadsheet.py:98
 msgid "Sheet Consumption"
 msgstr "出库汇总表"
 
-#: canteen/workbook/spreadsheet.py:102
+#: canteen/workbook/spreadsheet.py:101
 msgid "Sheet Consumption List"
 msgstr "出库单"
 
-#: canteen/workbook/spreadsheet.py:104
+#: canteen/workbook/spreadsheet.py:103
 msgid "Sheet Surplus"
 msgstr "食材盘存表"
 
-#: canteen/workbook/spreadsheet.py:183
+#: canteen/workbook/spreadsheet.py:182
 #, python-brace-format
 msgid ""
 "Table of {superior_department} Canteen Non-Storaged Ingredients Statistics"
 msgstr "{superior_department}食堂食品、材料未入库汇总报销单"
 
-#: canteen/workbook/spreadsheet.py:202 canteen/workbook/spreadsheet.py:364
-#: canteen/workbook/spreadsheet.py:554
+#: canteen/workbook/spreadsheet.py:201 canteen/workbook/spreadsheet.py:363
+#: canteen/workbook/spreadsheet.py:553
 #, python-brace-format
 msgid ""
 "Affiliation: {affiliation}        Monetary Unit:         {year}.{month:0>2}."
@@ -998,48 +998,48 @@ msgstr ""
 "编制单位：{affiliation}        单位：元         {year}年{month:0>2}月"
 "{day:0>2}日"
 
-#: canteen/workbook/spreadsheet.py:212 canteen/workbook/spreadsheet.py:564
+#: canteen/workbook/spreadsheet.py:211 canteen/workbook/spreadsheet.py:563
 msgid "Ingredient Categories (storage sheet)"
 msgstr "类别"
 
-#: canteen/workbook/spreadsheet.py:216 canteen/workbook/spreadsheet.py:568
+#: canteen/workbook/spreadsheet.py:215 canteen/workbook/spreadsheet.py:567
 msgid "Ingredient Total Prices (storage sheet)"
 msgstr "合  计"
 
-#: canteen/workbook/spreadsheet.py:220 canteen/workbook/spreadsheet.py:572
-#: canteen/workbook/spreadsheet.py:1436
+#: canteen/workbook/spreadsheet.py:219 canteen/workbook/spreadsheet.py:571
+#: canteen/workbook/spreadsheet.py:1435
 msgid "Procurement Note"
 msgstr "备注"
 
-#: canteen/workbook/spreadsheet.py:271 canteen/workbook/spreadsheet.py:280
-#: canteen/workbook/spreadsheet.py:460 canteen/workbook/spreadsheet.py:469
-#: canteen/workbook/spreadsheet.py:624 canteen/workbook/spreadsheet.py:633
+#: canteen/workbook/spreadsheet.py:270 canteen/workbook/spreadsheet.py:279
+#: canteen/workbook/spreadsheet.py:459 canteen/workbook/spreadsheet.py:468
+#: canteen/workbook/spreadsheet.py:623 canteen/workbook/spreadsheet.py:632
 #, python-brace-format
 msgid "Total Price Text: {total_price_text}        {total_price}"
 msgstr "总金额（大写）：{total_price_text}    ¥{total_price}"
 
-#: canteen/workbook/spreadsheet.py:292 canteen/workbook/spreadsheet.py:482
-#: canteen/workbook/spreadsheet.py:646
+#: canteen/workbook/spreadsheet.py:291 canteen/workbook/spreadsheet.py:481
+#: canteen/workbook/spreadsheet.py:645
 #, python-brace-format
 msgid "Handler: {handler}"
 msgstr "经办人：{handler}"
 
-#: canteen/workbook/spreadsheet.py:301 canteen/workbook/spreadsheet.py:491
-#: canteen/workbook/spreadsheet.py:655
+#: canteen/workbook/spreadsheet.py:300 canteen/workbook/spreadsheet.py:490
+#: canteen/workbook/spreadsheet.py:654
 msgid "Reviewer:"
 msgstr "审核人："
 
-#: canteen/workbook/spreadsheet.py:309 canteen/workbook/spreadsheet.py:499
-#: canteen/workbook/spreadsheet.py:663
+#: canteen/workbook/spreadsheet.py:308 canteen/workbook/spreadsheet.py:498
+#: canteen/workbook/spreadsheet.py:662
 msgid "Principal's Signature:"
 msgstr "校长签字："
 
-#: canteen/workbook/spreadsheet.py:311 canteen/workbook/spreadsheet.py:501
-#: canteen/workbook/spreadsheet.py:665
+#: canteen/workbook/spreadsheet.py:310 canteen/workbook/spreadsheet.py:500
+#: canteen/workbook/spreadsheet.py:664
 msgid "Supervisor's Signature:"
 msgstr "主管签字："
 
-#: canteen/workbook/spreadsheet.py:321 canteen/workbook/spreadsheet.py:675
+#: canteen/workbook/spreadsheet.py:320 canteen/workbook/spreadsheet.py:674
 msgid ""
 "Note: This form is a summary of all monthly food and material inventory "
 "receipts from the cafeteria. After verification, it will be signed and "
@@ -1048,7 +1048,7 @@ msgstr ""
 "注：此单为每月食堂食品、材料所有入库单的汇总，审核属实后，校长签字加盖学校公"
 "章作为报销凭据。"
 
-#: canteen/workbook/spreadsheet.py:329 canteen/workbook/spreadsheet.py:683
+#: canteen/workbook/spreadsheet.py:328 canteen/workbook/spreadsheet.py:682
 msgid ""
 "Note: This form is a summary of all monthly food and material inventory "
 "receipts from the cafeteria. After verification, it will be signed and "
@@ -1058,24 +1058,24 @@ msgstr ""
 "注：此单为每月食堂食品、材料所有入库单的汇总，审核属实后，主管签字加盖单位公"
 "章作为报销凭据。"
 
-#: canteen/workbook/spreadsheet.py:345
+#: canteen/workbook/spreadsheet.py:344
 #, python-brace-format
 msgid "Table of {superior_department} Canteen Consumed Ingredients Statistics"
 msgstr "{superior_department}食堂食品、材料出库汇总报销单"
 
-#: canteen/workbook/spreadsheet.py:375
+#: canteen/workbook/spreadsheet.py:374
 msgid "Ingredient Categories (Consumption Sheet)"
 msgstr "类 型"
 
-#: canteen/workbook/spreadsheet.py:380
+#: canteen/workbook/spreadsheet.py:379
 msgid "Ingredient Total Prices (Consumption Sheet)"
 msgstr "合   计"
 
-#: canteen/workbook/spreadsheet.py:384
+#: canteen/workbook/spreadsheet.py:383
 msgid "Procurement Note (Consumption Sheet)"
 msgstr "备  注"
 
-#: canteen/workbook/spreadsheet.py:511
+#: canteen/workbook/spreadsheet.py:510
 msgid ""
 "Note: This form is a summary of all monthly food and material consumption "
 "receipts from the cafeteria. After verification, it will be signed and "
@@ -1084,7 +1084,7 @@ msgstr ""
 "注：此单为每月食堂食品、材料所有出库单的汇总，审核属实后，校长签字加盖学校公"
 "章作为报销凭据。"
 
-#: canteen/workbook/spreadsheet.py:519
+#: canteen/workbook/spreadsheet.py:518
 msgid ""
 "Note: This form is a summary of all monthly food and material consumption "
 "receipts from the cafeteria. After verification, it will be signed and "
@@ -1094,172 +1094,172 @@ msgstr ""
 "注：此单为每月食堂食品、材料所有出库单的汇总，审核属实后，主管签字加盖单位公"
 "章作为报销凭据。"
 
-#: canteen/workbook/spreadsheet.py:535
+#: canteen/workbook/spreadsheet.py:534
 #, python-brace-format
 msgid "Table of {superior_department} Canteen Storaged Ingredients Statistics"
 msgstr "{superior_department}食堂食品、材料入库汇总报销单"
 
-#: canteen/workbook/spreadsheet.py:821
+#: canteen/workbook/spreadsheet.py:820
 msgid "Consumption List Title (Consumption List Sheet)"
 msgstr "出    库    单"
 
-#: canteen/workbook/spreadsheet.py:833 canteen/workbook/spreadsheet.py:1193
+#: canteen/workbook/spreadsheet.py:832 canteen/workbook/spreadsheet.py:1192
 #, python-brace-format
 msgid "Affiliation Name: {affiliation_name}"
 msgstr "单位名称：{affiliation_name}"
 
-#: canteen/workbook/spreadsheet.py:835 canteen/workbook/spreadsheet.py:1195
+#: canteen/workbook/spreadsheet.py:834 canteen/workbook/spreadsheet.py:1194
 #, python-brace-format
 msgid "Principal Name: {affiliation_name}"
 msgstr "学校名称：{affiliation_name}"
 
-#: canteen/workbook/spreadsheet.py:844 canteen/workbook/spreadsheet.py:1204
+#: canteen/workbook/spreadsheet.py:843 canteen/workbook/spreadsheet.py:1203
 #, python-brace-format
 msgid "{day:0>2} {month:0>2} {year}  Quantity Unit Name: CNY"
 msgstr "{year}年{month:0>2}月{day:0>2}日  单位：元"
 
-#: canteen/workbook/spreadsheet.py:864
+#: canteen/workbook/spreadsheet.py:863
 #, python-brace-format
 msgid "Storage No. {consumption_num}"
 msgstr "编号：{consumption_num}"
 
-#: canteen/workbook/spreadsheet.py:872
+#: canteen/workbook/spreadsheet.py:871
 #, python-brace-format
 msgid "(Sub Storage No. {sub_consumption_num})"
 msgstr "（{sub_consumption_num}）"
 
-#: canteen/workbook/spreadsheet.py:901
+#: canteen/workbook/spreadsheet.py:900
 msgid "Category (Consumption List Sheet)"
 msgstr "类 型"
 
-#: canteen/workbook/spreadsheet.py:905
+#: canteen/workbook/spreadsheet.py:904
 msgid "Ingredient Name (Consumption List Sheet)"
 msgstr "食 材 名 称"
 
-#: canteen/workbook/spreadsheet.py:910
+#: canteen/workbook/spreadsheet.py:909
 msgid "Quantity Unit Name (Consumption List Sheet)"
 msgstr "计量单位"
 
-#: canteen/workbook/spreadsheet.py:914
+#: canteen/workbook/spreadsheet.py:913
 msgid "Quantity (Consumption List Sheet)"
 msgstr "数  量"
 
-#: canteen/workbook/spreadsheet.py:918
+#: canteen/workbook/spreadsheet.py:917
 msgid "Unit Price (Consumption List Sheet)"
 msgstr "单 价"
 
-#: canteen/workbook/spreadsheet.py:923
+#: canteen/workbook/spreadsheet.py:922
 msgid "Total Price (Consumption List Sheet)"
 msgstr "金 额"
 
-#: canteen/workbook/spreadsheet.py:928
+#: canteen/workbook/spreadsheet.py:927
 msgid "Ingredients Total Price (Consumption List Sheet)"
 msgstr "金 额"
 
-#: canteen/workbook/spreadsheet.py:932
+#: canteen/workbook/spreadsheet.py:931
 msgid "Note (Consumption List Sheet)"
 msgstr "备 注"
 
-#: canteen/workbook/spreadsheet.py:1005
+#: canteen/workbook/spreadsheet.py:1004
 #, python-brace-format
 msgid "{meal_type}({category}, Storaged/Checked at {storage_date})."
 msgstr "{meal_type}（{category}，于 {storage_date} 入库/清点）"
 
-#: canteen/workbook/spreadsheet.py:1060 canteen/workbook/spreadsheet.py:1377
+#: canteen/workbook/spreadsheet.py:1059 canteen/workbook/spreadsheet.py:1376
 msgid "Summary (Storage List Sheet)"
 msgstr "合计"
 
-#: canteen/workbook/spreadsheet.py:1070
+#: canteen/workbook/spreadsheet.py:1069
 #, python-brace-format
 msgid ""
 "   Reviewer:        Handler:{handler} 　    Weigher:      Warehouseman: 　"
 msgstr ""
 "   审核人：　　　　经办人：{handler}　　　　过称人：　　　　仓管人：　　　　"
 
-#: canteen/workbook/spreadsheet.py:1182
+#: canteen/workbook/spreadsheet.py:1181
 msgid "Storage List (Storage Sheet)"
 msgstr "入  库  单"
 
-#: canteen/workbook/spreadsheet.py:1223
+#: canteen/workbook/spreadsheet.py:1222
 #, python-brace-format
 msgid "Storage No. {storage_num}"
 msgstr "编号：{storage_num}"
 
-#: canteen/workbook/spreadsheet.py:1230
+#: canteen/workbook/spreadsheet.py:1229
 #, python-brace-format
 msgid "(Sub Storage No. {sub_storage_num})"
 msgstr "（{sub_storage_num}）"
 
-#: canteen/workbook/spreadsheet.py:1253
+#: canteen/workbook/spreadsheet.py:1252
 msgid "Category (Storage List Sheet)"
 msgstr "类型"
 
-#: canteen/workbook/spreadsheet.py:1257
+#: canteen/workbook/spreadsheet.py:1256
 msgid "Ingredient Name (Storage List Sheet)"
 msgstr "食材名称"
 
-#: canteen/workbook/spreadsheet.py:1262
+#: canteen/workbook/spreadsheet.py:1261
 msgid "Quantity Unit Name (Storage List Sheet)"
 msgstr "计量单位"
 
-#: canteen/workbook/spreadsheet.py:1266
+#: canteen/workbook/spreadsheet.py:1265
 msgid "Quantity (Storage List Sheet)"
 msgstr "数量"
 
-#: canteen/workbook/spreadsheet.py:1269
+#: canteen/workbook/spreadsheet.py:1268
 msgid "Unit Price (Storage List Sheet)"
 msgstr "单价"
 
-#: canteen/workbook/spreadsheet.py:1273
+#: canteen/workbook/spreadsheet.py:1272
 msgid "Total Price (Storage List Sheet)"
 msgstr "金额"
 
-#: canteen/workbook/spreadsheet.py:1278
+#: canteen/workbook/spreadsheet.py:1277
 msgid "Ingredients Total Price (Storage List Sheet)"
 msgstr "合计"
 
-#: canteen/workbook/spreadsheet.py:1282
+#: canteen/workbook/spreadsheet.py:1281
 msgid "Note (Storage List Sheet)"
 msgstr "备注"
 
-#: canteen/workbook/spreadsheet.py:1387
+#: canteen/workbook/spreadsheet.py:1386
 #, python-brace-format
 msgid ""
 "   Reviewer:        Handler: {handler} 　    Weigher:      Warehouseman: 　"
 msgstr ""
 "   审核人：　　　　经办人：{handler}　　　　过称人：　　　　仓管人：　　　　"
 
-#: canteen/workbook/spreadsheet.py:1412
+#: canteen/workbook/spreadsheet.py:1411
 #, python-brace-format
 msgid ""
 "Table of {affiliation} Canteen Ingredients Procurement Statistics in "
 "{month:0>2} {year}"
 msgstr "{affiliation}{year}年{month:0>2}月份食堂食品采购统计表"
 
-#: canteen/workbook/spreadsheet.py:1430
+#: canteen/workbook/spreadsheet.py:1429
 msgid "Ingredient Categories (cover sheet)"
 msgstr "类别"
 
-#: canteen/workbook/spreadsheet.py:1433
+#: canteen/workbook/spreadsheet.py:1432
 msgid "Ingredient Total Prices"
 msgstr "合计金额"
 
-#: canteen/workbook/spreadsheet.py:1469 canteen/workbook/spreadsheet.py:1496
+#: canteen/workbook/spreadsheet.py:1468 canteen/workbook/spreadsheet.py:1495
 #, python-brace-format
 msgid ""
 "Total price of storaged ingredients is {0}, total price of non-storaged "
 "ingredients is {1}."
 msgstr "入库 {0} 元，未入库 {1} 元。"
 
-#: canteen/workbook/spreadsheet.py:1487
+#: canteen/workbook/spreadsheet.py:1486
 msgid "Procurement Summary"
 msgstr "合计"
 
-#: canteen/workbook/spreadsheet.py:1628
+#: canteen/workbook/spreadsheet.py:1627
 msgid "Table of Surplus Ingredients"
 msgstr "食 材 盘 存 表"
 
-#: canteen/workbook/spreadsheet.py:1639
+#: canteen/workbook/spreadsheet.py:1638
 #, python-brace-format
 msgid ""
 "Principal Name: {affiliation}                {year}.{month:0>2}.{day:0>2} "
@@ -1267,7 +1267,7 @@ msgid ""
 msgstr ""
 "学校名称：{affiliation}                {year}年{month:0>2}月{day:0>2}日"
 
-#: canteen/workbook/spreadsheet.py:1643
+#: canteen/workbook/spreadsheet.py:1642
 #, python-brace-format
 msgid ""
 "Affiliation Name: {affiliation}                {year}.{month:0>2}.{day:0>2} "
@@ -1275,72 +1275,72 @@ msgid ""
 msgstr ""
 "单位名称：{affiliation}                {year}年{month:0>2}月{day:0>2}日"
 
-#: canteen/workbook/spreadsheet.py:1672
+#: canteen/workbook/spreadsheet.py:1671
 msgid "Ingredient Name (Surplus Sheet)"
 msgstr "食 材 名 称"
 
-#: canteen/workbook/spreadsheet.py:1677
+#: canteen/workbook/spreadsheet.py:1676
 msgid "Ingredient Quantity Unit Name (Surplus Sheet)"
 msgstr "单位"
 
-#: canteen/workbook/spreadsheet.py:1681
+#: canteen/workbook/spreadsheet.py:1680
 msgid "Recorded (Surplus Sheet)"
 msgstr "账面栏"
 
-#: canteen/workbook/spreadsheet.py:1684
+#: canteen/workbook/spreadsheet.py:1683
 msgid "Actual (Surplus Sheet)"
 msgstr "盘点栏"
 
-#: canteen/workbook/spreadsheet.py:1687
+#: canteen/workbook/spreadsheet.py:1686
 msgid "Difference (Surplus Sheet)"
 msgstr "差额栏"
 
-#: canteen/workbook/spreadsheet.py:1690
+#: canteen/workbook/spreadsheet.py:1689
 msgid "Reason (Surplus Sheet)"
 msgstr "差额原因"
 
-#: canteen/workbook/spreadsheet.py:1696
+#: canteen/workbook/spreadsheet.py:1695
 msgid "Recorded Quantity (Surplus Sheet)"
 msgstr "数 量"
 
-#: canteen/workbook/spreadsheet.py:1700
+#: canteen/workbook/spreadsheet.py:1699
 msgid "Recorded Total Price (Surplus Sheet)"
 msgstr "金 额"
 
-#: canteen/workbook/spreadsheet.py:1704
+#: canteen/workbook/spreadsheet.py:1703
 msgid "Actual Quantity (Surplus Sheet)"
 msgstr "数 量"
 
-#: canteen/workbook/spreadsheet.py:1708
+#: canteen/workbook/spreadsheet.py:1707
 msgid "Actual Total Price (Surplus Sheet)"
 msgstr "金 额"
 
-#: canteen/workbook/spreadsheet.py:1712
+#: canteen/workbook/spreadsheet.py:1711
 msgid "Difference Quantity (Surplus Sheet)"
 msgstr "数 量"
 
-#: canteen/workbook/spreadsheet.py:1716
+#: canteen/workbook/spreadsheet.py:1715
 msgid "Difference Total Price (Surplus Sheet)"
 msgstr "金 额"
 
-#: canteen/workbook/spreadsheet.py:1746
+#: canteen/workbook/spreadsheet.py:1745
 #, python-brace-format
 msgid "{meal_type} ({category}, Checked/Storaged at {storage_date})"
 msgstr "{meal_type} ({category}，于 {storage_date} 入库/清点)"
 
-#: canteen/workbook/spreadsheet.py:1786
+#: canteen/workbook/spreadsheet.py:1785
 msgid "Sub0-summary Total Price (Surplus Sheet)"
 msgstr "小 计"
 
-#: canteen/workbook/spreadsheet.py:1789
+#: canteen/workbook/spreadsheet.py:1788
 msgid "Summary Total Price (Surplus Sheet)"
 msgstr "合计"
 
-#: canteen/workbook/spreadsheet.py:1821
+#: canteen/workbook/spreadsheet.py:1820
 msgid "Note: Inventory once a week."
 msgstr "备注：每周盘存一次。"
 
-#: canteen/workbook/spreadsheet.py:1828
+#: canteen/workbook/spreadsheet.py:1827
 #, python-brace-format
 msgid ""
 "   Reviewer:        Handler: {handler_name}    Weigher:        Warehouseman: "
@@ -1349,156 +1349,156 @@ msgstr ""
 "   审核人：　　　　经办人：{handler_name}　　　　过称人：　　　　仓管"
 "人：　　　　 "
 
-#: canteen/workbook/spreadsheet.py:1892
+#: canteen/workbook/spreadsheet.py:1891
 #, python-brace-format
 msgid "Table of Non-storaged Ingredients ({category})"
 msgstr "未入库明细表（{category}）"
 
-#: canteen/workbook/spreadsheet.py:1903
+#: canteen/workbook/spreadsheet.py:1902
 #, python-brace-format
 msgid "Principal Name: {affiliation}"
 msgstr "学校名称：{affiliation}"
 
-#: canteen/workbook/spreadsheet.py:1905
+#: canteen/workbook/spreadsheet.py:1904
 #, python-brace-format
 msgid "Affiliation Name: {affiliation}"
 msgstr "单位名称：{affiliation}"
 
-#: canteen/workbook/spreadsheet.py:1910
+#: canteen/workbook/spreadsheet.py:1909
 #, python-brace-format
 msgid "{year}.{month:0>2}.{day:0>2} (Non-storage list sheet)"
 msgstr "{year}年{month:0>2}月{day:0>2}日"
 
-#: canteen/workbook/spreadsheet.py:1928
+#: canteen/workbook/spreadsheet.py:1927
 msgid "Procurement Date (Non-storage list sheet)"
 msgstr "采购日期"
 
-#: canteen/workbook/spreadsheet.py:1929
+#: canteen/workbook/spreadsheet.py:1928
 msgid "Ingredient Name (Non-storage list sheet)"
 msgstr "名    称"
 
-#: canteen/workbook/spreadsheet.py:1930
+#: canteen/workbook/spreadsheet.py:1929
 msgid "Unit Name of Quantity (Non-storage list sheet)"
 msgstr "计量单位"
 
-#: canteen/workbook/spreadsheet.py:1931
+#: canteen/workbook/spreadsheet.py:1930
 msgid "Quantity (Non-storage list sheet)"
 msgstr "数  量"
 
-#: canteen/workbook/spreadsheet.py:1932
+#: canteen/workbook/spreadsheet.py:1931
 msgid "Unit Price (Non-storage list sheet)"
 msgstr "单  价"
 
-#: canteen/workbook/spreadsheet.py:1933
+#: canteen/workbook/spreadsheet.py:1932
 msgid "Total Price (Non-storage list sheet)"
 msgstr "金  额"
 
-#: canteen/workbook/spreadsheet.py:1934
+#: canteen/workbook/spreadsheet.py:1933
 msgid "Note (Non-storage list sheet)"
 msgstr "备注"
 
-#: canteen/workbook/spreadsheet.py:1950
+#: canteen/workbook/spreadsheet.py:1949
 #, python-brace-format
 msgid "{year}.{month:0>2}.{day:0>2} (Column of Non-storage list sheet)"
 msgstr "{year}.{month:0>2}.{day:0>2}"
 
-#: canteen/workbook/spreadsheet.py:1998
+#: canteen/workbook/spreadsheet.py:1997
 msgid "Summary (Non-storage list sheet)"
 msgstr "合计"
 
-#: canteen/workbook/spreadsheet.py:2015
+#: canteen/workbook/spreadsheet.py:2014
 msgid "Sub-summary (Non-storage list sheet)"
 msgstr "小计"
 
-#: canteen/workbook/spreadsheet.py:2096
+#: canteen/workbook/spreadsheet.py:2095
 msgid "Ingredients Storage and Consumption Records of Principal Canteen"
 msgstr "学校食堂材料入库、出库台账"
 
-#: canteen/workbook/spreadsheet.py:2100
+#: canteen/workbook/spreadsheet.py:2099
 msgid "Ingredients Storage and Consumption Records of Affiliation Canteen"
 msgstr "单位食堂材料入库、出库台账"
 
-#: canteen/workbook/spreadsheet.py:2117
+#: canteen/workbook/spreadsheet.py:2116
 #, python-brace-format
 msgid "Ingredient Name: {ingredient_name} ({quantity_unit_name})"
 msgstr "材料名称：{ingredient_name}（{quantity_unit_name}）"
 
-#: canteen/workbook/spreadsheet.py:2139
+#: canteen/workbook/spreadsheet.py:2138
 #, python-brace-format
 msgid "Year {year}"
 msgstr "{year} 年"
 
-#: canteen/workbook/spreadsheet.py:2149
+#: canteen/workbook/spreadsheet.py:2148
 msgid "Storage (Food Sheet)"
 msgstr "入  库"
 
-#: canteen/workbook/spreadsheet.py:2161
+#: canteen/workbook/spreadsheet.py:2160
 msgid "Consumption (Food Sheet)"
 msgstr "出库"
 
-#: canteen/workbook/spreadsheet.py:2171
+#: canteen/workbook/spreadsheet.py:2170
 msgid "Surplus (Food Sheet)"
 msgstr "库 存"
 
-#: canteen/workbook/spreadsheet.py:2182
+#: canteen/workbook/spreadsheet.py:2181
 msgid "Storage/Consumption No. (Food Sheet)"
 msgstr "出、入库单编号"
 
-#: canteen/workbook/spreadsheet.py:2193
+#: canteen/workbook/spreadsheet.py:2192
 msgid "Month (Food Sheet)"
 msgstr "月"
 
-#: canteen/workbook/spreadsheet.py:2200
+#: canteen/workbook/spreadsheet.py:2199
 msgid "Day (Food Sheet)"
 msgstr "日"
 
-#: canteen/workbook/spreadsheet.py:2214
+#: canteen/workbook/spreadsheet.py:2213
 msgid "Quantity (Food Sheet)"
 msgstr "数 量"
 
-#: canteen/workbook/spreadsheet.py:2222
+#: canteen/workbook/spreadsheet.py:2221
 msgid "Unit Price (Food Sheet)"
 msgstr "单 价"
 
-#: canteen/workbook/spreadsheet.py:2231
+#: canteen/workbook/spreadsheet.py:2230
 msgid "Total Price (Food Sheet)"
 msgstr "金 额"
 
-#: canteen/workbook/spreadsheet.py:2242
+#: canteen/workbook/spreadsheet.py:2241
 msgid "Surplus for last month"
 msgstr "上月结转"
 
-#: canteen/workbook/spreadsheet.py:2244
+#: canteen/workbook/spreadsheet.py:2243
 msgid "Surplus for last year"
 msgstr "上年结转"
 
-#: canteen/workbook/spreadsheet.py:2442
+#: canteen/workbook/spreadsheet.py:2441
 msgid "and (Food Sheet)"
 msgstr "、"
 
-#: canteen/workbook/spreadsheet.py:2480
+#: canteen/workbook/spreadsheet.py:2479
 msgid "Monthly Summary"
 msgstr "本月合计"
 
-#: canteen/workbook/spreadsheet.py:2488
+#: canteen/workbook/spreadsheet.py:2487
 msgid "Year Accumulation"
 msgstr "本年累积"
 
-#: canteen/workbook/spreadsheet.py:2508
+#: canteen/workbook/spreadsheet.py:2507
 msgid ""
 "Note: The 'Principal Canteen Material Storage and Outbound Ledger' is "
 "registered on a daily basis based on the storage and outbound receipts."
 msgstr ""
 "注：《学校食堂材料入库、出库台账》是以入库单、出库单为依据按日进行登记。"
 
-#: canteen/workbook/spreadsheet.py:2512
+#: canteen/workbook/spreadsheet.py:2511
 msgid ""
 "Note: The 'Affiliation Canteen Material Storage and Outbound Ledger' is "
 "registered on a daily basis based on the storage and outbound receipts."
 msgstr ""
 "注：《单位食堂材料入库、出库台账》是以入库单、出库单为依据按日进行登记。"
 
-#: canteen/workbook/spreadsheet.py:2534
+#: canteen/workbook/spreadsheet.py:2533
 msgid ""
 "This file is generated by the FNSCHOOL based on the user-provided data. For "
 "more information about the FNSCHOOL, please visit https://github.com/"
@@ -1507,21 +1507,21 @@ msgstr ""
 "此文件由 FNSCHOOL 依据用户提供的数据生成，要查阅 FNSCHOOL 的更多信息请浏览 "
 "https://gitee.com/larryw3i/funingschool 。"
 
-#: canteen/workbook/spreadsheet.py:2538
+#: canteen/workbook/spreadsheet.py:2537
 #, python-brace-format
 msgid "Canteen Daybook WorkBook ({month}) of {affiliation}"
 msgstr "（{month}）{affiliation}食堂出入库工作簿"
 
-#: canteen/workbook/spreadsheet.py:2544
+#: canteen/workbook/spreadsheet.py:2543
 #, python-brace-format
 msgid "Canteen {meal_type} Daybook WorkBook ({month}) of {affiliation}"
 msgstr "（{month}{meal_type}）{affiliation}食堂出入库工作簿"
 
-#: canteen/workbook/spreadsheet.py:2551
+#: canteen/workbook/spreadsheet.py:2550
 msgid "Daybook Workbook"
 msgstr "出入库工作簿"
 
-#: canteen/workbook/spreadsheet.py:2554
+#: canteen/workbook/spreadsheet.py:2553
 msgid "Daybook"
 msgstr "出入库"
 

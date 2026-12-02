@@ -2,8 +2,9 @@ from urllib.parse import unquote
 
 from django.http import HttpResponse, QueryDict
 from django.shortcuts import get_object_or_404, redirect, render
-from fnschool._models import get_model_field_names
 from django.views.generic import ListView
+from fnschool._models import get_model_field_names
+
 
 class FNListView(ListView):
     def get_paginate_by(self, queryset):
