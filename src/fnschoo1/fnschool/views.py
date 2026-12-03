@@ -69,6 +69,14 @@ class FNListView(ListView):
         new_item_url = getattr(self, "new_item_url", None)
         if new_item_url:
             context["new_item_url"] = reverse_lazy(new_item_url)
+        sticky_column = getattr(self, "sticky_column", None)
+
+        if sticky_column:
+            fields = context.get("fields", [])
+            for i, f in enumerate(fields):
+                if f["name"] == sticky_column:
+                    context["sticky_index"] = i
+                    break
         return context
 
 

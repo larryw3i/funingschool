@@ -1,3 +1,23 @@
+.sticky-cell {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: inherit;
+}
+
+.sticky-cell-first {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background-color: inherit;
+}
+
+th.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
 .table-container-objects {
   overflow: auto;
 }

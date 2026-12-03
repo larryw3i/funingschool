@@ -114,7 +114,7 @@ function set_search_params_to_cookie(
 function set_ordering_to_cookie(field_name) {
   const _name = window.location.pathname
   const param_name = 'ordering'
-  let params = get_search_params_from_cookie(name)
+  let params = get_search_params_from_cookie(_name)
 
   if (!params) {
     params = new URLSearchParams()
@@ -131,7 +131,6 @@ function set_ordering_to_cookie(field_name) {
     new_ordering = descending_field + new_ordering
   } else if (current_ordering.includes(descending_field)) {
     new_ordering = current_ordering.replace(descending_field, '')
-    new_ordering = ascending_field + new_ordering
   } else {
     new_ordering = ascending_field + current_ordering
   }

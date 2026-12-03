@@ -7,7 +7,8 @@
   <thead>
     <tr>
       {% for f in fields %}
-        <th onclick='set_ordering_to_cookie("{{ f.name }}")'>
+        <th class='{% if sticky_column and forloop.counter0 <= sticky_index %}sticky-header{% endif %} sortable-header'
+            onclick='set_ordering_to_cookie("{{ f.name }}")'>
           {% if f.name in ordering %}&#8593;{% endif %}
           {% if '-'|add:f.name in ordering %}&#8595;{% endif %}
           {{ f.verbose_name }}
@@ -27,7 +28,7 @@
     {% for obj in object_list %}
       <tr>
         {% for f in fields %}
-          <td>{{ obj|auto_format:f.name }}</td>
+          <td class='{% if sticky_column and forloop.counter0 <= sticky_index %}sticky-cell{% endif %}'>{{ obj|auto_format:f.name }}</td>
         {% endfor %}
         <td>
           {% if update_url_prefix %}

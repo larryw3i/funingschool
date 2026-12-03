@@ -279,6 +279,7 @@ class SchoolListView(StudentRequiredMixin, FNListView):
 
     new_item_url = "education:create_school"
     update_url_prefix = "education:update_school"
+    sticky_column = "name"
 
     paginate_by = 10
     paginate_orphans = 2
