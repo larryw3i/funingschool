@@ -1,0 +1,15 @@
+{% load i18n %}
+{% load crispy_forms_tags %}
+
+<form class="list-search-form d-flex w-100"
+      method="get"
+      onsubmit="return false;">
+  <input type="text"
+         name="q"
+         class="form-control flex-grow-1"
+         placeholder="{% trans 'Search...' %}"
+         value="">
+  <button type="button" class="btn btn-primary search-btn flex-shrink-0">{% trans 'Search' %}</button>
+</form>
+
+{# The end. #}

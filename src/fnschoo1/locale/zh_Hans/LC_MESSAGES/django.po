@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 04:34+0800\n"
-"PO-Revision-Date: 2026-12-03 04:36+0800\n"
+"POT-Creation-Date: 2026-12-04 05:03+0800\n"
+"PO-Revision-Date: 2026-12-04 05:09+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
 "Language: zh_Hans_CN\n"
@@ -389,7 +389,7 @@ msgstr "食材数量"
 #: canteen/templates/canteen/ingredient/list.cp.html:202
 #: canteen/templates/canteen/ingredient/list.html:202
 #: canteen/templates/canteen/meal_type/list.html:56
-#: templates/includes/_list_table.html:34
+#: templates/includes/_list_table.html:36
 msgid "Edit"
 msgstr "编辑"
 
@@ -605,6 +605,7 @@ msgstr "搜索食材......"
 
 #: canteen/templates/canteen/ingredient/list.cp.html:57
 #: canteen/templates/canteen/ingredient/list.html:57
+#: templates/includes/_list_search.html:12
 msgid "Search"
 msgstr "搜索"
 
@@ -1528,7 +1529,11 @@ msgstr "出入库工作簿"
 msgid "Daybook"
 msgstr "出入库"
 
-#: education/forms.py:193
+#: education/forms.py:204
+msgid "An activation remark is required when deactivating a school."
+msgstr "停用学校时需要填写备注。"
+
+#: education/forms.py:256
 msgid "Schools with a superior organization must be inactive."
 msgstr "你不是上级学校管理人员，无法激活此学校。"
 
@@ -1565,12 +1570,12 @@ msgid "Date of enrollment"
 msgstr "义务教育入学时间"
 
 #: education/models.py:50 education/models.py:162 education/models.py:291
-#: education/models.py:352 education/models.py:518
+#: education/models.py:352 education/models.py:526
 msgid "Created At"
 msgstr "创建于"
 
 #: education/models.py:54 education/models.py:166 education/models.py:295
-#: education/models.py:356 education/models.py:522
+#: education/models.py:356 education/models.py:530
 msgid "Updated At"
 msgstr "更新于"
 
@@ -1871,21 +1876,21 @@ msgstr "教师培训"
 msgid "Teacher Trainings"
 msgstr "教师培训"
 
-#: education/models.py:374
+#: education/models.py:371
+msgid "School Name"
+msgstr "学校名称"
+
+#: education/models.py:373
+msgid "School name"
+msgstr "学校名称"
+
+#: education/models.py:380
 msgid "Creator"
 msgstr "创建该数据的教师"
 
-#: education/models.py:376
+#: education/models.py:382
 msgid "Teacher who created this school record"
 msgstr "创建该学校记录的教师"
-
-#: education/models.py:380
-msgid "Name"
-msgstr "用户名"
-
-#: education/models.py:382
-msgid "School name"
-msgstr "学校名称"
 
 #: education/models.py:388
 msgid "Principal"
@@ -2016,11 +2021,19 @@ msgstr "可用"
 msgid "Whether this school is active"
 msgstr "是否被上级部门启用"
 
-#: education/models.py:528
+#: education/models.py:518
+msgid "Activation Remark"
+msgstr "激活状态备注"
+
+#: education/models.py:522
+msgid "Remark explaining why the school's active status was changed"
+msgstr "用于改变学校的激活状态时备注。"
+
+#: education/models.py:536
 msgid "School"
 msgstr "学校"
 
-#: education/models.py:529
+#: education/models.py:537
 #: education/templates/education/includes/_navigation.html:26
 msgid "Schools"
 msgstr "学校"
@@ -2084,11 +2097,11 @@ msgstr "教师列表"
 msgid "Add a School"
 msgstr "添加一所学校"
 
-#: education/views.py:310
+#: education/views.py:294
 msgid "Schools' List"
 msgstr "学校列表"
 
-#: education/views.py:327
+#: education/views.py:310
 msgid "Edit School"
 msgstr "编辑学校"
 
@@ -3461,9 +3474,16 @@ msgstr "注册"
 msgid "Hide messages."
 msgstr "隐藏信息。"
 
-#: templates/includes/_list_table.html:40
+#: templates/includes/_list_search.html:10
+msgid "Search..."
+msgstr "搜索......"
+
+#: templates/includes/_list_table.html:42
 msgid "No data found."
 msgstr "空空如也。"
+
+#~ msgid "Name"
+#~ msgstr "用户名"
 
 #~ msgid "q_\""
 #~ msgstr "\""

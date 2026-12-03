@@ -367,6 +367,12 @@ class TeacherTraining(models.Model):
 
 
 class School(models.Model):
+    name = models.CharField(
+        _("School Name"),
+        max_length=256,
+        help_text=_("School name"),
+    )
+
 
     creator = models.ForeignKey(
         TeacherProfile,
@@ -374,12 +380,6 @@ class School(models.Model):
         verbose_name=_("Creator"),
         related_name="created_schools",
         help_text=_("Teacher who created this school record"),
-    )
-
-    name = models.CharField(
-        _("Name"),
-        max_length=256,
-        help_text=_("School name"),
     )
 
     principal = models.ForeignKey(
@@ -514,7 +514,7 @@ class School(models.Model):
         default=True,
         help_text=_("Whether this school is active"),
     )
-    activation_remark = models.TextField(
+    activation_status_remark = models.TextField(
         _("Activation Remark"),
         blank=True,
         null=True,

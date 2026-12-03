@@ -169,7 +169,7 @@ class SchoolReviewForm(forms.ModelForm):
                 attrs={"style": "width: 33.33%; display: inline-block;"},
             ),
             "description": forms.Textarea(attrs={"rows": 4}),
-            "activation_remark": forms.Textarea(attrs={"rows": 3}),
+            "activation_status_remark": forms.Textarea(attrs={"rows": 3}),
         }
         help_texts = {
             field.name: field.help_text
@@ -180,7 +180,7 @@ class SchoolReviewForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        editable_fields = ["is_active", "activation_remark"]
+        editable_fields = ["is_active", "activation_status_remark"]
 
         for field_name in self.fields:
             self.fields[field_name].widget.attrs.setdefault("class", "")
@@ -196,9 +196,9 @@ class SchoolReviewForm(forms.ModelForm):
 
     def clean_is_active(self):
         is_active = self.cleaned_data.get("is_active")
-        activation_remark = self.cleaned_data.get("activation_remark")
+        activation_status_remark = self.cleaned_data.get("activation_status_remark")
 
-        if not is_active and not activation_remark:
+        if not is_active and not activation_status_remark:
             raise forms.ValidationError(
                 _(
                     "An activation remark is required when deactivating a school."
@@ -212,7 +212,7 @@ class SchoolUpdateForm(forms.ModelForm):
         model = School
         exclude = [
             "is_active",
-            "activation_remark",
+            "activation_status_remark",
             "creator",  # Set automatically, should not be changed
             "created_at",  # Auto-set timestamp
             "updated_at",  # Auto-set timestamp

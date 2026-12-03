@@ -307,4 +307,22 @@ $(window).resize(function () {
   update_sticky_left
 })
 
+$(document).ready(function () {
+  var $qInput = $('.list-search-form input[name="q"]')
+  var params = get_search_params_from_cookie()
+  var qValue = params ? params.get('q') : null
+
+  if (qValue) {
+    $qInput.val(qValue)
+  } else {
+    $qInput.attr('placeholder', '{% trans "Search..." %}')
+  }
+
+  $('.search-btn').on('click', function () {
+    var q = $qInput.val()
+    set_search_params_to_cookie('q', q)
+    window.location.reload()
+  })
+})
+
 // The end.

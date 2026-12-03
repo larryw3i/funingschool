@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 04:34+0800\n"
+"POT-Creation-Date: 2026-12-04 05:03+0800\n"
 "PO-Revision-Date: 2026-05-31 20:53+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -380,7 +380,7 @@ msgstr ""
 #: canteen/templates/canteen/ingredient/list.cp.html:202
 #: canteen/templates/canteen/ingredient/list.html:202
 #: canteen/templates/canteen/meal_type/list.html:56
-#: templates/includes/_list_table.html:34
+#: templates/includes/_list_table.html:36
 msgid "Edit"
 msgstr ""
 
@@ -580,6 +580,7 @@ msgstr ""
 
 #: canteen/templates/canteen/ingredient/list.cp.html:57
 #: canteen/templates/canteen/ingredient/list.html:57
+#: templates/includes/_list_search.html:12
 msgid "Search"
 msgstr ""
 
@@ -1448,7 +1449,11 @@ msgstr ""
 msgid "Daybook"
 msgstr ""
 
-#: education/forms.py:193
+#: education/forms.py:204
+msgid "An activation remark is required when deactivating a school."
+msgstr ""
+
+#: education/forms.py:256
 msgid "Schools with a superior organization must be inactive."
 msgstr ""
 
@@ -1485,12 +1490,12 @@ msgid "Date of enrollment"
 msgstr ""
 
 #: education/models.py:50 education/models.py:162 education/models.py:291
-#: education/models.py:352 education/models.py:518
+#: education/models.py:352 education/models.py:526
 msgid "Created At"
 msgstr ""
 
 #: education/models.py:54 education/models.py:166 education/models.py:295
-#: education/models.py:356 education/models.py:522
+#: education/models.py:356 education/models.py:530
 msgid "Updated At"
 msgstr ""
 
@@ -1791,20 +1796,20 @@ msgstr ""
 msgid "Teacher Trainings"
 msgstr ""
 
-#: education/models.py:374
-msgid "Creator"
+#: education/models.py:371
+msgid "School Name"
 msgstr ""
 
-#: education/models.py:376
-msgid "Teacher who created this school record"
+#: education/models.py:373
+msgid "School name"
 msgstr ""
 
 #: education/models.py:380
-msgid "Name"
+msgid "Creator"
 msgstr ""
 
 #: education/models.py:382
-msgid "School name"
+msgid "Teacher who created this school record"
 msgstr ""
 
 #: education/models.py:388
@@ -1936,11 +1941,19 @@ msgstr ""
 msgid "Whether this school is active"
 msgstr ""
 
-#: education/models.py:528
+#: education/models.py:518
+msgid "Activation Remark"
+msgstr ""
+
+#: education/models.py:522
+msgid "Remark explaining why the school's active status was changed"
+msgstr ""
+
+#: education/models.py:536
 msgid "School"
 msgstr ""
 
-#: education/models.py:529
+#: education/models.py:537
 #: education/templates/education/includes/_navigation.html:26
 msgid "Schools"
 msgstr ""
@@ -2004,11 +2017,11 @@ msgstr ""
 msgid "Add a School"
 msgstr ""
 
-#: education/views.py:310
+#: education/views.py:294
 msgid "Schools' List"
 msgstr ""
 
-#: education/views.py:327
+#: education/views.py:310
 msgid "Edit School"
 msgstr ""
 
@@ -3291,6 +3304,10 @@ msgstr ""
 msgid "Hide messages."
 msgstr ""
 
-#: templates/includes/_list_table.html:40
+#: templates/includes/_list_search.html:10
+msgid "Search..."
+msgstr ""
+
+#: templates/includes/_list_table.html:42
 msgid "No data found."
 msgstr ""
