@@ -19,7 +19,9 @@ class Migration(migrations.Migration):
             model_name="school",
             name="name",
             field=models.CharField(
-                help_text="School name", max_length=256, verbose_name="School Name"
+                help_text="School name",
+                max_length=256,
+                verbose_name="School Name",
             ),
         ),
     ]

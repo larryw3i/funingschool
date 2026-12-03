@@ -1,11 +1,11 @@
 {% load i18n %}
 {% load static %}
-<div class="container">
+<div class="container copyleft-container">
   <p class="m-0 text-center text-white">
     {% trans "Copyleft &copy; FNSCHOOL" %} {% now "Y" %}
   </p>
 </div>
-<div class="container">
+<div class="container l10n-container">
   <p class="m-0 text-start text-white">
     <form action="{% url 'set_language' %}" method="post">
       {% csrf_token %}

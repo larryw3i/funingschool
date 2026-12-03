@@ -287,24 +287,22 @@ function delete_object(button) {
   form.submit()
 }
 
-function update_sticky_left() {
-  $('.table tr').each(function () {
-    var leftOffset = 0
-    $(this)
-      .find('th.sticky-cell, td.sticky-cell')
-      .each(function () {
-        $(this).css('left', leftOffset + 'px')
-        leftOffset += $(this).outerWidth()
-      })
-  })
-}
-
 $(document).ready(function () {
-  update_sticky_left()
-})
+  function update_sticky_left() {
+    $('.table tr').each(function () {
+      var leftOffset = 0
+      $(this)
+        .find('th.sticky-cell, td.sticky-cell')
+        .each(function () {
+          $(this).css('left', leftOffset + 'px')
+          leftOffset += $(this).outerWidth()
+        })
+    })
+  }
 
-$(window).resize(function () {
-  update_sticky_left
+  update_sticky_left()
+
+  $(window).resize(update_sticky_left)
 })
 
 $(document).ready(function () {
@@ -323,6 +321,25 @@ $(document).ready(function () {
     set_search_params_to_cookie('q', q)
     window.location.reload()
   })
+})
+
+$(document).ready(function () {
+  function update_table_container_height() {
+    var search_bottom =
+      $('.list-search-form').offset().top + $('.list-search-form').outerHeight()
+    var footer_top = $('.copyleft-container').offset().top
+    var extra_padding = 10
+
+    var available_height = footer_top - search_bottom - extra_padding
+
+    $('.table-container').css({
+      'max-height': Math.max(available_height, 150) + 'px',
+      'overflow-y': 'auto',
+    })
+  }
+
+  update_table_container_height()
+  $(window).resize(update_table_container_height)
 })
 
 // The end.

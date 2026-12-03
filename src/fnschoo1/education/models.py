@@ -373,7 +373,6 @@ class School(models.Model):
         help_text=_("School name"),
     )
 
-
     creator = models.ForeignKey(
         TeacherProfile,
         on_delete=models.CASCADE,

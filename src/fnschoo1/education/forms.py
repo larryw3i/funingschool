@@ -196,7 +196,9 @@ class SchoolReviewForm(forms.ModelForm):
 
     def clean_is_active(self):
         is_active = self.cleaned_data.get("is_active")
-        activation_status_remark = self.cleaned_data.get("activation_status_remark")
+        activation_status_remark = self.cleaned_data.get(
+            "activation_status_remark"
+        )
 
         if not is_active and not activation_status_remark:
             raise forms.ValidationError(
