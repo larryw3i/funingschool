@@ -30,13 +30,14 @@ def get_ordering_from_cookie(request, model=None, name=None):
 
 def get_page_size_from_cookie(request, name=None):
     max_page_size = 100
-    page_size = 10
+    default_page_size = 10
     params = get_search_params_from_cookie(request, name)
-    _page_size = params.get("page_size", page_size)
-    if not _page_size.isdigit() or int(_page_size) < 1:
-        page_size = min(_page_size, max_page_size)
+    _page_size = params.get("page_size", str(default_page_size))
 
-    return page_size
+    if not _page_size.isdigit() or int(_page_size) < 1:
+        return default_page_size
+
+    return min(int(_page_size), max_page_size)
 
 
 def get_page_num_from_cookie(request, name=None):

@@ -245,7 +245,7 @@ function set_page_size() {
   var page_size_element = $('#page_size')
   var page_size = page_size_element.val()
 
-  set_search_params_to_cookie(window.location.pathname, 'page_size', page_size)
+  set_search_params_to_cookie('page_size', page_size)
   location.reload()
 }
 
@@ -260,7 +260,7 @@ $(document).ready(function () {
 })
 
 function set_page(num) {
-  set_search_params_to_cookie(window.location.pathname, 'page', num)
+  set_search_params_to_cookie('page_num', num)
   location.reload()
 }
 
@@ -286,5 +286,25 @@ function delete_object(button) {
   document.body.appendChild(form)
   form.submit()
 }
+
+function update_sticky_left() {
+  $('.table tr').each(function () {
+    var leftOffset = 0
+    $(this)
+      .find('th.sticky-cell, td.sticky-cell')
+      .each(function () {
+        $(this).css('left', leftOffset + 'px')
+        leftOffset += $(this).outerWidth()
+      })
+  })
+}
+
+$(document).ready(function () {
+  update_sticky_left()
+})
+
+$(window).resize(function () {
+  update_sticky_left
+})
 
 // The end.

@@ -73,10 +73,11 @@ class FNListView(ListView):
 
         if sticky_column:
             fields = context.get("fields", [])
-            for i, f in enumerate(fields):
-                if f["name"] == sticky_column:
-                    context["sticky_index"] = i
-                    break
+            if fields:
+                for i, f in enumerate(fields):
+                    if f["name"] == sticky_column:
+                        context["sticky_index"] = i
+                        break
         return context
 
 
