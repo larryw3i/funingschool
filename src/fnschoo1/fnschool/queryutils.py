@@ -7,8 +7,8 @@ from django.utils.translation import gettext_lazy as _
 from .modelutils import get_all_model_qfields, get_model_fields
 
 
-def get_qtrans():
-    q_tran_values = {
+def get_qfield_reans():
+    qfield_tran_values = {
         "__exact": [
             _("q___exact"),
         ],
@@ -109,18 +109,18 @@ def get_qtrans():
             _("q_)"),
         ],
     }
-    q_trans = {}
-    for key, values in q_tran_values.items():
+    qfield_trans = {}
+    for key, values in qfield_tran_values.items():
         for value in values:
             value = str(value)
-            if not value in q_trans:
-                q_trans[value] = key
-        if not key in q_trans:
-            q_trans[key] = key
-    q_trans = dict(
-        sorted(q_trans.items(), key=lambda kv: len(kv[0]), reverse=True)
+            if not value in qfield_trans:
+                qfield_trans[value] = key
+        if not key in qfield_trans:
+            qfield_trans[key] = key
+    qfield_trans = dict(
+        sorted(qfield_trans.items(), key=lambda kv: len(kv[0]), reverse=True)
     )
-    return q_trans
+    return qfield_trans
 
 
 class QLexer:
@@ -147,13 +147,13 @@ class QLexer:
         self.pos = 0
         self.tokens = []
         self.error = None
-        self.qtrans = get_qtrans()
+        self.qfield_reans = get_qfield_reans()
 
         self._untrans()
         self._tokenize()
 
     def _untrans(self):
-        for tran, original in self.qtrans.items():
+        for tran, original in self.qfield_reans.items():
             tran = str(tran)
             if tran in self.text:
                 self.text = self.text.replace(tran, original)
@@ -250,13 +250,13 @@ class QParser:
             and self.get()[1].upper() == "NOT"
         ):
             self.get_and_next()
-            q = self._parse_primary()
+            q = self._parse()
             if self.error:
                 return None
             return ~q
-        return self._parse_primary()
+        return self._parse()
 
-    def _parse_primary(self) -> Optional[Q]:
+    def _parse(self) -> Optional[Q]:
         token = self.get()
         if not token:
             self.error = _("The expression ended unexpectedly.")
@@ -294,8 +294,31 @@ class QParser:
             ):
                 raw_value = raw_value[1:-1]
 
-            # Handle special lookups
-            if field_expr.endswith("__in"):
+            NUMERIC_LOOKUPS = ("__gt", "__gte", "__lt", "__lte")
+            boolean_trans = {
+                _("q_true"): True,
+                _("q_false"): False,
+                _("q_yes"): True,
+                _("q_no"): False,
+            }
+            if raw_value in boolean_trans.keys():
+                for k, v in boolean_trans.items():
+                    if raw_value == k:
+                        parsed_value = v
+                        break
+            elif any(field_expr.endswith(num_lk) for num_lk in NUMERIC_LOOKUPS):
+                stripped = raw_value.strip()
+                if stripped.lstrip("-").isdigit():
+                    parsed_value = int(stripped)
+                elif (
+                    stripped.count(".") == 1
+                    and stripped.lstrip("-").replace(".", "").isdigit()
+                ):
+                    parsed_value = float(stripped)
+                else:
+                    parsed_value = stripped
+
+            elif field_expr.endswith("__in"):
                 parsed_value = re.split(r"[,\s]+", raw_value.strip())
                 parsed_value = [v for v in parsed_value if v]
             elif field_expr.endswith("__range"):
@@ -309,30 +332,18 @@ class QParser:
                 parsed_value = parts
 
             elif field_expr.endswith("__isnull"):
-                parsed_value = raw_value.strip().lower() in ("true", "1", "yes")
+                parsed_value = raw_value.strip().lower() in (
+                    _("q_true"),
+                    "1",
+                    _("q_yes"),
+                )
+
             elif field_expr.endswith("__regex") or field_expr.endswith(
                 "__iregex"
             ):
                 parsed_value = raw_value
             else:
-                # Numeric conversion only for numeric lookups
-                NUMERIC_LOOKUPS = ("__gt", "__gte", "__lt", "__lte")
-                need_number = any(
-                    field_expr.endswith(lk) for lk in NUMERIC_LOOKUPS
-                )
-                if need_number:
-                    stripped = raw_value.strip()
-                    if stripped.lstrip("-").isdigit():
-                        parsed_value = int(stripped)
-                    elif (
-                        stripped.count(".") == 1
-                        and stripped.lstrip("-").replace(".", "").isdigit()
-                    ):
-                        parsed_value = float(stripped)
-                    else:
-                        parsed_value = stripped
-                else:
-                    parsed_value = raw_value
+                parsed_value = raw_value
 
             return Q(**{field_expr: parsed_value})
 
@@ -349,12 +360,10 @@ def parse_q(query_string, model=None):
     quote_count = 0
 
     lexer = QLexer(query_string)
-    print("lexer", lexer.tokens, lexer.error)
     if lexer.error:
         return None, lexer.error
     parser = QParser(lexer.tokens, model)
     q = parser.parse()
-    print("q", q)
     if parser.error:
         return None, parser.error
 

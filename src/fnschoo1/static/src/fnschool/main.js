@@ -57,7 +57,6 @@ function get_search_params_from_cookie(name = null) {
     return null
   }
   var search_params = new URLSearchParams(cookie_value)
-  console.log(search_params)
   return search_params
 }
 
