@@ -81,13 +81,15 @@ function set_simple_cookie(key, value) {
   document.cookie = `${key}=${value}; expires=${expiry_date.toUTCString()}; path=/`
 }
 
-function get_search_params_from_cookie(name = window.location.path) {
+function get_search_params_from_cookie(name = null) {
+  name = name || window.location.pathname
   name = name.replace(/^\/+|\/+$/g, '')
   var cookie_value = get_cookie(name)
   if (cookie_value == null) {
     return null
   }
   var search_params = new URLSearchParams(cookie_value)
+  console.log(search_params)
   return search_params
 }
 
@@ -313,7 +315,7 @@ $(document).ready(function () {
   if (qValue) {
     $qInput.val(qValue)
   } else {
-    $qInput.attr('placeholder', '{% trans "Search..." %}')
+    $qInput.attr('placeholder', $qInput.data('placeholder'))
   }
 
   $('.search-btn').on('click', function () {
@@ -325,12 +327,15 @@ $(document).ready(function () {
 
 $(document).ready(function () {
   function update_table_container_height() {
+    var list_search_form = $('.list-search-form')
     var search_bottom =
-      $('.list-search-form').offset().top + $('.list-search-form').outerHeight()
+      list_search_form.offset().top + list_search_form.outerHeight()
+    var pagination_height = $('.pagination').outerHeight() || 0
     var footer_top = $('.copyleft-container').offset().top
     var extra_padding = 10
 
-    var available_height = footer_top - search_bottom - extra_padding
+    var available_height =
+      footer_top - search_bottom - pagination_height - extra_padding
 
     $('.table-container').css({
       'max-height': Math.max(available_height, 150) + 'px',

@@ -330,11 +330,6 @@ class StudentListView(StudentRequiredMixin, FNListView):
     paginate_by = 10
     paginate_orphans = 2
 
-    def get_ordering(self):
-        request = self.request
-        self.ordering = get_ordering_from_cookie(request, model=self.model)
-        return self.ordering
-
     def paginate_queryset(self, queryset, page_size):
         search_params = get_search_params_from_cookie(self.request)
         page = int(search_params.get("page", 1))

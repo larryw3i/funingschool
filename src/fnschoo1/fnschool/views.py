@@ -40,15 +40,8 @@ class FNCreateView(CreateView):
 class FNListView(ListView):
 
     def get_ordering(self):
-        sort_field = self.request.GET.get("sort", "")
-        sort_dir = self.request.GET.get("dir", "asc")
-
-        if sort_field:
-            if sort_dir == "desc":
-                return f"-{sort_field}"
-            return sort_field
-
-        return ["-updated_at"]
+        ordering = get_ordering_from_cookie(self.request, self.model)
+        return ordering
 
     def get_paginate_by(self, queryset):
         return get_page_size_from_cookie(self.request)

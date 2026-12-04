@@ -14,6 +14,7 @@ def get_ordering_from_cookie(request, model=None, name=None):
     ordering = []
     ordering_param = params.get("ordering", "")
     if ordering_param:
+        ordering_param = ordering_param.replace("%2B", "+")
         field_orders = re.findall(r"[+-][^+-]+", ordering_param)
         for field_order in field_orders:
             field_name = field_order[1:]
@@ -24,7 +25,8 @@ def get_ordering_from_cookie(request, model=None, name=None):
             elif field_order.startswith("-"):
                 ordering.append(field_order)
 
-    return ordering if ordering else ["-updated_at"]
+    ordering = ordering if ordering else ["-updated_at"]
+    return ordering
     pass
 
 
@@ -56,7 +58,8 @@ def get_search_params_from_cookie(request, name=None):
         params = unquote(request.COOKIES[name])
         if params.startswith("?"):
             params = params[1:]
-        return QueryDict(params)
+        params = QueryDict(params)
+        return params
     return QueryDict()
 
 
