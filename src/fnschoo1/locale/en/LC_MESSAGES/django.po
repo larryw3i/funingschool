@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 05:03+0800\n"
+"POT-Creation-Date: 2026-12-04 12:09+0800\n"
 "PO-Revision-Date: 2026-05-31 20:53+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -1449,11 +1449,11 @@ msgstr ""
 msgid "Daybook"
 msgstr ""
 
-#: education/forms.py:204
+#: education/forms.py:206
 msgid "An activation remark is required when deactivating a school."
 msgstr ""
 
-#: education/forms.py:256
+#: education/forms.py:258
 msgid "Schools with a superior organization must be inactive."
 msgstr ""
 
@@ -1490,12 +1490,12 @@ msgid "Date of enrollment"
 msgstr ""
 
 #: education/models.py:50 education/models.py:162 education/models.py:291
-#: education/models.py:352 education/models.py:526
+#: education/models.py:352 education/models.py:525
 msgid "Created At"
 msgstr ""
 
 #: education/models.py:54 education/models.py:166 education/models.py:295
-#: education/models.py:356 education/models.py:530
+#: education/models.py:356 education/models.py:529
 msgid "Updated At"
 msgstr ""
 
@@ -1804,156 +1804,156 @@ msgstr ""
 msgid "School name"
 msgstr ""
 
-#: education/models.py:380
+#: education/models.py:379
 msgid "Creator"
 msgstr ""
 
-#: education/models.py:382
+#: education/models.py:381
 msgid "Teacher who created this school record"
 msgstr ""
 
-#: education/models.py:388
+#: education/models.py:387
 msgid "Principal"
 msgstr ""
 
-#: education/models.py:392
+#: education/models.py:391
 msgid "Headmaster / principal of the school"
 msgstr ""
 
-#: education/models.py:397
+#: education/models.py:396
 msgid "Party Secretary"
 msgstr ""
 
-#: education/models.py:401
+#: education/models.py:400
 msgid "Party secretary of the school"
 msgstr ""
 
-#: education/models.py:407
+#: education/models.py:406
 msgid "Vice Principal of Academics"
 msgstr ""
 
-#: education/models.py:412
+#: education/models.py:411
 msgid "In charge of curriculum, teaching research, teaching quality"
 msgstr ""
 
-#: education/models.py:418
+#: education/models.py:417
 msgid "Vice Principal of Student Affairs"
 msgstr ""
 
-#: education/models.py:423
+#: education/models.py:422
 msgid ""
 "In charge of student moral education, discipline, class advisor management"
 msgstr ""
 
-#: education/models.py:429
+#: education/models.py:428
 msgid "Vice Principal of Logistics"
 msgstr ""
 
-#: education/models.py:433
+#: education/models.py:432
 msgid "In charge of cafeteria, dormitory, security, maintenance"
 msgstr ""
 
-#: education/models.py:438
+#: education/models.py:437
 msgid "Vice Principal of Administration"
 msgstr ""
 
-#: education/models.py:442
+#: education/models.py:441
 msgid "In charge of HR, office, archives, attendance"
 msgstr ""
 
-#: education/models.py:447
+#: education/models.py:446
 msgid "Vice Principal of Research"
 msgstr ""
 
-#: education/models.py:451
+#: education/models.py:450
 msgid "In charge of research projects, teacher training"
 msgstr ""
 
-#: education/models.py:456
+#: education/models.py:455
 msgid "Director of Information Center"
 msgstr ""
 
-#: education/models.py:460
+#: education/models.py:459
 msgid "Director of the school's information center"
 msgstr ""
 
-#: education/models.py:463
+#: education/models.py:462
 msgid "Established Date"
 msgstr ""
 
-#: education/models.py:464
+#: education/models.py:463
 msgid "Date when the school was founded"
 msgstr ""
 
-#: education/models.py:467
+#: education/models.py:466
 msgid "Abolished Date"
 msgstr ""
 
-#: education/models.py:470
+#: education/models.py:469
 msgid "Date when the school was abolished, if applicable"
 msgstr ""
 
-#: education/models.py:473
+#: education/models.py:472
 msgid "Description"
 msgstr ""
 
-#: education/models.py:476
+#: education/models.py:475
 msgid "Brief introduction of the school"
 msgstr ""
 
-#: education/models.py:480
+#: education/models.py:479
 msgid "Emblem"
 msgstr ""
 
-#: education/models.py:484
+#: education/models.py:483
 msgid "School emblem or badge image"
 msgstr ""
 
-#: education/models.py:488
+#: education/models.py:487
 msgid "School Motto"
 msgstr ""
 
-#: education/models.py:492
+#: education/models.py:491
 msgid "School motto or teaching philosophy"
 msgstr ""
 
-#: education/models.py:495
+#: education/models.py:494
 msgid "Learning Motto"
 msgstr ""
 
-#: education/models.py:499
+#: education/models.py:498
 msgid "Learning motto or academic atmosphere"
 msgstr ""
 
-#: education/models.py:505
+#: education/models.py:504
 msgid "Superior Organization"
 msgstr ""
 
-#: education/models.py:509
+#: education/models.py:508
 msgid "Higher-level school or education department"
 msgstr ""
 
-#: education/models.py:513
+#: education/models.py:512
 msgid "Active"
 msgstr ""
 
-#: education/models.py:515
+#: education/models.py:514
 msgid "Whether this school is active"
 msgstr ""
 
-#: education/models.py:518
+#: education/models.py:517
 msgid "Activation Remark"
 msgstr ""
 
-#: education/models.py:522
+#: education/models.py:521
 msgid "Remark explaining why the school's active status was changed"
 msgstr ""
 
-#: education/models.py:536
+#: education/models.py:535
 msgid "School"
 msgstr ""
 
-#: education/models.py:537
+#: education/models.py:536
 #: education/templates/education/includes/_navigation.html:26
 msgid "Schools"
 msgstr ""
@@ -3021,115 +3021,115 @@ msgid "q_'"
 msgstr ""
 
 #: fnschool/queryutils.py:17
-msgid "q__exact"
+msgid "q___exact"
 msgstr ""
 
 #: fnschool/queryutils.py:20
-msgid "q__iexact"
+msgid "q___iexact"
 msgstr ""
 
 #: fnschool/queryutils.py:23
-msgid "q__contains"
+msgid "q___contains"
 msgstr ""
 
 #: fnschool/queryutils.py:26
-msgid "q__icontains"
+msgid "q___icontains"
 msgstr ""
 
 #: fnschool/queryutils.py:29
-msgid "q__startswith"
+msgid "q___startswith"
 msgstr ""
 
 #: fnschool/queryutils.py:32
-msgid "q__istartswith"
+msgid "q___istartswith"
 msgstr ""
 
 #: fnschool/queryutils.py:35
-msgid "q__endswith"
+msgid "q___endswith"
 msgstr ""
 
 #: fnschool/queryutils.py:38
-msgid "q__iendswith"
+msgid "q___iendswith"
 msgstr ""
 
 #: fnschool/queryutils.py:41
-msgid "q__regex"
+msgid "q___regex"
 msgstr ""
 
 #: fnschool/queryutils.py:44
-msgid "q__iregex"
+msgid "q___iregex"
 msgstr ""
 
 #: fnschool/queryutils.py:47
-msgid "q__gt"
+msgid "q___gt"
 msgstr ""
 
 #: fnschool/queryutils.py:50
-msgid "q__gte"
+msgid "q___gte"
 msgstr ""
 
 #: fnschool/queryutils.py:53
-msgid "q__lt"
+msgid "q___lt"
 msgstr ""
 
 #: fnschool/queryutils.py:56
-msgid "q__lte"
+msgid "q___lte"
 msgstr ""
 
 #: fnschool/queryutils.py:59
-msgid "q__range"
+msgid "q___range"
 msgstr ""
 
 #: fnschool/queryutils.py:62
-msgid "q__in"
+msgid "q___in"
 msgstr ""
 
 #: fnschool/queryutils.py:65
-msgid "q__date"
+msgid "q___date"
 msgstr ""
 
 #: fnschool/queryutils.py:68
-msgid "q__year"
+msgid "q___year"
 msgstr ""
 
 #: fnschool/queryutils.py:71
-msgid "q__month"
+msgid "q___month"
 msgstr ""
 
 #: fnschool/queryutils.py:74
-msgid "q__day"
+msgid "q___day"
 msgstr ""
 
 #: fnschool/queryutils.py:77
-msgid "q__week"
+msgid "q___week"
 msgstr ""
 
 #: fnschool/queryutils.py:80
-msgid "q__week_day"
+msgid "q___week_day"
 msgstr ""
 
 #: fnschool/queryutils.py:83
-msgid "q__quarter"
+msgid "q___quarter"
 msgstr ""
 
 #: fnschool/queryutils.py:86
-msgid "q__time"
+msgid "q___time"
 msgstr ""
 
 #: fnschool/queryutils.py:89
-msgid "q__hour"
+msgid "q___hour"
 msgstr ""
 
 #: fnschool/queryutils.py:92
-msgid "q__minute"
+msgid "q___minute"
 msgstr ""
 
 #: fnschool/queryutils.py:95
-msgid "q__second"
+msgid "q___second"
 msgstr ""
 
 #: fnschool/queryutils.py:98
-msgid "q__isnull"
+msgid "q___isnull"
 msgstr ""
 
 #: fnschool/queryutils.py:101
@@ -3170,11 +3170,11 @@ msgstr ""
 msgid "There is extra content after the expression ends."
 msgstr ""
 
-#: fnschool/queryutils.py:306
+#: fnschool/queryutils.py:308
 msgid "__range requires exactly two values separated by comma or space."
 msgstr ""
 
-#: fnschool/queryutils.py:338
+#: fnschool/queryutils.py:340
 #, python-brace-format
 msgid "Unexpected token: {0} ."
 msgstr ""
@@ -3195,7 +3195,7 @@ msgstr ""
 msgid "Simplified Chinese"
 msgstr ""
 
-#: fnschool/views.py:64
+#: fnschool/views.py:71
 #, python-brace-format
 msgid "New {0}"
 msgstr ""

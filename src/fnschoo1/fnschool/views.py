@@ -19,6 +19,7 @@ from fnschool.cookieutils import (
     get_search_params_from_cookie,
 )
 from fnschool.modelutils import get_model_field_names, get_model_fields
+from fnschool.queryutils import parse_q
 
 
 class FNUpdateView(UpdateView):
@@ -38,6 +39,19 @@ class FNCreateView(CreateView):
 
 
 class FNListView(ListView):
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        params = get_search_params_from_cookie(self.request)
+        q = params.get("q", "") if params else ""
+        if not q:
+            return queryset
+        q, error = parse_q(q, self.model)
+        if not q:
+            return queryset
+        print(q)
+        queryset = queryset.filter(q)
+        return queryset
 
     def get_ordering(self):
         ordering = get_ordering_from_cookie(self.request, self.model)

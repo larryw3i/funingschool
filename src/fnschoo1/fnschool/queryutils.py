@@ -14,88 +14,88 @@ def get_q_quote_trans():
 def get_q_trans():
     q_tran_values = {
         "__exact": [
-            _("q__exact"),
+            _("q___exact"),
         ],
         "__iexact": [
-            _("q__iexact"),
+            _("q___iexact"),
         ],
         "__contains": [
-            _("q__contains"),
+            _("q___contains"),
         ],
         "__icontains": [
-            _("q__icontains"),
+            _("q___icontains"),
         ],
         "__startswith": [
-            _("q__startswith"),
+            _("q___startswith"),
         ],
         "__istartswith": [
-            _("q__istartswith"),
+            _("q___istartswith"),
         ],
         "__endswith": [
-            _("q__endswith"),
+            _("q___endswith"),
         ],
         "__iendswith": [
-            _("q__iendswith"),
+            _("q___iendswith"),
         ],
         "__regex": [
-            _("q__regex"),
+            _("q___regex"),
         ],
         "__iregex": [
-            _("q__iregex"),
+            _("q___iregex"),
         ],
         "__gt": [
-            _("q__gt"),
+            _("q___gt"),
         ],
         "__gte": [
-            _("q__gte"),
+            _("q___gte"),
         ],
         "__lt": [
-            _("q__lt"),
+            _("q___lt"),
         ],
         "__lte": [
-            _("q__lte"),
+            _("q___lte"),
         ],
         "__range": [
-            _("q__range"),
+            _("q___range"),
         ],
         "__in": [
-            _("q__in"),
+            _("q___in"),
         ],
         "__date": [
-            _("q__date"),
+            _("q___date"),
         ],
         "__year": [
-            _("q__year"),
+            _("q___year"),
         ],
         "__month": [
-            _("q__month"),
+            _("q___month"),
         ],
         "__day": [
-            _("q__day"),
+            _("q___day"),
         ],
         "__week": [
-            _("q__week"),
+            _("q___week"),
         ],
         "__week_day": [
-            _("q__week_day"),
+            _("q___week_day"),
         ],
         "__quarter": [
-            _("q__quarter"),
+            _("q___quarter"),
         ],
         "__time": [
-            _("q__time"),
+            _("q___time"),
         ],
         "__hour": [
-            _("q__hour"),
+            _("q___hour"),
         ],
         "__minute": [
-            _("q__minute"),
+            _("q___minute"),
         ],
         "__second": [
-            _("q__second"),
+            _("q___second"),
         ],
         "__isnull": [
-            _("q__isnull"),
+            _("q___isnull"),
         ],
         "not": [
             _("q_not"),
@@ -177,19 +177,15 @@ class QParser:
         self.tokens = tokens
         self.pos = 0
         self.qfields = get_all_model_qfields(model) if model else None
-        if self.qfields:
-            for v0, v1 in self.qfields:
-                print(v0)
-                print(v1)
         self.error = None
 
-    def peek(self) -> Optional[Tuple[str, str]]:
+    def get(self) -> Optional[Tuple[str, str]]:
         if self.pos < len(self.tokens):
             return self.tokens[self.pos]
         return None
 
-    def consume(self, expected_type: str = None) -> Optional[Tuple[str, str]]:
-        token = self.peek()
+    def next(self, expected_type: str = None) -> Optional[Tuple[str, str]]:
+        token = self.get()
         if not token:
             self.error = _("The expression ended unexpectedly.")
             return None
@@ -205,7 +201,7 @@ class QParser:
         result = self._parse_or()
         if self.error:
             return None
-        if self.peek():
+        if self.get():
             self.error = _("There is extra content after the expression ends.")
             return None
         return result
@@ -215,11 +211,11 @@ class QParser:
         if self.error:
             return None
         while (
-            self.peek()
-            and self.peek()[0] == "OP"
-            and self.peek()[1].upper() == "OR"
+            self.get()
+            and self.get()[0] == "OP"
+            and self.get()[1].upper() == "OR"
         ):
-            self.consume()
+            self.next()
             right = self._parse_and()
             if self.error:
                 return None
@@ -231,11 +227,11 @@ class QParser:
         if self.error:
             return None
         while (
-            self.peek()
-            and self.peek()[0] == "OP"
-            and self.peek()[1].upper() == "AND"
+            self.get()
+            and self.get()[0] == "OP"
+            and self.get()[1].upper() == "AND"
         ):
-            self.consume()
+            self.next()
             right = self._parse_not()
             if self.error:
                 return None
@@ -244,11 +240,11 @@ class QParser:
 
     def _parse_not(self) -> Optional[Q]:
         if (
-            self.peek()
-            and self.peek()[0] == "OP"
-            and self.peek()[1].upper() == "NOT"
+            self.get()
+            and self.get()[0] == "OP"
+            and self.get()[1].upper() == "NOT"
         ):
-            self.consume()
+            self.next()
             q = self._parse_primary()
             if self.error:
                 return None
@@ -256,23 +252,23 @@ class QParser:
         return self._parse_primary()
 
     def _parse_primary(self) -> Optional[Q]:
-        token = self.peek()
+        token = self.get()
         if not token:
             self.error = _("The expression ended unexpectedly.")
             return None
 
         if token[0] == "LPAREN":
-            self.consume("LPAREN")
+            self.next("LPAREN")
             q = self._parse_or()
             if self.error:
                 return None
-            self.consume("RPAREN")
+            self.next("RPAREN")
             if self.error:
                 return None
             return q
 
         if token[0] == "FIELD":
-            field_token = self.consume("FIELD")
+            field_token = self.next("FIELD")
             if self.error:
                 return None
             field_expr = field_token[1].rstrip("=")
@@ -284,7 +280,7 @@ class QParser:
                             verbose_name_path, field_path
                         )
 
-            value_token = self.consume("VALUE")
+            value_token = self.next("VALUE")
             if self.error:
                 return None
             raw_value = value_token[1]
