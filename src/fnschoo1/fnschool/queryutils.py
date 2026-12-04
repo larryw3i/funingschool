@@ -142,12 +142,21 @@ class QLexer:
         (re.compile(r"\S+"), "VALUE"),
     ]
 
-    def __init__(self, text: str):
+    def __init__(self, text):
         self.text = text
         self.pos = 0
         self.tokens = []
         self.error = None
+        self.qtrans = get_qtrans()
+
+        self._untrans()
         self._tokenize()
+
+    def _untrans(self):
+        for tran, original in self.qtrans.items():
+            tran = str(tran)
+            if tran in self.text:
+                self.text = self.text.replace(tran, original)
 
     def _tokenize(self):
         while self.pos < len(self.text):
@@ -169,19 +178,18 @@ class QLexer:
 
 class QParser:
 
-    def __init__(self, tokens, model=None):
+    def __init__(self, tokens, model):
         self.tokens = tokens
         self.pos = 0
-        self.qfields = get_all_model_qfields(model) if model else None
-        self.qtrans = get_qtrans()
         self.error = None
+        self.qfields = get_all_model_qfields(model) if model else None
 
-    def get(self) -> Optional[Tuple[str, str]]:
+    def get(self):
         if self.pos < len(self.tokens):
             return self.tokens[self.pos]
         return None
 
-    def get_and_next(self, expected_type):
+    def get_and_next(self, expected_type=None):
         token = self.get()
         if not token:
             self.error = _("The expression ended unexpectedly.")
@@ -269,21 +277,12 @@ class QParser:
             if self.error:
                 return None
             field_expr = field_token[1].rstrip("=")
-
             if self.qfields:
                 for verbose_name_path, field_path in self.qfields:
                     if verbose_name_path in field_expr:
                         field_expr = field_expr.replace(
                             verbose_name_path, field_path
                         )
-
-            for tran, original in self.qtrans.items():
-                tran = str(tran)
-                if tran in field_expr:
-                    field_expr = field_expr.replace(
-                        tran, original
-                    )
-
 
             value_token = self.get_and_next("VALUE")
             if self.error:
@@ -350,15 +349,15 @@ def parse_q(query_string, model=None):
     quote_count = 0
 
     lexer = QLexer(query_string)
-    print('lexer',lexer.tokens,lexer.error)
+    print("lexer", lexer.tokens, lexer.error)
     if lexer.error:
         return None, lexer.error
     parser = QParser(lexer.tokens, model)
     q = parser.parse()
-    print('q',q)
+    print("q", q)
     if parser.error:
         return None, parser.error
-    
+
     return q, None
 
 

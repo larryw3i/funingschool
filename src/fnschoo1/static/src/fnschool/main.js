@@ -20,38 +20,6 @@ $(document).ready(function () {
   }
 })
 
-function make_table_row_highlight(query, time_data) {
-  var highlight_elements = $(query)
-  var highlight_elements_toggled = []
-  highlight_elements.each(function (index, element) {
-    var element = $(element)
-    var time_value = element.data(time_data)
-    var seconds_diff = Math.floor((new Date() - new Date(time_value)) / 1000)
-    if (seconds_diff < 46) {
-      highlight_elements_toggled.push(element)
-      element.toggleClass('row-highlight')
-      var table_container = $(element.closest('.table-container'))
-      if (table_container.length) {
-        var container = table_container
-        var thead = $(element.closest('table').find('thead'))
-        var pos =
-          element.offset().top -
-          container.offset().top +
-          container.scrollTop() -
-          thead.height()
-        container.animate({ scrollTop: pos }, 1)
-      }
-    }
-  })
-
-  setTimeout(function () {
-    $(highlight_elements_toggled).each(function (index, element) {
-      element = $(element)
-      element.toggleClass('row-highlight')
-    })
-  }, 10 * 1000)
-}
-
 function get_cookie(name) {
   var cookie_value = document.cookie.match(
     '(^|;)\\s*' + name + '\\s*=\\s*([^;]+)'
@@ -66,11 +34,11 @@ function delete_cookie(name) {
 function set_cookies(cookies) {
   cookies = new Map(Object.entries(cookies))
   for (var [key, value] of cookies) {
-    set_simple_cookie(key, value)
+    set_cookie(key, value)
   }
 }
 
-function set_simple_cookie(key, value) {
+function set_cookie(key, value) {
   var cookie_enabled = get_cookie('cookie_enabled')
   if (cookie_enabled != '1') {
     return
@@ -109,7 +77,7 @@ function set_search_params_to_cookie(
     }
     params.append(key, value)
   }
-  set_simple_cookie(name, params.toString())
+  set_cookie(name, params.toString())
   return params
 }
 
@@ -142,30 +110,6 @@ function set_ordering_to_cookie(field_name) {
   window.location.reload()
 }
 
-function set_sort_params_to_cookie(field_name) {
-  var name = window.location.pathname
-  var params = get_search_params_from_cookie(name)
-  var ordering = params == null ? '' : params.get('ordering', '')
-
-  value =
-    value == '' || value == null
-      ? '+'
-      : value == '+'
-        ? '-'
-        : value == '-'
-          ? ''
-          : ''
-  params = set_search_params_to_cookie(cookie_name, key, value)
-
-  var trigger_element = $(`.${key}`).add(`[name='${key}']`).first()
-  var element_text = trigger_element.text()
-  element_text = element_text.replace(up_char, '').replace(down_char, '')
-  trigger_element.text(element_text)
-  set_sort_element_arrows(cookie_name)
-
-  return params
-}
-
 function update_href(query) {
   query = new Map(Object.entries(query))
   var url = new URL(window.location.href)
@@ -183,6 +127,7 @@ function update_href(query) {
   url.search = params.toString()
   window.location.href = url.href
 }
+
 function open_small_window(url) {
   var size_times = 1 / 4
   var width = Math.round(screen.width * size_times)
@@ -200,27 +145,6 @@ function open_small_window(url) {
 
   var windowFeatures = `width=${_width_},height=${_height_},left=${_left_},top=${_top_},resizable=yes,scrollbars=yes`
   window.open(url, '_blank', windowFeatures)
-}
-
-function set_sort_element_arrows(name) {
-  var cookie_name = name
-  var params = get_search_params_from_cookie(cookie_name)
-  if (params == null) {
-    return
-  }
-  for (var [key, value] of params) {
-    if (key.startsWith('sort_')) {
-      var trigger_element = $(`.${key}`).add(`[name='${key}']`).first()
-      if (trigger_element.length > 0) {
-        var element_text = trigger_element.text()
-        element_text = element_text.replace(up_char, '').replace(down_char, '')
-        trigger_element.text(
-          element_text +
-            (value == '+' ? up_char : value == '-' ? down_char : '')
-        )
-      }
-    }
-  }
 }
 
 $(document).ready(function () {
@@ -246,7 +170,6 @@ $(document).ready(function () {
 function set_page_size() {
   var page_size_element = $('#page_size')
   var page_size = page_size_element.val()
-
   set_search_params_to_cookie('page_size', page_size)
   location.reload()
 }
@@ -290,7 +213,7 @@ function delete_object(button) {
 }
 
 $(document).ready(function () {
-  function update_sticky_left() {
+  function stick_table_left_columns() {
     $('.table tr').each(function () {
       var leftOffset = 0
       $(this)
@@ -302,13 +225,13 @@ $(document).ready(function () {
     })
   }
 
-  update_sticky_left()
+  stick_table_left_columns()
 
-  $(window).resize(update_sticky_left)
+  $(window).resize(stick_table_left_columns)
 })
 
 $(document).ready(function () {
-  var $q_input_element = $('.list-search-form input[name="q"]')
+  var $q_input_element = $('.list-search-form-input').first()
   var params = get_search_params_from_cookie()
   var q_value = params ? params.get('q') : null
 
@@ -318,19 +241,19 @@ $(document).ready(function () {
     $q_input_element.attr('placeholder', $q_input_element.data('placeholder'))
   }
 
-  var q = $q_input_element.val()
-  $('.search-btn').on('click', function () {
+  $('.list-form-search-btn').on('click', function () {
+    var q = $q_input_element.val()
     set_search_params_to_cookie('q', q)
     window.location.reload()
   })
-
-  $q_input_element.on('keydown', function(e) {
+  $q_input_element.on('keydown', function (e) {
     if (e.key === 'Enter' || e.keyCode === 13) {
-        e.preventDefault();
-        set_search_params_to_cookie('q', q);
-        window.location.reload();
+      e.preventDefault()
+      var q = $q_input_element.val()
+      set_search_params_to_cookie('q', q)
+      window.location.reload()
     }
-  });
+  })
 })
 
 $(document).ready(function () {
