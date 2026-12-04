@@ -308,21 +308,29 @@ $(document).ready(function () {
 })
 
 $(document).ready(function () {
-  var $qInput = $('.list-search-form input[name="q"]')
+  var $q_input_element = $('.list-search-form input[name="q"]')
   var params = get_search_params_from_cookie()
-  var qValue = params ? params.get('q') : null
+  var q_value = params ? params.get('q') : null
 
-  if (qValue) {
-    $qInput.val(qValue)
+  if (q_value) {
+    $q_input_element.val(q_value)
   } else {
-    $qInput.attr('placeholder', $qInput.data('placeholder'))
+    $q_input_element.attr('placeholder', $q_input_element.data('placeholder'))
   }
 
+  var q = $q_input_element.val()
   $('.search-btn').on('click', function () {
-    var q = $qInput.val()
     set_search_params_to_cookie('q', q)
     window.location.reload()
   })
+
+  $q_input_element.on('keydown', function(e) {
+    if (e.key === 'Enter' || e.keyCode === 13) {
+        e.preventDefault();
+        set_search_params_to_cookie('q', q);
+        window.location.reload();
+    }
+  });
 })
 
 $(document).ready(function () {

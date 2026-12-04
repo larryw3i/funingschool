@@ -49,7 +49,6 @@ class FNListView(ListView):
         q, error = parse_q(q, self.model)
         if not q:
             return queryset
-        print(q)
         queryset = queryset.filter(q)
         return queryset
 

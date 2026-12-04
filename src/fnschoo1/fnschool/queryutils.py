@@ -7,11 +7,7 @@ from django.utils.translation import gettext_lazy as _
 from .modelutils import get_all_model_qfields, get_model_fields
 
 
-def get_q_quote_trans():
-    return ['"', "'"] + str(_("q_'")).split()
-
-
-def get_q_trans():
+def get_qtrans():
     q_tran_values = {
         "__exact": [
             _("q___exact"),
@@ -112,7 +108,6 @@ def get_q_trans():
         ")": [
             _("q_)"),
         ],
-        "'": get_q_quote_trans(),
     }
     q_trans = {}
     for key, values in q_tran_values.items():
@@ -144,6 +139,7 @@ class QLexer:
         (re.compile(r'"[^"]*"'), "VALUE"),
         (re.compile(r"'[^']*'"), "VALUE"),
         (re.compile(r"-?\d+\.?\d*"), "VALUE"),
+        (re.compile(r"\S+"), "VALUE"),
     ]
 
     def __init__(self, text: str):
@@ -177,6 +173,7 @@ class QParser:
         self.tokens = tokens
         self.pos = 0
         self.qfields = get_all_model_qfields(model) if model else None
+        self.qtrans = get_qtrans()
         self.error = None
 
     def get(self) -> Optional[Tuple[str, str]]:
@@ -184,7 +181,7 @@ class QParser:
             return self.tokens[self.pos]
         return None
 
-    def next(self, expected_type: str = None) -> Optional[Tuple[str, str]]:
+    def get_and_next(self, expected_type):
         token = self.get()
         if not token:
             self.error = _("The expression ended unexpectedly.")
@@ -215,7 +212,7 @@ class QParser:
             and self.get()[0] == "OP"
             and self.get()[1].upper() == "OR"
         ):
-            self.next()
+            self.get_and_next()
             right = self._parse_and()
             if self.error:
                 return None
@@ -231,7 +228,7 @@ class QParser:
             and self.get()[0] == "OP"
             and self.get()[1].upper() == "AND"
         ):
-            self.next()
+            self.get_and_next()
             right = self._parse_not()
             if self.error:
                 return None
@@ -244,7 +241,7 @@ class QParser:
             and self.get()[0] == "OP"
             and self.get()[1].upper() == "NOT"
         ):
-            self.next()
+            self.get_and_next()
             q = self._parse_primary()
             if self.error:
                 return None
@@ -258,17 +255,17 @@ class QParser:
             return None
 
         if token[0] == "LPAREN":
-            self.next("LPAREN")
+            self.get_and_next("LPAREN")
             q = self._parse_or()
             if self.error:
                 return None
-            self.next("RPAREN")
+            self.get_and_next("RPAREN")
             if self.error:
                 return None
             return q
 
         if token[0] == "FIELD":
-            field_token = self.next("FIELD")
+            field_token = self.get_and_next("FIELD")
             if self.error:
                 return None
             field_expr = field_token[1].rstrip("=")
@@ -280,7 +277,15 @@ class QParser:
                             verbose_name_path, field_path
                         )
 
-            value_token = self.next("VALUE")
+            for tran, original in self.qtrans.items():
+                tran = str(tran)
+                if tran in field_expr:
+                    field_expr = field_expr.replace(
+                        tran, original
+                    )
+
+
+            value_token = self.get_and_next("VALUE")
             if self.error:
                 return None
             raw_value = value_token[1]
@@ -303,6 +308,7 @@ class QParser:
                     )
                     return None
                 parsed_value = parts
+
             elif field_expr.endswith("__isnull"):
                 parsed_value = raw_value.strip().lower() in ("true", "1", "yes")
             elif field_expr.endswith("__regex") or field_expr.endswith(
@@ -342,41 +348,17 @@ def parse_q(query_string, model=None):
     _query_string = ""
     _last_index = 0
     quote_count = 0
-    q_trans = get_q_trans()
-    q_quote_trans = get_q_quote_trans()
-
-    if sum(1 for c in query_string if c in q_quote_trans) % 2 == 1:
-        query_string += q_quote_trans[0]
-
-    for i, c in enumerate(query_string):
-        if c in q_quote_trans:
-            if quote_count % 2 == 0:
-                split_query_string = query_string[_last_index:i]
-                for tran, original in q_trans.items():
-                    tran = str(tran)
-                    split_query_string = split_query_string.replace(
-                        tran, original
-                    )
-                _query_string += split_query_string
-                _last_index = i + 1
-            else:
-                _query_string += '"' + query_string[_last_index:i] + '"'
-                _last_index = i + 1
-
-            quote_count += 1
-    _last_index = 0
-    quote_count = 0
-    query_string = _query_string
 
     lexer = QLexer(query_string)
+    print('lexer',lexer.tokens,lexer.error)
     if lexer.error:
         return None, lexer.error
-
     parser = QParser(lexer.tokens, model)
     q = parser.parse()
+    print('q',q)
     if parser.error:
         return None, parser.error
-
+    
     return q, None
 
 
