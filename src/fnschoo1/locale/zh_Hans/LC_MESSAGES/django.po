@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:49+0800\n"
-"PO-Revision-Date: 2026-12-04 17:50+0800\n"
+"POT-Creation-Date: 2026-12-05 16:46+0800\n"
+"PO-Revision-Date: 2026-12-05 16:47+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
 "Language: zh_Hans_CN\n"
@@ -3182,177 +3182,193 @@ msgstr "邮箱地址 （{email_address}） 已被删除"
 msgid "Failed to delete email."
 msgstr "无法删除电子邮件地址"
 
-#: fnschool/queryutils.py:13
+#: fnschool/queryutils.py:14
 msgid "q___exact"
 msgstr "__值"
 
-#: fnschool/queryutils.py:16
+#: fnschool/queryutils.py:17
 msgid "q___iexact"
 msgstr "__略值"
 
-#: fnschool/queryutils.py:19
+#: fnschool/queryutils.py:20
 msgid "q___contains"
 msgstr "__含有"
 
-#: fnschool/queryutils.py:22
+#: fnschool/queryutils.py:23
 msgid "q___icontains"
 msgstr "__略含有"
 
-#: fnschool/queryutils.py:25
+#: fnschool/queryutils.py:26
 msgid "q___startswith"
 msgstr "__开头"
 
-#: fnschool/queryutils.py:28
+#: fnschool/queryutils.py:29
 msgid "q___istartswith"
 msgstr "__略开头"
 
-#: fnschool/queryutils.py:31
+#: fnschool/queryutils.py:32
 msgid "q___endswith"
 msgstr "__结尾"
 
-#: fnschool/queryutils.py:34
+#: fnschool/queryutils.py:35
 msgid "q___iendswith"
 msgstr "__略结尾"
 
-#: fnschool/queryutils.py:37
+#: fnschool/queryutils.py:38
 msgid "q___regex"
 msgstr "__正则"
 
-#: fnschool/queryutils.py:40
+#: fnschool/queryutils.py:41
 msgid "q___iregex"
 msgstr "__略正则"
 
-#: fnschool/queryutils.py:43
+#: fnschool/queryutils.py:44
 msgid "q___gt"
 msgstr "__大于"
 
-#: fnschool/queryutils.py:46
+#: fnschool/queryutils.py:47
 msgid "q___gte"
 msgstr "__大于等于"
 
-#: fnschool/queryutils.py:49
+#: fnschool/queryutils.py:50
 msgid "q___lt"
 msgstr "__小于"
 
-#: fnschool/queryutils.py:52
+#: fnschool/queryutils.py:53
 msgid "q___lte"
 msgstr "__小于等于"
 
-#: fnschool/queryutils.py:55
+#: fnschool/queryutils.py:56
 msgid "q___range"
 msgstr "__范围"
 
-#: fnschool/queryutils.py:58
+#: fnschool/queryutils.py:59
 msgid "q___in"
 msgstr "__在"
 
-#: fnschool/queryutils.py:61
+#: fnschool/queryutils.py:62
 msgid "q___date"
 msgstr "__日期"
 
-#: fnschool/queryutils.py:64
+#: fnschool/queryutils.py:65
 msgid "q___year"
 msgstr "__年"
 
-#: fnschool/queryutils.py:67
+#: fnschool/queryutils.py:68
 msgid "q___month"
 msgstr "__月"
 
-#: fnschool/queryutils.py:70
+#: fnschool/queryutils.py:71
 msgid "q___day"
 msgstr "__日"
 
-#: fnschool/queryutils.py:73
+#: fnschool/queryutils.py:74
 msgid "q___week"
 msgstr "__年周"
 
-#: fnschool/queryutils.py:76
+#: fnschool/queryutils.py:77
 msgid "q___week_day"
 msgstr "__星期"
 
-#: fnschool/queryutils.py:79
+#: fnschool/queryutils.py:80
 msgid "q___quarter"
 msgstr "__季节"
 
-#: fnschool/queryutils.py:82
+#: fnschool/queryutils.py:83
 msgid "q___time"
 msgstr "__时间"
 
-#: fnschool/queryutils.py:85
+#: fnschool/queryutils.py:86
 msgid "q___hour"
 msgstr "__时"
 
-#: fnschool/queryutils.py:88
+#: fnschool/queryutils.py:89
 msgid "q___minute"
 msgstr "__分"
 
-#: fnschool/queryutils.py:91
+#: fnschool/queryutils.py:92
 msgid "q___second"
 msgstr "__秒"
 
-#: fnschool/queryutils.py:94
+#: fnschool/queryutils.py:95
 msgid "q___isnull"
 msgstr "__是空"
 
-#: fnschool/queryutils.py:97
+#: fnschool/queryutils.py:98
 msgid "q_not"
 msgstr "不"
 
-#: fnschool/queryutils.py:100
+#: fnschool/queryutils.py:101
 msgid "q_and"
 msgstr "且"
 
-#: fnschool/queryutils.py:103
+#: fnschool/queryutils.py:104
 msgid "q_or"
 msgstr "或"
 
-#: fnschool/queryutils.py:106
+#: fnschool/queryutils.py:107
 msgid "q_("
 msgstr "（"
 
-#: fnschool/queryutils.py:109
+#: fnschool/queryutils.py:110
 msgid "q_)"
 msgstr "）"
 
-#: fnschool/queryutils.py:176
+#: fnschool/queryutils.py:175
 #, python-brace-format
 msgid "Encountering characters that cannot be matched, position {0}:{1}"
 msgstr "遇到无法匹配的字符，位置 {0}：{1}"
 
-#: fnschool/queryutils.py:198 fnschool/queryutils.py:265
+#: fnschool/queryutils.py:196 fnschool/queryutils.py:263
 msgid "The expression ended unexpectedly."
 msgstr "表达式异常结束。"
 
-#: fnschool/queryutils.py:202
+#: fnschool/queryutils.py:200
 #, python-brace-format
 msgid "Expected expression type is {0}, but {1} ({2}) got."
 msgstr "期待的表达式类型是 {0}，但是得到 {1} （{2}）。"
 
-#: fnschool/queryutils.py:213
+#: fnschool/queryutils.py:211
 msgid "There is extra content after the expression ends."
 msgstr "表达式结尾有多余的内容。"
 
-#: fnschool/queryutils.py:302 fnschool/queryutils.py:340
+#: fnschool/queryutils.py:306
 msgid "q_true"
 msgstr "是"
 
-#: fnschool/queryutils.py:303
+#: fnschool/queryutils.py:307
 msgid "q_false"
 msgstr "否"
 
-#: fnschool/queryutils.py:304 fnschool/queryutils.py:342
+#: fnschool/queryutils.py:308
 msgid "q_yes"
 msgstr "对"
 
-#: fnschool/queryutils.py:305
+#: fnschool/queryutils.py:309
 msgid "q_no"
 msgstr "不"
 
-#: fnschool/queryutils.py:333
+#: fnschool/queryutils.py:310
+msgid "q_right"
+msgstr "真"
+
+#: fnschool/queryutils.py:311
+msgid "q_wrong"
+msgstr "错"
+
+#: fnschool/queryutils.py:316
+msgid "q_date_"
+msgstr "日期"
+
+#: fnschool/queryutils.py:317
+msgid "_date_"
+msgstr "日期"
+
+#: fnschool/queryutils.py:375
 msgid "__range requires exactly two values separated by comma or space."
 msgstr "__range 需要两个用逗号或空格分隔的值。"
 
-#: fnschool/queryutils.py:354
+#: fnschool/queryutils.py:402
 #, python-brace-format
 msgid "Unexpected token: {0} ."
 msgstr "异常词元：{0} 。"

@@ -182,8 +182,48 @@ class QParser:
     def __init__(self, tokens, model):
         self.tokens = tokens
         self.pos = 0
+        self.model = model
         self.error = None
-        self.qfields = get_all_model_qfields(model) if model else None
+        self._qfields = None
+        self._qboolean_trans = None
+        self._qdate_prefix_trans = None
+
+    @property
+    def qfields(self):
+        if not self._qfields:
+            self._qfields = (
+                get_all_model_qfields(self.model) if self.model else None
+            )
+        return self._qfields
+
+    @property
+    def qboolean_trans(self):
+        if not self._qboolean_trans:
+            self._qboolean_trans = {
+                "true": True,
+                "false": False,
+                "yes": True,
+                "no": False,
+                "right": True,
+                "wrong": False,
+                _("q_true"): True,
+                _("q_false"): False,
+                _("q_yes"): True,
+                _("q_no"): False,
+                _("q_right"): True,
+                _("q_wrong"): False,
+            }
+        return self._qboolean_trans
+
+    def qdate_prefix_trans(self):
+        if not self._qdate_prefix_trans:
+            self._qdate_prefix_trans = [
+                "q_date_",
+                "_date_",
+                _("q_date_"),
+                _("_date_"),
+            ]
+        return self._qdate_prefix_trans
 
     def get(self):
         if self.pos < len(self.tokens):
@@ -296,17 +336,6 @@ class QParser:
                 raw_value = raw_value[1:-1]
 
             NUMERIC_LOOKUPS = ("__gt", "__gte", "__lt", "__lte")
-            qboolean_trans = {
-                _("q_true"): True,
-                _("q_false"): False,
-                _("q_yes"): True,
-                _("q_no"): False,
-                _("q_right"): True,
-                _("q_wrong"): False,
-            }
-            qdate_prefix_trans = [
-                _("q_date_"),
-            ]
 
             if field_expr.endswith("__in"):
                 values = [raw_value]
@@ -318,8 +347,10 @@ class QParser:
                             v.startswith("'") and v.endswith("'")
                         ):
                             v = v[1:-1]
-                        if any([v.startswith(t) for t in qdate_prefix_trans]):
-                            for t in qdate_prefix_trans:
+                        if any(
+                            [v.startswith(t) for t in self.qdate_prefix_trans]
+                        ):
+                            for t in self.qdate_prefix_trans:
                                 if v.startswith(t):
                                     v = v.lstrip(t)
                                     v = parse_date(v)
@@ -327,21 +358,41 @@ class QParser:
                         values.append(v)
                 parsed_value = values
                 pass
-            elif any([raw_value.startswith(t) for t in qdate_prefix_trans]):
-                for t in qdate_prefix_trans:
+
+            elif field_expr.endswith("__range"):
+                parts = re.split(r"[,\s]+", raw_value.strip())
+                parts = [v for v in parts if v]
+                if len(parts) != 2:
+                    self.error = _(
+                        "__range requires exactly two values separated by comma or space."
+                    )
+                    return None
+                for t in self.qdate_prefix_trans:
+                    if all([p.startswith(t) for p in parts]):
+                        parts = [parse_date(p) for p in parts]
+                        pass
+                    pass
+                parsed_value = parts
+                pass
+
+            elif any(
+                [raw_value.startswith(t) for t in self.qdate_prefix_trans]
+            ):
+                for t in self.qdate_prefix_trans:
                     if raw_value.startswith(t):
                         raw_value = raw_value.lstrip(t)
                         parsed_value = parse_date(raw_value)
                         break
                     pass
                 pass
-            elif raw_value in qboolean_trans.keys():
-                for k, v in qboolean_trans.items():
+            elif raw_value in self.qboolean_trans.keys():
+                for k, v in self.qboolean_trans.items():
                     if raw_value == k:
                         parsed_value = v
                         break
                     pass
                 pass
+
             elif any(field_expr.endswith(num_lk) for num_lk in NUMERIC_LOOKUPS):
                 stripped = raw_value.strip()
                 if stripped.lstrip("-").isdigit():
@@ -358,20 +409,9 @@ class QParser:
                     pass
                 pass
 
-            elif field_expr.endswith("__range"):
-                parts = re.split(r"[,\s]+", raw_value.strip())
-                parts = [v for v in parts if v]
-                if len(parts) != 2:
-                    self.error = _(
-                        "__range requires exactly two values separated by comma or space."
-                    )
-                    return None
-                parsed_value = parts
-                pass
-
             elif field_expr.endswith("__isnull"):
                 parsed_value = raw_value.strip().lower() in [
-                    v for k, v in qboolean_trans.items() if v
+                    v for k, v in self.qboolean_trans.items() if v
                 ]
                 pass
             elif field_expr.endswith("__regex") or field_expr.endswith(
