@@ -1,6 +1,7 @@
 import re
 from typing import Optional, Tuple
 
+from dateutils import parse_date
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
@@ -295,32 +296,68 @@ class QParser:
                 raw_value = raw_value[1:-1]
 
             NUMERIC_LOOKUPS = ("__gt", "__gte", "__lt", "__lte")
-            boolean_trans = {
+            qboolean_trans = {
                 _("q_true"): True,
                 _("q_false"): False,
                 _("q_yes"): True,
                 _("q_no"): False,
+                _("q_right"): True,
+                _("q_wrong"): False,
             }
-            if raw_value in boolean_trans.keys():
-                for k, v in boolean_trans.items():
+            qdate_prefix_trans = [
+                _("q_date_"),
+            ]
+
+            if field_expr.endswith("__in"):
+                values = [raw_value]
+                while self.get() and self.get()[0] == "VALUE":
+                    next_val = self.get_and_next("VALUE")
+                    if next_val:
+                        v = next_val[1]
+                        if (v.startswith('"') and v.endswith('"')) or (
+                            v.startswith("'") and v.endswith("'")
+                        ):
+                            v = v[1:-1]
+                        if any([v.startswith(t) for t in qdate_prefix_trans]):
+                            for t in qdate_prefix_trans:
+                                if v.startswith(t):
+                                    v = v.lstrip(t)
+                                    v = parse_date(v)
+                                    break
+                        values.append(v)
+                parsed_value = values
+                pass
+            elif any([raw_value.startswith(t) for t in qdate_prefix_trans]):
+                for t in qdate_prefix_trans:
+                    if raw_value.startswith(t):
+                        raw_value = raw_value.lstrip(t)
+                        parsed_value = parse_date(raw_value)
+                        break
+                    pass
+                pass
+            elif raw_value in qboolean_trans.keys():
+                for k, v in qboolean_trans.items():
                     if raw_value == k:
                         parsed_value = v
                         break
+                    pass
+                pass
             elif any(field_expr.endswith(num_lk) for num_lk in NUMERIC_LOOKUPS):
                 stripped = raw_value.strip()
                 if stripped.lstrip("-").isdigit():
                     parsed_value = int(stripped)
+                    pass
                 elif (
                     stripped.count(".") == 1
                     and stripped.lstrip("-").replace(".", "").isdigit()
                 ):
                     parsed_value = float(stripped)
+                    pass
                 else:
                     parsed_value = stripped
+                    pass
+                pass
 
-            elif field_expr.endswith("__in"):
-                parsed_value = re.split(r"[,\s]+", raw_value.strip())
-                parsed_value = [v for v in parsed_value if v]
             elif field_expr.endswith("__range"):
                 parts = re.split(r"[,\s]+", raw_value.strip())
                 parts = [v for v in parts if v]
@@ -330,20 +367,21 @@ class QParser:
                     )
                     return None
                 parsed_value = parts
+                pass
 
             elif field_expr.endswith("__isnull"):
-                parsed_value = raw_value.strip().lower() in (
-                    _("q_true"),
-                    "1",
-                    _("q_yes"),
-                )
-
+                parsed_value = raw_value.strip().lower() in [
+                    v for k, v in qboolean_trans.items() if v
+                ]
+                pass
             elif field_expr.endswith("__regex") or field_expr.endswith(
                 "__iregex"
             ):
                 parsed_value = raw_value
+                pass
             else:
                 parsed_value = raw_value
+                pass
 
             return Q(**{field_expr: parsed_value})
 
