@@ -247,6 +247,7 @@ class QParser:
         return value
 
     def parse_paren(self, value):
+        value = value.strip()
         parem_count = 1
         for i, c in enumerate(value[1:]):
             i += 1
@@ -258,15 +259,13 @@ class QParser:
                 pass
             if parem_count == 0:
                 _value = value[1:i]
-                _value = _value.strip()
                 _rem_value = value[i + 1 :]
-                _rem_value = _rem_value.strip()
                 result = self.parse(_value)
                 if _rem_value.startswith(self.or_opr):
-                    _rem_value = _rem_value.removeprefix(self.or_opr).strip()
+                    _rem_value = _rem_value.removeprefix(self.or_opr)
                     result = result | self.parse(_rem_value)
                 elif _rem_value.startswith(self.and_opr):
-                    _rem_value = _rem_value.removeprefix(self.and_opr).strip()
+                    _rem_value = _rem_value.removeprefix(self.and_opr)
                     result = result & self.parse(_rem_value)
                 else:
                     pass
@@ -276,17 +275,17 @@ class QParser:
         pass
 
     def parse_or_and(self, result, rem_value):
-        _rem_value = rem_value
-        _rem_value = _rem_value.strip()
+        _rem_value = rem_value.strip()
         if _rem_value.startswith(self.or_opr):
-            _rem_value = _rem_value.removeprefix(self.or_opr).strip()
+            _rem_value = _rem_value.removeprefix(self.or_opr)
             result = result | self.parse(_rem_value)
         elif _rem_value.startswith(self.and_opr):
-            _rem_value = _rem_value.removeprefix(self.and_opr).strip()
+            _rem_value = _rem_value.removeprefix(self.and_opr)
             result = result & self.parse(_rem_value)
         return result
 
     def parse(self, value):
+        value = value.strip()
         if value.startswith(self.left_paren):
             i, result = self.parse_paren(value)
             return result
@@ -298,6 +297,7 @@ class QParser:
                 i, result = self.parse_paren(_value)
                 result = ~result
                 _index = i + 1
+                _index += len(self.not_opr) + 1
                 pass
             else:
                 _value = value.split(self.or_opr)[0]
@@ -329,6 +329,12 @@ class QParser:
             _rem_value = value[_index:]
             result = self.parse_or_and(result, _rem_value)
             return result
+
+
+def parse_q(value, model):
+    value = re.sub(r"\s+", " ", value)
+    value = QParser(model).parse(value)
+    return value
 
 
 # The end.
