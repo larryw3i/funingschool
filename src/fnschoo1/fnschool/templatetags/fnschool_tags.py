@@ -31,6 +31,11 @@ def auto_format(instance, field_name):
             else ""
         )
 
+    if field.choices:
+        display_method = f"get_{field_name}_display"
+        if hasattr(instance, display_method):
+            return getattr(instance, display_method)()
+
     return value
 
 

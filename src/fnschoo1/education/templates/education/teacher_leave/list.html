@@ -1,12 +1,8 @@
 {% extends "education/base/document.html" %}
 {% load crispy_forms_tags %}
 {% block title %}
-  {% trans "Teachers' Leaves list" %}
+  {% trans "Courses List" %}
 {% endblock %}
 {% block content %}
-  <div class="d-flex justify-content-end mb-3">
-    <a href="{% url 'education:create_teacher_leave' %}"
-       class="btn btn-primary">{% trans "New Leave Request" %}</a>
-  </div>
-  {% include "includes/_paginator.html" %}
+  {% include 'includes/_list_table.html' %}
 {% endblock %}

@@ -72,6 +72,16 @@ class TeacherLeaveCreateForm(forms.ModelForm):
     class Meta:
         model = TeacherLeave
         fields = "__all__"
+        widgets = {
+            "start_time": forms.SelectDateWidget(
+                years=year_range,
+                attrs={"style": "width: 33.33%; display: inline-block;"},
+            ),
+            "end_time": forms.SelectDateWidget(
+                years=year_range,
+                attrs={"style": "width: 33.33%; display: inline-block;"},
+            ),
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -82,6 +92,10 @@ class TeacherLeaveCreateForm(forms.ModelForm):
             self.fields.pop(field_name)
         for field in self.fields.values():
             field.widget.attrs.update({"class": "form-control"})
+
+        today = date.today()
+        self.fields["start_time"].initial = today
+        self.fields["end_time"].initial = today
 
 
 class TeacherLeaveReviewForm(forms.ModelForm):
