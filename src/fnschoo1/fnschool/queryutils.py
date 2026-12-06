@@ -126,16 +126,15 @@ def get_field_lookup_trans():
 
 class QParser:
 
-    def __init__(self, tokens, model):
-        self.tokens = tokens
+    def __init__(self, model):
         self.pos = 0
         self.model = model
         self.error = None
-        left_paren = "("
+        self.left_paren = "("
         self.right_paren = ")"
         self.or_oper = " or "
         self.and_opr = " and "
-        self.not_opr = " not "
+        self.not_opr = "not "
 
         self._verbosename_field_map = None
         self._boolean_tran_map = None
@@ -196,7 +195,6 @@ class QParser:
         for v, l in self.field_lookup_trans.items():
             if v in _field:
                 _field = _field.replace(v, l)
-                break
             pass
         for v, f in self.verbosename_field_map.items():
             if v in _field:
@@ -214,7 +212,7 @@ class QParser:
             is_int = False
             is_float = False
             for t, b in self.boolean_tran_map.items():
-                if t in _value:
+                if t == _value:
                     _value = _value.replace(t, b)
                     is_boolean = True
                     break
@@ -222,7 +220,7 @@ class QParser:
             if not is_boolean:
                 for date_prefix in self.date_prefix_trans:
                     if _value.startswith(date_prefix):
-                        _value = removeprefix(date_prefix)
+                        _value = _value.removeprefix(date_prefix)
                         _value = parse_date(_value)
                         is_date = True
                         break
@@ -241,18 +239,19 @@ class QParser:
                     is_float = True
                     _value = float(_value)
                     pass
-            values.append(_value)
+            if is_boolean or is_date or is_int or is_float:
+                values.append(_value)
 
-        value = values[0] if len(values) == 1 else values
+        value = values if values else value
         return value
 
-    def parse_paren(value):
+    def parse_paren(self, value):
         parem_count = 1
         for i, c in enumerate(value[1:]):
             i += 1
-            if c == left_paren:
+            if c == self.left_paren:
                 parem_count += 1
-            elif c == right_paren:
+            elif c == self.right_paren:
                 parem_count -= 1
             else:
                 pass
@@ -261,15 +260,13 @@ class QParser:
                 _value = _value.strip()
                 _rem_value = value[i + 1 :]
                 _rem_value = _rem_value.strip()
-                result = parse_q(_value)
+                result = self.parse(_value)
                 if _rem_value.startswith(or_oper):
-                    _rem_value = _rem_value.removeprefix(or_oper)
-                    _rem_value = _rem_value.strip()
-                    result = result | parse_q(_rem_value)
-                elif _rem_value.startswith(and_opr):
-                    _rem_value = removeprefix.removeprefix(and_opr)
-                    _rem_value = _rem_value.strip()
-                    result = result & parse_q(_rem_value)
+                    _rem_value = _rem_value.removeprefix(or_oper).strip()
+                    result = result | self.parse(_rem_value)
+                elif _rem_value.startswith(self.and_opr):
+                    _rem_value = _rem_value.removeprefix(self.and_opr).strip()
+                    result = result & self.parse(_rem_value)
                 else:
                     pass
                 result = Q(result)
@@ -281,29 +278,31 @@ class QParser:
         _rem_value = rem_value
         _rem_value = _rem_value.strip()
         if _rem_value.startswith(or_oper):
-            _rem_value = _rem_value.removeprefix(or_oper)
-            result = result | parse_q(_rem_value)
-        elif _rem_value.startswith(and_opr):
-            _rem_value = removeprefix.removeprefix(and_opr)
-            result = result & parse_q(_rem_value)
+            _rem_value = _rem_value.removeprefix(or_oper).strip()
+            result = result | self.parse(_rem_value)
+        elif _rem_value.startswith(self.and_opr):
+            _rem_value = _rem_value.removeprefix(self.and_opr).strip()
+            result = result & self.parse(_rem_value)
         return result
 
-    def parse(value):
-        if value.startswith(left_paren):
-            i, result = parse_paren(value)
+    def parse(self, value):
+        if value.startswith(self.left_paren):
+            i, result = self.parse_paren(value)
             return result
-        elif value.startswith(not_opr):
-            _value = _value.removeprefix(not_opr).strip()
+        elif value.startswith(self.not_opr):
+            _value = value.removeprefix(self.not_opr).strip()
             result = None
-            if _value.startswith(left_paren):
-                i, result = parse_paren(_value)
+            _index = None
+            if _value.startswith(self.left_paren):
+                i, result = self.parse_paren(_value)
                 result = ~result
-                _index += 1
+                _index = i + 1
                 pass
             else:
-                _value = value.split(or_oper).split(and_opr)[0]
+                _value = value.split(or_oper)[0]
+                _value = _value.split(self.and_opr)[0]
                 _index = len(_value)
-                _value = _value[len(not_opr) :]
+                _value = _value[len(self.not_opr) :]
                 _value = _value.strip()
                 _field, _value = _value.split("=")
                 _field = _field.strip()
@@ -316,7 +315,7 @@ class QParser:
             result = self.parse_or_and(result, _rem_value)
             return result
         else:
-            _value = value.split(or_oper).split(and_opr)[0]
+            _value = value.split(or_oper).split(self.and_opr)[0]
             _index = len(_value)
             _value = _value.strip()
             _field, _value = _value.split("=")
