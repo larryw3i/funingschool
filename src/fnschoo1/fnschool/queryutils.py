@@ -1,14 +1,14 @@
 import re
 from typing import Optional, Tuple
 
-from dateutils import parse_date
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
-from .modelutils import get_all_model_qfields, get_model_fields
+from .dateutils import parse_date
+from .modelutils import get_model_fields, get_model_verbosename_field_map
 
 
-def get_qfield_reans():
+def get_field_lookup_trans():
     qfield_tran_values = {
         "__exact": [
             _("q___exact"),
@@ -124,59 +124,6 @@ def get_qfield_reans():
     return qfield_trans
 
 
-class QLexer:
-
-    _RULES = [
-        (re.compile(r"\s+"), None),
-        (re.compile(r"\("), "LPAREN"),
-        (re.compile(r"\)"), "RPAREN"),
-        (re.compile(r"AND(?=\s|\(|\))"), "OP"),
-        (re.compile(r"OR(?=\s|\(|\))"), "OP"),
-        (re.compile(r"NOT(?=\s|\(|\))"), "OP"),
-        (re.compile(r"and(?=\s|\(|\))"), "OP"),
-        (re.compile(r"or(?=\s|\(|\))"), "OP"),
-        (re.compile(r"not(?=\s|\(|\))"), "OP"),
-        (re.compile(r"[\w\u4e00-\u9fff]+(?:__[\w]+)*="), "FIELD"),
-        (re.compile(r'"[^"]*"'), "VALUE"),
-        (re.compile(r"'[^']*'"), "VALUE"),
-        (re.compile(r"-?\d+\.?\d*"), "VALUE"),
-        (re.compile(r"\S+"), "VALUE"),
-    ]
-
-    def __init__(self, text):
-        self.text = text
-        self.pos = 0
-        self.tokens = []
-        self.error = None
-        self.qfield_reans = get_qfield_reans()
-
-        self._untrans()
-        self._tokenize()
-
-    def _untrans(self):
-        for tran, original in self.qfield_reans.items():
-            tran = str(tran)
-            if tran in self.text:
-                self.text = self.text.replace(tran, original)
-
-    def _tokenize(self):
-        while self.pos < len(self.text):
-            matched = False
-            for regex, token_type in self._RULES:
-                m = regex.match(self.text, self.pos)
-                if m:
-                    if token_type:
-                        self.tokens.append((token_type, m.group()))
-                    self.pos = m.end()
-                    matched = True
-                    break
-            if not matched:
-                self.error = _(
-                    "Encountering characters that cannot be matched, position {0}:{1}"
-                ).format(self.pos, self.text[self.pos])
-                return
-
-
 class QParser:
 
     def __init__(self, tokens, model):
@@ -184,22 +131,40 @@ class QParser:
         self.pos = 0
         self.model = model
         self.error = None
-        self._qfields = None
-        self._qboolean_trans = None
-        self._qdate_prefix_trans = None
+        left_paren = "("
+        self.right_paren = ")"
+        self.or_oper = " or "
+        self.and_opr = " and "
+        self.not_opr = " not "
+
+        self._verbosename_field_map = None
+        self._boolean_tran_map = None
+        self._date_prefix_trans = None
+        self._field_lookup_trans = None
+        pass
 
     @property
-    def qfields(self):
-        if not self._qfields:
-            self._qfields = (
-                get_all_model_qfields(self.model) if self.model else None
+    def field_lookup_trans(self):
+        if not self._field_lookup_trans:
+            self._field_lookup_trans = get_field_lookup_trans()
+            pass
+        return self._field_lookup_trans
+
+    @property
+    def verbosename_field_map(self):
+        if not self._verbosename_field_map:
+            self._verbosename_field_map = (
+                get_model_verbosename_field_map(self.model)
+                if self.model
+                else None
             )
-        return self._qfields
+            pass
+        return self._verbosename_field_map
 
     @property
-    def qboolean_trans(self):
-        if not self._qboolean_trans:
-            self._qboolean_trans = {
+    def boolean_tran_map(self):
+        if not self._boolean_tran_map:
+            self._boolean_tran_map = {
                 "true": True,
                 "false": False,
                 "yes": True,
@@ -213,239 +178,156 @@ class QParser:
                 _("q_right"): True,
                 _("q_wrong"): False,
             }
-        return self._qboolean_trans
+            pass
+        return self._boolean_tran_map
 
-    def qdate_prefix_trans(self):
-        if not self._qdate_prefix_trans:
-            self._qdate_prefix_trans = [
+    def date_prefix_trans(self):
+        if not self._date_prefix_trans:
+            self._date_prefix_trans = [
                 "q_date_",
                 "_date_",
                 _("q_date_"),
                 _("_date_"),
             ]
-        return self._qdate_prefix_trans
+        return self._date_prefix_trans
 
-    def get(self):
-        if self.pos < len(self.tokens):
-            return self.tokens[self.pos]
-        return None
+    def clean_field(self, field):
+        _field = field
+        for v, l in self.field_lookup_trans.items():
+            if v in _field:
+                _field = _field.replace(v, l)
+                break
+            pass
+        for v, f in self.verbosename_field_map.items():
+            if v in _field:
+                _field = _field.replace(v, f)
+                break
+        field = _field
+        return field
 
-    def get_and_next(self, expected_type=None):
-        token = self.get()
-        if not token:
-            self.error = _("The expression ended unexpectedly.")
-            return None
-        if expected_type and token[0] != expected_type:
-            self.error = _(
-                "Expected expression type is {0}, but {1} ({2}) got."
-            ).format(expected_type, token[0], token[1])
-            return None
-        self.pos += 1
-        return token
+    def clean_value(self, value):
+        _values = value.split()
+        values = []
+        for _value in _values:
+            is_boolean = False
+            is_date = False
+            is_int = False
+            is_float = False
+            for t, b in self.boolean_tran_map.items():
+                if t in _value:
+                    _value = _value.replace(t, b)
+                    is_boolean = True
+                    break
+                pass
+            if not is_boolean:
+                for date_prefix in self.date_prefix_trans:
+                    if _value.startswith(date_prefix):
+                        _value = removeprefix(date_prefix)
+                        _value = parse_date(_value)
+                        is_date = True
+                        break
+                    pass
+                pass
+            if not is_date:
+                if _value.lstrip("-").isdigit():
+                    is_int = True
+                    _value = int(_value)
+                    pass
+            if not is_int:
+                if (
+                    _value.count(".") == 1
+                    and _value.lstrip("-").replace(".", "").isdigit()
+                ):
+                    is_float = True
+                    _value = float(_value)
+                    pass
+            values.append(_value)
 
-    def parse(self) -> Optional[Q]:
-        result = self._parse_or()
-        if self.error:
-            return None
-        if self.get():
-            self.error = _("There is extra content after the expression ends.")
-            return None
+        value = values[0] if len(values) == 1 else values
+        return value
+
+    def parse_paren(value):
+        parem_count = 1
+        for i, c in enumerate(value[1:]):
+            i += 1
+            if c == left_paren:
+                parem_count += 1
+            elif c == right_paren:
+                parem_count -= 1
+            else:
+                pass
+            if parem_count == 0:
+                _value = value[1:i]
+                _value = _value.strip()
+                _rem_value = value[i + 1 :]
+                _rem_value = _rem_value.strip()
+                result = parse_q(_value)
+                if _rem_value.startswith(or_oper):
+                    _rem_value = _rem_value.removeprefix(or_oper)
+                    _rem_value = _rem_value.strip()
+                    result = result | parse_q(_rem_value)
+                elif _rem_value.startswith(and_opr):
+                    _rem_value = removeprefix.removeprefix(and_opr)
+                    _rem_value = _rem_value.strip()
+                    result = result & parse_q(_rem_value)
+                else:
+                    pass
+                result = Q(result)
+                return i, result
+            pass
+        pass
+
+    def parse_or_and(self, result, rem_value):
+        _rem_value = rem_value
+        _rem_value = _rem_value.strip()
+        if _rem_value.startswith(or_oper):
+            _rem_value = _rem_value.removeprefix(or_oper)
+            result = result | parse_q(_rem_value)
+        elif _rem_value.startswith(and_opr):
+            _rem_value = removeprefix.removeprefix(and_opr)
+            result = result & parse_q(_rem_value)
         return result
 
-    def _parse_or(self) -> Optional[Q]:
-        left = self._parse_and()
-        if self.error:
-            return None
-        while (
-            self.get()
-            and self.get()[0] == "OP"
-            and self.get()[1].upper() == "OR"
-        ):
-            self.get_and_next()
-            right = self._parse_and()
-            if self.error:
-                return None
-            left = left | right
-        return left
-
-    def _parse_and(self) -> Optional[Q]:
-        left = self._parse_not()
-        if self.error:
-            return None
-        while (
-            self.get()
-            and self.get()[0] == "OP"
-            and self.get()[1].upper() == "AND"
-        ):
-            self.get_and_next()
-            right = self._parse_not()
-            if self.error:
-                return None
-            left = left & right
-        return left
-
-    def _parse_not(self) -> Optional[Q]:
-        if (
-            self.get()
-            and self.get()[0] == "OP"
-            and self.get()[1].upper() == "NOT"
-        ):
-            self.get_and_next()
-            q = self._parse()
-            if self.error:
-                return None
-            return ~q
-        return self._parse()
-
-    def _parse(self) -> Optional[Q]:
-        token = self.get()
-        if not token:
-            self.error = _("The expression ended unexpectedly.")
-            return None
-
-        if token[0] == "LPAREN":
-            self.get_and_next("LPAREN")
-            q = self._parse_or()
-            if self.error:
-                return None
-            self.get_and_next("RPAREN")
-            if self.error:
-                return None
-            return q
-
-        if token[0] == "FIELD":
-            field_token = self.get_and_next("FIELD")
-            if self.error:
-                return None
-            field_expr = field_token[1].rstrip("=")
-            if self.qfields:
-                for verbose_name_path, field_path in self.qfields:
-                    if verbose_name_path in field_expr:
-                        field_expr = field_expr.replace(
-                            verbose_name_path, field_path
-                        )
-
-            value_token = self.get_and_next("VALUE")
-            if self.error:
-                return None
-            raw_value = value_token[1]
-
-            if (raw_value.startswith('"') and raw_value.endswith('"')) or (
-                raw_value.startswith("'") and raw_value.endswith("'")
-            ):
-                raw_value = raw_value[1:-1]
-
-            NUMERIC_LOOKUPS = ("__gt", "__gte", "__lt", "__lte")
-
-            if field_expr.endswith("__in"):
-                values = [raw_value]
-                while self.get() and self.get()[0] == "VALUE":
-                    next_val = self.get_and_next("VALUE")
-                    if next_val:
-                        v = next_val[1]
-                        if (v.startswith('"') and v.endswith('"')) or (
-                            v.startswith("'") and v.endswith("'")
-                        ):
-                            v = v[1:-1]
-                        if any(
-                            [v.startswith(t) for t in self.qdate_prefix_trans]
-                        ):
-                            for t in self.qdate_prefix_trans:
-                                if v.startswith(t):
-                                    v = v.lstrip(t)
-                                    v = parse_date(v)
-                                    break
-                        values.append(v)
-                parsed_value = values
-                pass
-
-            elif field_expr.endswith("__range"):
-                parts = re.split(r"[,\s]+", raw_value.strip())
-                parts = [v for v in parts if v]
-                if len(parts) != 2:
-                    self.error = _(
-                        "__range requires exactly two values separated by comma or space."
-                    )
-                    return None
-                for t in self.qdate_prefix_trans:
-                    if all([p.startswith(t) for p in parts]):
-                        parts = [parse_date(p) for p in parts]
-                        pass
-                    pass
-                parsed_value = parts
-                pass
-
-            elif any(
-                [raw_value.startswith(t) for t in self.qdate_prefix_trans]
-            ):
-                for t in self.qdate_prefix_trans:
-                    if raw_value.startswith(t):
-                        raw_value = raw_value.lstrip(t)
-                        parsed_value = parse_date(raw_value)
-                        break
-                    pass
-                pass
-            elif raw_value in self.qboolean_trans.keys():
-                for k, v in self.qboolean_trans.items():
-                    if raw_value == k:
-                        parsed_value = v
-                        break
-                    pass
-                pass
-
-            elif any(field_expr.endswith(num_lk) for num_lk in NUMERIC_LOOKUPS):
-                stripped = raw_value.strip()
-                if stripped.lstrip("-").isdigit():
-                    parsed_value = int(stripped)
-                    pass
-                elif (
-                    stripped.count(".") == 1
-                    and stripped.lstrip("-").replace(".", "").isdigit()
-                ):
-                    parsed_value = float(stripped)
-                    pass
-                else:
-                    parsed_value = stripped
-                    pass
-                pass
-
-            elif field_expr.endswith("__isnull"):
-                parsed_value = raw_value.strip().lower() in [
-                    v for k, v in self.qboolean_trans.items() if v
-                ]
-                pass
-            elif field_expr.endswith("__regex") or field_expr.endswith(
-                "__iregex"
-            ):
-                parsed_value = raw_value
+    def parse(value):
+        if value.startswith(left_paren):
+            i, result = parse_paren(value)
+            return result
+        elif value.startswith(not_opr):
+            _value = _value.removeprefix(not_opr).strip()
+            result = None
+            if _value.startswith(left_paren):
+                i, result = parse_paren(_value)
+                result = ~result
+                _index += 1
                 pass
             else:
-                parsed_value = raw_value
+                _value = value.split(or_oper).split(and_opr)[0]
+                _index = len(_value)
+                _value = _value[len(not_opr) :]
+                _value = _value.strip()
+                _field, _value = _value.split("=")
+                _field = _field.strip()
+                _field = self.clean_field(_field)
+                _value = _value.strip()
+                _value = self.clean_value(_value)
+                result = ~Q(**{_field: _value})
                 pass
-
-            return Q(**{field_expr: parsed_value})
-
-        self.error = _("Unexpected token: {0} .").format(token[1])
-        return None
-
-
-def parse_q(query_string, model=None):
-    if not query_string or not query_string.strip():
-        return Q(), None
-
-    _query_string = ""
-    _last_index = 0
-    quote_count = 0
-
-    lexer = QLexer(query_string)
-    if lexer.error:
-        return None, lexer.error
-    parser = QParser(lexer.tokens, model)
-    q = parser.parse()
-    if parser.error:
-        return None, parser.error
-
-    return q, None
+            _rem_value = value[_index:]
+            result = self.parse_or_and(result, _rem_value)
+            return result
+        else:
+            _value = value.split(or_oper).split(and_opr)[0]
+            _index = len(_value)
+            _value = _value.strip()
+            _field, _value = _value.split("=")
+            _field = _field.strip()
+            _field = self.clean_field(_field)
+            _value = _value.strip()
+            _value = self.clean_value(_value)
+            result = Q(**{_field: _value})
+            _rem_value = value[_index:]
+            result = self.parse_or_and(result, _rem_value)
+            return result
 
 
 # The end.

@@ -1,5 +1,6 @@
 from urllib.parse import unquote
 
+from django.contrib import messages
 from django.http import HttpResponse, QueryDict
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
@@ -47,9 +48,12 @@ class FNListView(ListView):
         if not q:
             return queryset
         q, error = parse_q(q, self.model)
-        if not q:
-            return queryset
-        queryset = queryset.filter(q)
+        if error:
+            messages.warning(
+                self.request, _("Search syntax error: {0} .").format(error)
+            )
+        if q:
+            queryset = queryset.filter(q)
         return queryset
 
     def get_ordering(self):

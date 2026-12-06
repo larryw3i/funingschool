@@ -18,7 +18,7 @@ from django.utils.translation import gettext_lazy as _
 
 
 def get_model_field_names(model):
-    qfields = get_all_model_qfields(model)
+    qfields = get_model_verbosename_field_map(model)
     field_names = [f[1] for f in qfields]
 
     return field_names
@@ -33,7 +33,7 @@ def get_model_fields(model):
     return model_fields
 
 
-def _get_all_model_qfields(
+def _get_model_verbosename_field_map(
     model,
     prefix_verbose_name="",
     prefix_field_name="",
@@ -63,7 +63,7 @@ def _get_all_model_qfields(
             rel_model = field.remote_field.model
             prefix_field_name = field_name + "__"
             prefix_verbose_name = verbose_name + "__"
-            rel_fields = _get_all_model_qfields(
+            rel_fields = _get_model_verbosename_field_map(
                 rel_model,
                 prefix_verbose_name,
                 prefix_field_name,
@@ -77,8 +77,8 @@ def _get_all_model_qfields(
     return all_fields
 
 
-def get_all_model_qfields(model, max_depth=4):
-    qfields = _get_all_model_qfields(model, max_depth=max_depth)
+def get_model_verbosename_field_map(model, max_depth=3):
+    qfields = _get_model_verbosename_field_map(model, max_depth=max_depth)
     qfields = sorted(
         qfields.items(),
         key=lambda kv: len(kv[0]),
