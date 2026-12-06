@@ -290,7 +290,7 @@ class QParser:
             i, result = self.parse_paren(value)
             return result
         elif value.startswith(self.not_opr):
-            _value = value.removeprefix(self.not_opr).strip()
+            _value = value.removeprefix(self.not_opr)
             result = None
             _index = None
             if _value.startswith(self.left_paren):
