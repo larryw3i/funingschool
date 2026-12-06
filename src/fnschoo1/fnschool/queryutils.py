@@ -117,9 +117,9 @@ class QParser:
         self.error = None
         self.left_paren = "("
         self.right_paren = ")"
-        self.or_opr = "or "
-        self.and_opr = "and "
-        self.not_opr = "not "
+        self.or_opr = " or "
+        self.and_opr = " and "
+        self.not_opr = " not "
         self._value = None
 
         self._verbosename_field_map = None
@@ -149,23 +149,6 @@ class QParser:
     def tran_opr_map(self):
         if not self._tran_opr_map:
             _tran_opr_map_ = {
-                "not (": [
-                    _("q_not("),
-                    _("q_not ("),
-                    _("q_not  ("),
-                    _("q_not   ("),
-                    _("q_not    ("),
-                ],
-                " not (": [
-                    _(" q_not("),
-                    _(" q_not ("),
-                    _(" q_not  ("),
-                    _(" q_not   ("),
-                    _(" q_not    ("),
-                ],
-                "not ": [
-                    _("q_not "),
-                ],
                 " not ": [
                     _(" q_not "),
                 ],
@@ -297,7 +280,6 @@ class QParser:
         return value
 
     def parse_paren(self, value):
-        value = value.strip()
         parem_count = 1
         for i, c in enumerate(value[1:]):
             i += 1
@@ -325,19 +307,23 @@ class QParser:
         pass
 
     def parse_or_and(self, result, rem_value):
-        _rem_value = rem_value.strip()
-        if _rem_value.startswith(self.or_opr):
-            _rem_value = _rem_value.removeprefix(self.or_opr)
+        _rem_value = rem_value
+        or_opr = self.or_opr
+        and_opr = self.and_opr
+        if _rem_value.startswith(or_opr):
+            _rem_value = _rem_value.removeprefix(or_opr)
             result = result | self.parse(_rem_value)
-        elif _rem_value.startswith(self.and_opr):
-            _rem_value = _rem_value.removeprefix(self.and_opr)
+        elif _rem_value.startswith(and_opr):
+            _rem_value = _rem_value.removeprefix(and_opr)
             result = result & self.parse(_rem_value)
         else:
             pass
         return result
 
     def parse(self, value):
-        value = value.strip()
+        not_opr_alt = self.not_opr[1:]
+        if value.startswith(not_opr_alt):
+            value = " " + value
         if value.startswith(self.left_paren):
             i, result = self.parse_paren(value)
             return result
@@ -387,7 +373,6 @@ class QParser:
             return None
         value = re.sub(r"\s+", " ", self._value)
         q_value = self.parse(value)
-        print(q_value)
         return q_value
 
 

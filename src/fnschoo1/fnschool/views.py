@@ -49,7 +49,14 @@ class FNListView(ListView):
             return queryset
         q = QParser(self.model).set_value(q).get()
         if q:
-            queryset = queryset.filter(q)
+            _queryset = queryset
+            try:
+                queryset = queryset.filter(q)
+            except Exception as e:
+                queryset = _queryset
+                messages.error(
+                    self.request, _("Query syntax error: {0}").format(e)
+                )
         return queryset
 
     def get_ordering(self):

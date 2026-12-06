@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:18+0800\n"
-"PO-Revision-Date: 2026-12-06 16:21+0800\n"
+"POT-Creation-Date: 2026-12-06 21:43+0800\n"
+"PO-Revision-Date: 2026-12-06 21:43+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
 "Language: zh_Hans_CN\n"
@@ -3294,124 +3294,80 @@ msgstr "__秒"
 msgid "q___isnull"
 msgstr "__是空"
 
-#: fnschool/queryutils.py:150
-msgid "q_not("
-msgstr "不（"
-
-#: fnschool/queryutils.py:151
-msgid "q_not ("
-msgstr "不 （"
-
-#: fnschool/queryutils.py:152
-msgid "q_not  ("
-msgstr "不  （"
-
 #: fnschool/queryutils.py:153
-msgid "q_not   ("
-msgstr "不   （"
-
-#: fnschool/queryutils.py:154
-msgid "q_not    ("
-msgstr "不    ("
-
-#: fnschool/queryutils.py:158
-msgid " q_not("
-msgstr " 不（"
-
-#: fnschool/queryutils.py:159
-msgid " q_not ("
-msgstr " 不 （"
-
-#: fnschool/queryutils.py:160
-msgid " q_not  ("
-msgstr " 不  （"
-
-#: fnschool/queryutils.py:161
-msgid " q_not   ("
-msgstr " 不   （"
-
-#: fnschool/queryutils.py:162
-msgid " q_not    ("
-msgstr " 不    （"
-
-#: fnschool/queryutils.py:166
-msgid "q_not "
-msgstr "不"
-
-#: fnschool/queryutils.py:169
 msgid " q_not "
 msgstr " 不 "
 
-#: fnschool/queryutils.py:173
+#: fnschool/queryutils.py:156
 msgid " q_and "
 msgstr " 且 "
 
-#: fnschool/queryutils.py:176
+#: fnschool/queryutils.py:159
 msgid " q_or "
 msgstr " 或 "
 
-#: fnschool/queryutils.py:179
+#: fnschool/queryutils.py:162
 msgid "q_("
 msgstr "（"
 
-#: fnschool/queryutils.py:182
+#: fnschool/queryutils.py:165
 msgid "q_)"
 msgstr "）"
 
-#: fnschool/queryutils.py:220
+#: fnschool/queryutils.py:203
 msgid "q_true"
 msgstr "是"
 
-#: fnschool/queryutils.py:221
+#: fnschool/queryutils.py:204
 msgid "q_false"
 msgstr "否"
 
-#: fnschool/queryutils.py:222
+#: fnschool/queryutils.py:205
 msgid "q_yes"
 msgstr "对"
 
-#: fnschool/queryutils.py:223
+#: fnschool/queryutils.py:206
 msgid "q_no"
 msgstr "不"
 
-#: fnschool/queryutils.py:224
+#: fnschool/queryutils.py:207
 msgid "q_right"
 msgstr "真"
 
-#: fnschool/queryutils.py:225
+#: fnschool/queryutils.py:208
 msgid "q_wrong"
 msgstr "错"
 
-#: fnschool/queryutils.py:236
+#: fnschool/queryutils.py:219
 msgid "q_date_"
 msgstr "日期"
 
-#: fnschool/queryutils.py:237
+#: fnschool/queryutils.py:220
 msgid "_date_"
 msgstr "日期"
 
-#: fnschool/settings.py:149
+#: fnschool/settings.py:158
 msgid "English"
 msgstr "英语"
 
-#: fnschool/settings.py:150
+#: fnschool/settings.py:159
 msgid "Spanish"
 msgstr "西班牙语"
 
-#: fnschool/settings.py:151
+#: fnschool/settings.py:160
 msgid "French"
 msgstr "法语"
 
-#: fnschool/settings.py:152
+#: fnschool/settings.py:161
 msgid "Simplified Chinese"
 msgstr "简体中文"
 
-#: fnschool/views.py:53
+#: fnschool/views.py:57
 #, python-brace-format
-msgid "Search syntax error: {0} ."
-msgstr "搜索语法错误：{0} 。"
+msgid "Query syntax error: {0}"
+msgstr "查询语法错误：{0} 。"
 
-#: fnschool/views.py:74
+#: fnschool/views.py:75
 #, python-brace-format
 msgid "New {0}"
 msgstr "新增 {0}"
@@ -3531,6 +3487,39 @@ msgstr "搜索......"
 #: templates/includes/_list_table.html:42
 msgid "No data found."
 msgstr "空空如也。"
+
+#~ msgid "q_not("
+#~ msgstr "不（"
+
+#~ msgid "q_not ("
+#~ msgstr "不 （"
+
+#~ msgid "q_not  ("
+#~ msgstr "不  （"
+
+#~ msgid "q_not   ("
+#~ msgstr "不   （"
+
+#~ msgid "q_not    ("
+#~ msgstr "不    ("
+
+#~ msgid " q_not("
+#~ msgstr " 不（"
+
+#~ msgid " q_not ("
+#~ msgstr " 不 （"
+
+#~ msgid " q_not  ("
+#~ msgstr " 不  （"
+
+#~ msgid " q_not   ("
+#~ msgstr " 不   （"
+
+#~ msgid " q_not    ("
+#~ msgstr " 不    （"
+
+#~ msgid "q_not "
+#~ msgstr "不"
 
 #, python-brace-format
 #~ msgid "Encountering characters that cannot be matched, position {0}:{1}"

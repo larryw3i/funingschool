@@ -14,6 +14,7 @@ import os
 import sys
 from pathlib import Path
 
+from django.contrib.messages import constants as message_constants
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 from platformdirs import PlatformDirs
@@ -102,6 +103,14 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "fnschool.wsgi.application"
 
+# MESSAGE_TAGS
+MESSAGE_TAGS = {
+    message_constants.DEBUG: "secondary",
+    message_constants.INFO: "info",
+    message_constants.SUCCESS: "success",
+    message_constants.WARNING: "warning",
+    message_constants.ERROR: "danger",  # error → danger
+}
 
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
