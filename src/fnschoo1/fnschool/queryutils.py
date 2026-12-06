@@ -180,6 +180,7 @@ class QParser:
             pass
         return self._boolean_tran_map
 
+    @property
     def date_prefix_trans(self):
         if not self._date_prefix_trans:
             self._date_prefix_trans = [
