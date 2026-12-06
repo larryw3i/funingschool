@@ -132,7 +132,7 @@ class QParser:
         self.error = None
         self.left_paren = "("
         self.right_paren = ")"
-        self.or_oper = " or "
+        self.or_opr = " or "
         self.and_opr = " and "
         self.not_opr = "not "
 
@@ -261,8 +261,8 @@ class QParser:
                 _rem_value = value[i + 1 :]
                 _rem_value = _rem_value.strip()
                 result = self.parse(_value)
-                if _rem_value.startswith(or_oper):
-                    _rem_value = _rem_value.removeprefix(or_oper).strip()
+                if _rem_value.startswith(self.or_opr):
+                    _rem_value = _rem_value.removeprefix(self.or_opr).strip()
                     result = result | self.parse(_rem_value)
                 elif _rem_value.startswith(self.and_opr):
                     _rem_value = _rem_value.removeprefix(self.and_opr).strip()
@@ -277,8 +277,8 @@ class QParser:
     def parse_or_and(self, result, rem_value):
         _rem_value = rem_value
         _rem_value = _rem_value.strip()
-        if _rem_value.startswith(or_oper):
-            _rem_value = _rem_value.removeprefix(or_oper).strip()
+        if _rem_value.startswith(self.or_opr):
+            _rem_value = _rem_value.removeprefix(self.or_opr).strip()
             result = result | self.parse(_rem_value)
         elif _rem_value.startswith(self.and_opr):
             _rem_value = _rem_value.removeprefix(self.and_opr).strip()
@@ -299,7 +299,7 @@ class QParser:
                 _index = i + 1
                 pass
             else:
-                _value = value.split(or_oper)[0]
+                _value = value.split(self.or_opr)[0]
                 _value = _value.split(self.and_opr)[0]
                 _index = len(_value)
                 _value = _value[len(self.not_opr) :]
@@ -315,7 +315,8 @@ class QParser:
             result = self.parse_or_and(result, _rem_value)
             return result
         else:
-            _value = value.split(or_oper).split(self.and_opr)[0]
+            _value = value.split(self.or_opr)[0]
+            _value = _value.split(self.and_opr)[0]
             _index = len(_value)
             _value = _value.strip()
             _field, _value = _value.split("=")

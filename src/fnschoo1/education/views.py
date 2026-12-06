@@ -46,7 +46,7 @@ from fnschool.cookieutils import (
 from fnschool.dateutils import parse_date
 from fnschool.local import get_local
 from fnschool.modelutils import get_model_fields
-from fnschool.queryutils import parse_q
+from fnschool.queryutils import QParser
 from fnschool.views import (
     FNCreateView,
     FNDeleteView,
