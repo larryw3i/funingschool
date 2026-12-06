@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 16:46+0800\n"
-"PO-Revision-Date: 2026-12-05 16:47+0800\n"
+"POT-Creation-Date: 2026-12-06 16:18+0800\n"
+"PO-Revision-Date: 2026-12-06 16:21+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
 "Language: zh_Hans_CN\n"
@@ -3294,84 +3294,101 @@ msgstr "__秒"
 msgid "q___isnull"
 msgstr "__是空"
 
-#: fnschool/queryutils.py:98
-msgid "q_not"
+#: fnschool/queryutils.py:150
+msgid "q_not("
+msgstr "不（"
+
+#: fnschool/queryutils.py:151
+msgid "q_not ("
+msgstr "不 （"
+
+#: fnschool/queryutils.py:152
+msgid "q_not  ("
+msgstr "不  （"
+
+#: fnschool/queryutils.py:153
+msgid "q_not   ("
+msgstr "不   （"
+
+#: fnschool/queryutils.py:154
+msgid "q_not    ("
+msgstr "不    ("
+
+#: fnschool/queryutils.py:158
+msgid " q_not("
+msgstr " 不（"
+
+#: fnschool/queryutils.py:159
+msgid " q_not ("
+msgstr " 不 （"
+
+#: fnschool/queryutils.py:160
+msgid " q_not  ("
+msgstr " 不  （"
+
+#: fnschool/queryutils.py:161
+msgid " q_not   ("
+msgstr " 不   （"
+
+#: fnschool/queryutils.py:162
+msgid " q_not    ("
+msgstr " 不    （"
+
+#: fnschool/queryutils.py:166
+msgid "q_not "
 msgstr "不"
 
-#: fnschool/queryutils.py:101
-msgid "q_and"
-msgstr "且"
+#: fnschool/queryutils.py:169
+msgid " q_not "
+msgstr " 不 "
 
-#: fnschool/queryutils.py:104
-msgid "q_or"
-msgstr "或"
+#: fnschool/queryutils.py:173
+msgid " q_and "
+msgstr " 且 "
 
-#: fnschool/queryutils.py:107
+#: fnschool/queryutils.py:176
+msgid " q_or "
+msgstr " 或 "
+
+#: fnschool/queryutils.py:179
 msgid "q_("
 msgstr "（"
 
-#: fnschool/queryutils.py:110
+#: fnschool/queryutils.py:182
 msgid "q_)"
 msgstr "）"
 
-#: fnschool/queryutils.py:175
-#, python-brace-format
-msgid "Encountering characters that cannot be matched, position {0}:{1}"
-msgstr "遇到无法匹配的字符，位置 {0}：{1}"
-
-#: fnschool/queryutils.py:196 fnschool/queryutils.py:263
-msgid "The expression ended unexpectedly."
-msgstr "表达式异常结束。"
-
-#: fnschool/queryutils.py:200
-#, python-brace-format
-msgid "Expected expression type is {0}, but {1} ({2}) got."
-msgstr "期待的表达式类型是 {0}，但是得到 {1} （{2}）。"
-
-#: fnschool/queryutils.py:211
-msgid "There is extra content after the expression ends."
-msgstr "表达式结尾有多余的内容。"
-
-#: fnschool/queryutils.py:306
+#: fnschool/queryutils.py:220
 msgid "q_true"
 msgstr "是"
 
-#: fnschool/queryutils.py:307
+#: fnschool/queryutils.py:221
 msgid "q_false"
 msgstr "否"
 
-#: fnschool/queryutils.py:308
+#: fnschool/queryutils.py:222
 msgid "q_yes"
 msgstr "对"
 
-#: fnschool/queryutils.py:309
+#: fnschool/queryutils.py:223
 msgid "q_no"
 msgstr "不"
 
-#: fnschool/queryutils.py:310
+#: fnschool/queryutils.py:224
 msgid "q_right"
 msgstr "真"
 
-#: fnschool/queryutils.py:311
+#: fnschool/queryutils.py:225
 msgid "q_wrong"
 msgstr "错"
 
-#: fnschool/queryutils.py:316
+#: fnschool/queryutils.py:236
 msgid "q_date_"
 msgstr "日期"
 
-#: fnschool/queryutils.py:317
+#: fnschool/queryutils.py:237
 msgid "_date_"
 msgstr "日期"
-
-#: fnschool/queryutils.py:375
-msgid "__range requires exactly two values separated by comma or space."
-msgstr "__range 需要两个用逗号或空格分隔的值。"
-
-#: fnschool/queryutils.py:402
-#, python-brace-format
-msgid "Unexpected token: {0} ."
-msgstr "异常词元：{0} 。"
 
 #: fnschool/settings.py:149
 msgid "English"
@@ -3389,7 +3406,12 @@ msgstr "法语"
 msgid "Simplified Chinese"
 msgstr "简体中文"
 
-#: fnschool/views.py:70
+#: fnschool/views.py:53
+#, python-brace-format
+msgid "Search syntax error: {0} ."
+msgstr "搜索语法错误：{0} 。"
+
+#: fnschool/views.py:74
 #, python-brace-format
 msgid "New {0}"
 msgstr "新增 {0}"
@@ -3509,6 +3531,27 @@ msgstr "搜索......"
 #: templates/includes/_list_table.html:42
 msgid "No data found."
 msgstr "空空如也。"
+
+#, python-brace-format
+#~ msgid "Encountering characters that cannot be matched, position {0}:{1}"
+#~ msgstr "遇到无法匹配的字符，位置 {0}：{1}"
+
+#~ msgid "The expression ended unexpectedly."
+#~ msgstr "表达式异常结束。"
+
+#, python-brace-format
+#~ msgid "Expected expression type is {0}, but {1} ({2}) got."
+#~ msgstr "期待的表达式类型是 {0}，但是得到 {1} （{2}）。"
+
+#~ msgid "There is extra content after the expression ends."
+#~ msgstr "表达式结尾有多余的内容。"
+
+#~ msgid "__range requires exactly two values separated by comma or space."
+#~ msgstr "__range 需要两个用逗号或空格分隔的值。"
+
+#, python-brace-format
+#~ msgid "Unexpected token: {0} ."
+#~ msgstr "异常词元：{0} 。"
 
 #~ msgid "q_'"
 #~ msgstr "' \" ‘ ’ “ ”"

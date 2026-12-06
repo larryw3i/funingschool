@@ -94,21 +94,6 @@ def get_field_lookup_trans():
         "__isnull": [
             _("q___isnull"),
         ],
-        "not": [
-            _("q_not"),
-        ],
-        "and": [
-            _("q_and"),
-        ],
-        "or": [
-            _("q_or"),
-        ],
-        "(": [
-            _("q_("),
-        ],
-        ")": [
-            _("q_)"),
-        ],
     }
     qfield_trans = {}
     for key, values in qfield_tran_values.items():
@@ -132,15 +117,77 @@ class QParser:
         self.error = None
         self.left_paren = "("
         self.right_paren = ")"
-        self.or_opr = " or "
-        self.and_opr = " and "
+        self.or_opr = "or "
+        self.and_opr = "and "
         self.not_opr = "not "
+        self._value = None
 
         self._verbosename_field_map = None
         self._boolean_tran_map = None
         self._date_prefix_trans = None
         self._field_lookup_trans = None
+        self._tran_opr_map = None
         pass
+
+    def clean_opr(self, value):
+        _value = value
+        for tran, opr in self.tran_opr_map.items():
+            tran = str(tran)
+            if tran in _value:
+                _value = _value.replace(tran, opr)
+                pass
+            pass
+        return _value
+
+    def set_value(self, value):
+        _value = self.clean_opr(value)
+        self._value = _value
+        print(self._value)
+        return self
+
+    @property
+    def tran_opr_map(self):
+        if not self._tran_opr_map:
+            _tran_opr_map_ = {
+                "not (": [
+                    _("q_not("),
+                    _("q_not ("),
+                    _("q_not  ("),
+                    _("q_not   ("),
+                    _("q_not    ("),
+                ],
+                " not (": [
+                    _(" q_not("),
+                    _(" q_not ("),
+                    _(" q_not  ("),
+                    _(" q_not   ("),
+                    _(" q_not    ("),
+                ],
+                "not ": [
+                    _("q_not "),
+                ],
+                " not ": [
+                    _(" q_not "),
+                ],
+                " and ": [
+                    _(" q_and "),
+                ],
+                " or ": [
+                    _(" q_or "),
+                ],
+                "(": [
+                    _("q_("),
+                ],
+                ")": [
+                    _("q_)"),
+                ],
+            }
+            _tran_opr_map = {}
+            for k, v in _tran_opr_map_.items():
+                for _v in v:
+                    _tran_opr_map[_v] = k
+            self._tran_opr_map = _tran_opr_map
+        return self._tran_opr_map
 
     @property
     def field_lookup_trans(self):
@@ -197,7 +244,7 @@ class QParser:
             if v in _field:
                 _field = _field.replace(v, l)
             pass
-        for v, f in self.verbosename_field_map.items():
+        for v, f in self.verbosename_field_map:
             if v in _field:
                 _field = _field.replace(v, f)
                 break
@@ -208,42 +255,45 @@ class QParser:
         _values = value.split()
         values = []
         for _value in _values:
-            is_boolean = False
-            is_date = False
-            is_int = False
-            is_float = False
+
+            is_appended = False
             for t, b in self.boolean_tran_map.items():
+                t = str(t)
                 if t == _value:
-                    _value = _value.replace(t, b)
-                    is_boolean = True
+                    _value = b
+                    values.append(_value)
+                    is_appended = True
                     break
                 pass
-            if not is_boolean:
+            if not is_appended:
                 for date_prefix in self.date_prefix_trans:
+                    date_prefix = str(date_prefix)
                     if _value.startswith(date_prefix):
                         _value = _value.removeprefix(date_prefix)
                         _value = parse_date(_value)
-                        is_date = True
+                        values.append(_value)
+                        is_appended = True
                         break
                     pass
                 pass
-            if not is_date:
+            if not is_appended:
                 if _value.lstrip("-").isdigit():
-                    is_int = True
                     _value = int(_value)
+                    values.append(_value)
+                    is_appended = True
                     pass
-            if not is_int:
+            if not is_appended:
                 if (
                     _value.count(".") == 1
                     and _value.lstrip("-").replace(".", "").isdigit()
                 ):
-                    is_float = True
                     _value = float(_value)
+                    values.append(_value)
+                    is_appended = True
                     pass
-            if is_boolean or is_date or is_int or is_float:
-                values.append(_value)
 
-        value = values if values else value
+        value = values[0] if len(values) == 1 else values if values else value
+
         return value
 
     def parse_paren(self, value):
@@ -282,6 +332,8 @@ class QParser:
         elif _rem_value.startswith(self.and_opr):
             _rem_value = _rem_value.removeprefix(self.and_opr)
             result = result & self.parse(_rem_value)
+        else:
+            pass
         return result
 
     def parse(self, value):
@@ -330,11 +382,13 @@ class QParser:
             result = self.parse_or_and(result, _rem_value)
             return result
 
-
-def parse_q(value, model):
-    value = re.sub(r"\s+", " ", value)
-    value = QParser(model).parse(value)
-    return value
+    def get(self):
+        if not self._value:
+            return None
+        value = re.sub(r"\s+", " ", self._value)
+        q_value = self.parse(value)
+        print(q_value)
+        return q_value
 
 
 # The end.

@@ -20,7 +20,7 @@ from fnschool.cookieutils import (
     get_search_params_from_cookie,
 )
 from fnschool.modelutils import get_model_field_names, get_model_fields
-from fnschool.queryutils import QParser, parse_q
+from fnschool.queryutils import QParser
 
 
 class FNUpdateView(UpdateView):
@@ -47,11 +47,7 @@ class FNListView(ListView):
         q = params.get("q", "") if params else ""
         if not q:
             return queryset
-        q, error = parse_q(q, self.model)
-        if error:
-            messages.warning(
-                self.request, _("Search syntax error: {0} .").format(error)
-            )
+        q = QParser(self.model).set_value(q).get()
         if q:
             queryset = queryset.filter(q)
         return queryset
