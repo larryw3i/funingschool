@@ -29,7 +29,7 @@
       {% for obj in object_list %}
         <tr>
           {% for f in fields %}
-            <td class='{% if sticky_index is not None and forloop.counter0 <= sticky_index %}sticky-cell{% endif %}'>{{ obj|auto_format:f.name }}</td>
+            <td class='{% if sticky_index is not None and forloop.counter0 <= sticky_index %}sticky-cell{% endif %}'>{% auto_format obj f.name %}</td>
           {% endfor %}
           <td class='sticky-right'>
             {% if update_url_prefix %}

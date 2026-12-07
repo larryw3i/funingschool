@@ -11,9 +11,8 @@ class FnuserAdmin(admin.ModelAdmin):
         "username",
         "phone",
         "date_of_birth",
-        "address",
     ]
-    search_fields = ["username", "phone", "address"]
+    search_fields = ["username", "phone"]
     list_filter = ["date_of_birth"]
 
     def user(self, obj):

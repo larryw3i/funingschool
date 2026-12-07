@@ -59,7 +59,9 @@ class TeacherProfileUpdateForm(forms.ModelForm):
                     label=model_field.verbose_name,
                     help_text=model_field.help_text,
                     widget=forms.TextInput(
-                        attrs={"class": "form-control json-form-control"}
+                        attrs={
+                            "class": "form-control json-form-control language-code-json-form-control"
+                        }
                     ),
                     required=False,
                 )

@@ -6,8 +6,8 @@ from django.utils.translation import gettext as _
 register = template.Library()
 
 
-@register.filter
-def auto_format(instance, field_name):
+@register.simple_tag(takes_context=True)
+def auto_format(context, instance, field_name):
     """Format a single field value based on its type."""
     value = getattr(instance, field_name, None)
     if value is None or value == "":
@@ -15,6 +15,14 @@ def auto_format(instance, field_name):
 
     field = instance._meta.get_field(field_name)
     field_type = field.get_internal_type()
+
+    if field_type == "JSONField":
+        if not isinstance(value, dict):
+            return str(value)
+        request = context.get("request")
+        lang_code = getattr(request, "LANGUAGE_CODE", "en-us")
+        value = value.get(lang_code, value)
+        return value
 
     if field_type == "DateField":
         return value.strftime("%Y/%m/%d")

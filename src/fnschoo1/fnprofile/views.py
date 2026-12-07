@@ -92,7 +92,7 @@ def new_fnprofile(request):
     else:
         form = FnuserSignUpForm(request=request)
 
-    return render(request, "fnprofile/profile/new.html", {"form": form})
+    return render(request, "fnprofile/fnuser/new.html", {"form": form})
 
 
 def fnprofile_log_in(request):
@@ -166,7 +166,7 @@ def fnprofile_log_in(request):
     context.update({"form": form})
     return render(
         request,
-        "fnprofile/profile/log_in.html",
+        "fnprofile/fnuser/log_in.html",
         context,
     )
 
@@ -276,7 +276,7 @@ def edit_fnprofile(request):
         form = FnuserSetPasswordForm(user)
         return render(
             request,
-            "fnprofile/profile/set_password.html",
+            "fnprofile/fnuser/set_password.html",
             {
                 "form": form,
                 "user": user,
@@ -307,7 +307,7 @@ def edit_fnprofile(request):
                         "password_confirm", _("Passwords do not match.")
                     )
                     return render(
-                        request, "fnprofile/profile/edit.html", {"form": form}
+                        request, "fnprofile/fnuser/edit.html", {"form": form}
                     )
                 else:
                     user = form.save(commit=False)
@@ -324,7 +324,7 @@ def edit_fnprofile(request):
             return redirect("fnprofile:edit_profile")
     else:
         form = FnuserEditForm(instance=request.user, request=request)
-    return render(request, "fnprofile/profile/edit.html", {"form": form})
+    return render(request, "fnprofile/fnuser/edit.html", {"form": form})
 
 
 @login_required

@@ -130,10 +130,6 @@ class Fnuser(AbstractUser, PermissionsMixin):
         verbose_name=_("Gender"),
     )
 
-    address = models.CharField(
-        max_length=256, blank=True, null=True, verbose_name=_("Address")
-    )
-
     avatar = models.ImageField(
         upload_to="avatars/", blank=True, null=True, verbose_name=_("Avatar")
     )
