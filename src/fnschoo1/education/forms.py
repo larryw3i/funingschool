@@ -53,9 +53,22 @@ class TeacherProfileUpdateForm(forms.ModelForm):
             )
 
         for field_name in ["name", "alias"]:
-            self.fields[field_name].widget = forms.TextInput(
-                attrs={"class": "form-control"}
-            )
+            if field_name in self.fields:
+                model_field = self._meta.model._meta.get_field(field_name)
+                self.fields[field_name] = forms.CharField(
+                    label=model_field.verbose_name,
+                    help_text=model_field.help_text,
+                    widget=forms.TextInput(
+                        attrs={"class": "form-control json-form-control"}
+                    ),
+                    required=False,
+                )
+
+    def clean_name(self):
+        return self.cleaned_data.get("name")
+
+    def clean_alias(self):
+        return self.cleaned_data.get("alias")
 
 
 class CourseForm(forms.ModelForm):

@@ -188,27 +188,24 @@ function set_page(num) {
   location.reload()
 }
 
-function delete_object(button) {
-  var delete_url = button.getAttribute('data-delete-url')
-  var csrf_token = button.getAttribute('data-csrf-token')
-  var confirm_message = button.getAttribute('data-confirm-message')
+function confirm_delete(button) {
+  var $btn = $(button)
+  var delete_url = $btn.data('delete-url')
+  var csrf_token = $btn.data('csrf-token')
+  var confirm_message = $btn.data('confirm-message')
 
   if (!confirm(confirm_message)) {
     return
   }
 
-  var form = document.createElement('form')
-  form.method = 'POST'
-  form.action = delete_url
+  var $form = $('<form method="POST"></form>').attr('action', delete_url)
+  var $csrf_input = $('<input type="hidden" name="csrfmiddlewaretoken">').val(
+    csrf_token
+  )
 
-  var csrf_input = document.createElement('input')
-  csrf_input.type = 'hidden'
-  csrf_input.name = 'csrfmiddlewaretoken'
-  csrf_input.value = csrf_token
-
-  form.appendChild(csrf_input)
-  document.body.appendChild(form)
-  form.submit()
+  $form.append($csrf_input)
+  $('body').append($form)
+  $form.submit()
 }
 
 $(document).ready(function () {
@@ -275,6 +272,15 @@ $(document).ready(function () {
 
   update_table_container_height()
   $(window).resize(update_table_container_height)
+})
+
+$(document).ready(function () {
+  $('.json-form-control').each(function () {
+    var v = $.trim($(this).val())
+    if (['""', "''", '{}', '[]', 'null'].indexOf(v) !== -1) {
+      $(this).val('')
+    }
+  })
 })
 
 // The end.
