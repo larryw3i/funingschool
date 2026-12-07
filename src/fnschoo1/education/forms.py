@@ -32,7 +32,7 @@ class StudentProfileForm(forms.ModelForm):
             field.widget.attrs.update({"class": "form-control"})
 
 
-class TeacherProfileForm(forms.ModelForm):
+class TeacherProfileUpdateForm(forms.ModelForm):
     class Meta:
         model = TeacherProfile
         fields = "__all__"
@@ -50,6 +50,11 @@ class TeacherProfileForm(forms.ModelForm):
             self.fields[field_name].widget = forms.SelectDateWidget(
                 years=year_range,
                 attrs={"style": "width: 33.33%; display: inline-block;"},
+            )
+
+        for field_name in ["name", "alias"]:
+            self.fields[field_name].widget = forms.TextInput(
+                attrs={"class": "form-control"}
             )
 
 

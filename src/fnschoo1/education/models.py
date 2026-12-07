@@ -71,6 +71,23 @@ class TeacherProfile(models.Model):
         related_name="teacher_profile",
         null=True,
     )
+
+    name = models.JSONField(
+        _("Name"),
+        default=dict,
+        blank=True,
+        null=True,
+        help_text=_("Teacher's name."),
+    )
+
+    alias = models.JSONField(
+        _("Alias"),
+        default=dict,
+        blank=True,
+        null=True,
+        help_text=_("Teacher's alias."),
+    )
+
     school = models.ForeignKey(
         "School",
         on_delete=models.SET_NULL,

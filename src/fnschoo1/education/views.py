@@ -27,6 +27,7 @@ from django.db.models import (
     ExpressionWrapper,
     F,
     IntegerField,
+    JSONNull,
     Q,
     Sum,
     Value,
@@ -60,7 +61,7 @@ from .forms import (
     SchoolUpdateForm,
     StudentProfileForm,
     TeacherLeaveCreateForm,
-    TeacherProfileForm,
+    TeacherProfileUpdateForm,
 )
 from .models import Course, School, StudentProfile, TeacherLeave, TeacherProfile
 from .permissions import StudentRequiredMixin, TeacherRequiredMixin
@@ -75,14 +76,24 @@ def edit_teacher_profile(request):
     else:
         instance = None
 
+    language_code = request.LANGUAGE_CODE or "en-us"
+
     if request.method == "POST":
-        form = TeacherProfileForm(request.POST, instance=instance)
+        form = TeacherProfileUpdateForm(request.POST, instance=instance)
         next_url = request.POST.get("next")
 
         if form.is_valid():
             teacher_profile = form.save(commit=False)
             if not instance:
                 teacher_profile.user = request.user
+            for f in ["name", "alias"]:
+                field_value = getattr(instance, f, None) or {}
+                setattr(
+                    teacher_profile,
+                    f,
+                    {**field_value, language_code: form.cleaned_data[f]},
+                )
+
             teacher_profile.save()
             messages.success(request, _("Teacher profile saved successfully."))
 
@@ -90,7 +101,16 @@ def edit_teacher_profile(request):
                 return redirect(next_url)
             return redirect("education:list_teachers")
     else:
-        form = TeacherProfileForm(instance=instance)
+        initial = {}
+        if instance:
+            initial["name"] = (
+                instance.name.get(language_code, "") if instance.name else ""
+            )
+            initial["alias"] = (
+                instance.alias.get(language_code, "") if instance.alias else ""
+            )
+
+        form = TeacherProfileUpdateForm(instance=instance, initial=initial)
         next_url = request.GET.get("next", "")
 
     return render(
