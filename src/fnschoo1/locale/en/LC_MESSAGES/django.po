@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 21:43+0800\n"
+"POT-Creation-Date: 2026-12-07 21:52+0800\n"
 "PO-Revision-Date: 2026-05-31 20:53+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -1449,11 +1449,11 @@ msgstr ""
 msgid "Daybook"
 msgstr ""
 
-#: education/forms.py:206
+#: education/forms.py:238
 msgid "An activation remark is required when deactivating a school."
 msgstr ""
 
-#: education/forms.py:258
+#: education/forms.py:290
 msgid "Schools with a superior organization must be inactive."
 msgstr ""
 
@@ -1465,7 +1465,7 @@ msgstr ""
 msgid "Unique student identification number"
 msgstr ""
 
-#: education/models.py:32 education/models.py:188
+#: education/models.py:32 education/models.py:205
 msgid "Grade"
 msgstr ""
 
@@ -1489,13 +1489,13 @@ msgstr ""
 msgid "Date of enrollment"
 msgstr ""
 
-#: education/models.py:50 education/models.py:162 education/models.py:291
-#: education/models.py:352 education/models.py:525
+#: education/models.py:50 education/models.py:179 education/models.py:308
+#: education/models.py:369 education/models.py:542
 msgid "Created At"
 msgstr ""
 
-#: education/models.py:54 education/models.py:166 education/models.py:295
-#: education/models.py:356 education/models.py:529
+#: education/models.py:54 education/models.py:183 education/models.py:312
+#: education/models.py:373 education/models.py:546
 msgid "Updated At"
 msgstr ""
 
@@ -1508,458 +1508,475 @@ msgstr ""
 msgid "Students"
 msgstr ""
 
-#: education/models.py:77
-msgid "Affiliated School"
+#: education/models.py:76
+msgid "Name"
 msgstr ""
 
-#: education/models.py:81
-msgid "The school this teacher belongs to"
+#: education/models.py:80
+msgid "Teacher's name."
 msgstr ""
 
 #: education/models.py:84
-msgid "Teacher Certificate Number"
+msgid "Alias"
 msgstr ""
 
 #: education/models.py:88
-msgid "Teacher qualification certificate number"
+msgid "Teacher's alias."
 msgstr ""
 
-#: education/models.py:91
-msgid "Teacher Certificate Image"
-msgstr ""
-
-#: education/models.py:95
-msgid "Upload teacher qualification certificate image"
+#: education/models.py:94
+msgid "Affiliated School"
 msgstr ""
 
 #: education/models.py:98
-msgid "Graduation Date"
+msgid "The school this teacher belongs to"
 msgstr ""
 
 #: education/models.py:101
-msgid "Date of graduation"
+msgid "Teacher Certificate Number"
 msgstr ""
 
-#: education/models.py:104
-msgid "Graduated From"
+#: education/models.py:105
+msgid "Teacher qualification certificate number"
 msgstr ""
 
 #: education/models.py:108
+msgid "Teacher Certificate Image"
+msgstr ""
+
+#: education/models.py:112
+msgid "Upload teacher qualification certificate image"
+msgstr ""
+
+#: education/models.py:115
+msgid "Graduation Date"
+msgstr ""
+
+#: education/models.py:118
+msgid "Date of graduation"
+msgstr ""
+
+#: education/models.py:121
+msgid "Graduated From"
+msgstr ""
+
+#: education/models.py:125
 msgid "University or college graduated from"
 msgstr ""
 
-#: education/models.py:111
+#: education/models.py:128
 msgid "Degree Certificate Number"
 msgstr ""
 
-#: education/models.py:116
+#: education/models.py:133
 msgid "Degree certificate serial number"
 msgstr ""
 
-#: education/models.py:119
+#: education/models.py:136
 msgid "Degree Certificate Image"
 msgstr ""
 
-#: education/models.py:123
+#: education/models.py:140
 msgid "Upload degree certificate image"
 msgstr ""
 
-#: education/models.py:126
+#: education/models.py:143
 msgid "Graduation Certificate Number"
 msgstr ""
 
-#: education/models.py:131
+#: education/models.py:148
 msgid "Graduation certificate serial number"
 msgstr ""
 
-#: education/models.py:134
+#: education/models.py:151
 msgid "Graduation Certificate Image"
 msgstr ""
 
-#: education/models.py:138
+#: education/models.py:155
 msgid "Upload graduation certificate image"
 msgstr ""
 
-#: education/models.py:141
+#: education/models.py:158
 msgid "Major Category"
 msgstr ""
 
-#: education/models.py:145
+#: education/models.py:162
 msgid "Broad major category, e.g. Science, Engineering"
 msgstr ""
 
-#: education/models.py:148
+#: education/models.py:165
 msgid "Major Subcategory"
 msgstr ""
 
-#: education/models.py:152
+#: education/models.py:169
 msgid "Specific major, e.g. Computer Science"
 msgstr ""
 
-#: education/models.py:155
+#: education/models.py:172
 msgid "Employment Date"
 msgstr ""
 
-#: education/models.py:158
+#: education/models.py:175
 msgid "Date when the teacher was employed"
 msgstr ""
 
-#: education/models.py:172 education/models.py:183 education/models.py:251
-#: education/models.py:312
+#: education/models.py:189 education/models.py:200 education/models.py:268
+#: education/models.py:329
 msgid "Teacher"
 msgstr ""
 
-#: education/models.py:173
+#: education/models.py:190
 #: education/templates/education/includes/_navigation.html:10
 msgid "Teachers"
 msgstr ""
 
-#: education/models.py:185
+#: education/models.py:202
 msgid "Teacher who teaches this course"
 msgstr ""
 
-#: education/models.py:190
+#: education/models.py:207
 msgid "Target grade level, e.g. 2024"
 msgstr ""
 
-#: education/models.py:193
+#: education/models.py:210
 msgid "Subject"
 msgstr ""
 
-#: education/models.py:195
+#: education/models.py:212
 msgid "Subject name, e.g. Mathematics, Chinese"
 msgstr ""
 
-#: education/models.py:198
+#: education/models.py:215
 msgid "Topic"
 msgstr ""
 
-#: education/models.py:200
+#: education/models.py:217
 msgid "Lesson topic or title"
 msgstr ""
 
-#: education/models.py:203
+#: education/models.py:220
 msgid "Lesson Plan File"
 msgstr ""
 
-#: education/models.py:207
+#: education/models.py:224
 msgid "Upload lesson plan file (PDF, Word, etc.)"
 msgstr ""
 
-#: education/models.py:210
+#: education/models.py:227
 msgid "Presentation File"
 msgstr ""
 
-#: education/models.py:214
+#: education/models.py:231
 msgid "Upload presentation file (PPT, PDF, etc.)"
 msgstr ""
 
-#: education/models.py:217
+#: education/models.py:234
 msgid "Teaching Material File"
 msgstr ""
 
-#: education/models.py:221
+#: education/models.py:238
 msgid "Upload other teaching materials"
 msgstr ""
 
-#: education/models.py:225 fnprofile/models.py:214
+#: education/models.py:242 fnprofile/models.py:214
 msgid "Time of creating."
 msgstr ""
 
-#: education/models.py:229 fnprofile/models.py:218
+#: education/models.py:246 fnprofile/models.py:218
 msgid "Time of updating."
 msgstr ""
 
-#: education/models.py:233
+#: education/models.py:250
 msgid "Course"
 msgstr ""
 
-#: education/models.py:234
+#: education/models.py:251
 #: education/templates/education/includes/_navigation.html:22
 msgid "Courses"
 msgstr ""
 
-#: education/models.py:243
+#: education/models.py:260
 msgid "Pending"
 msgstr ""
 
-#: education/models.py:244
+#: education/models.py:261
 msgid "Approved"
 msgstr ""
 
-#: education/models.py:245
+#: education/models.py:262
 msgid "Rejected"
 msgstr ""
 
-#: education/models.py:253
+#: education/models.py:270
 msgid "Teacher requesting leave"
 msgstr ""
 
-#: education/models.py:256 education/models.py:324
+#: education/models.py:273 education/models.py:341
 msgid "Start Time"
 msgstr ""
 
-#: education/models.py:257
+#: education/models.py:274
 msgid "Leave start date and time"
 msgstr ""
 
-#: education/models.py:260 education/models.py:328
+#: education/models.py:277 education/models.py:345
 msgid "End Time"
 msgstr ""
 
-#: education/models.py:261
+#: education/models.py:278
 msgid "Leave end date and time"
 msgstr ""
 
-#: education/models.py:264
+#: education/models.py:281
 msgid "Reason"
 msgstr ""
 
-#: education/models.py:265
+#: education/models.py:282
 msgid "Reason for leave"
 msgstr ""
 
-#: education/models.py:270
+#: education/models.py:287
 msgid "Approver"
 msgstr ""
 
-#: education/models.py:274
+#: education/models.py:291
 msgid "Teacher who approves this leave"
 msgstr ""
 
-#: education/models.py:277
+#: education/models.py:294
 msgid "Status"
 msgstr ""
 
-#: education/models.py:281
+#: education/models.py:298
 msgid "Leave approval status"
 msgstr ""
 
-#: education/models.py:284 education/models.py:346
+#: education/models.py:301 education/models.py:363
 msgid "Remark"
 msgstr ""
 
-#: education/models.py:287 education/models.py:349
+#: education/models.py:304 education/models.py:366
 msgid "Additional remarks or notes"
 msgstr ""
 
-#: education/models.py:300
+#: education/models.py:317
 msgid "Teacher's Leave"
 msgstr ""
 
-#: education/models.py:301
+#: education/models.py:318
 #: education/templates/education/includes/_navigation.html:18
 msgid "Teachers' Leaves"
 msgstr ""
 
-#: education/models.py:314
+#: education/models.py:331
 msgid "Teacher participating in training"
 msgstr ""
 
-#: education/models.py:317
+#: education/models.py:334
 msgid "Training Notice File"
 msgstr ""
 
-#: education/models.py:321
+#: education/models.py:338
 msgid "Upload training notice file (PDF, Word, etc.)"
 msgstr ""
 
-#: education/models.py:325
+#: education/models.py:342
 msgid "Training start date and time"
 msgstr ""
 
-#: education/models.py:329
+#: education/models.py:346
 msgid "Training end date and time"
 msgstr ""
 
-#: education/models.py:332
+#: education/models.py:349
 msgid "Training Image"
 msgstr ""
 
-#: education/models.py:336
+#: education/models.py:353
 msgid "Upload training participation photo"
 msgstr ""
 
-#: education/models.py:339
+#: education/models.py:356
 msgid "Training Hours"
 msgstr ""
 
-#: education/models.py:343
+#: education/models.py:360
 msgid "Total training hours"
 msgstr ""
 
-#: education/models.py:361
+#: education/models.py:378
 msgid "Teacher Training"
 msgstr ""
 
-#: education/models.py:362
+#: education/models.py:379
 msgid "Teacher Trainings"
 msgstr ""
 
-#: education/models.py:371
+#: education/models.py:388
 msgid "School Name"
 msgstr ""
 
-#: education/models.py:373
+#: education/models.py:390
 msgid "School name"
 msgstr ""
 
-#: education/models.py:379
+#: education/models.py:396
 msgid "Creator"
 msgstr ""
 
-#: education/models.py:381
+#: education/models.py:398
 msgid "Teacher who created this school record"
 msgstr ""
 
-#: education/models.py:387
+#: education/models.py:404
 msgid "Principal"
 msgstr ""
 
-#: education/models.py:391
+#: education/models.py:408
 msgid "Headmaster / principal of the school"
 msgstr ""
 
-#: education/models.py:396
+#: education/models.py:413
 msgid "Party Secretary"
 msgstr ""
 
-#: education/models.py:400
+#: education/models.py:417
 msgid "Party secretary of the school"
 msgstr ""
 
-#: education/models.py:406
+#: education/models.py:423
 msgid "Vice Principal of Academics"
 msgstr ""
 
-#: education/models.py:411
+#: education/models.py:428
 msgid "In charge of curriculum, teaching research, teaching quality"
 msgstr ""
 
-#: education/models.py:417
+#: education/models.py:434
 msgid "Vice Principal of Student Affairs"
 msgstr ""
 
-#: education/models.py:422
+#: education/models.py:439
 msgid ""
 "In charge of student moral education, discipline, class advisor management"
 msgstr ""
 
-#: education/models.py:428
+#: education/models.py:445
 msgid "Vice Principal of Logistics"
 msgstr ""
 
-#: education/models.py:432
+#: education/models.py:449
 msgid "In charge of cafeteria, dormitory, security, maintenance"
 msgstr ""
 
-#: education/models.py:437
+#: education/models.py:454
 msgid "Vice Principal of Administration"
 msgstr ""
 
-#: education/models.py:441
+#: education/models.py:458
 msgid "In charge of HR, office, archives, attendance"
 msgstr ""
 
-#: education/models.py:446
+#: education/models.py:463
 msgid "Vice Principal of Research"
 msgstr ""
 
-#: education/models.py:450
+#: education/models.py:467
 msgid "In charge of research projects, teacher training"
 msgstr ""
 
-#: education/models.py:455
+#: education/models.py:472
 msgid "Director of Information Center"
 msgstr ""
 
-#: education/models.py:459
+#: education/models.py:476
 msgid "Director of the school's information center"
 msgstr ""
 
-#: education/models.py:462
+#: education/models.py:479
 msgid "Established Date"
 msgstr ""
 
-#: education/models.py:463
+#: education/models.py:480
 msgid "Date when the school was founded"
 msgstr ""
 
-#: education/models.py:466
+#: education/models.py:483
 msgid "Abolished Date"
 msgstr ""
 
-#: education/models.py:469
+#: education/models.py:486
 msgid "Date when the school was abolished, if applicable"
 msgstr ""
 
-#: education/models.py:472
+#: education/models.py:489
 msgid "Description"
 msgstr ""
 
-#: education/models.py:475
+#: education/models.py:492
 msgid "Brief introduction of the school"
 msgstr ""
 
-#: education/models.py:479
+#: education/models.py:496
 msgid "Emblem"
 msgstr ""
 
-#: education/models.py:483
+#: education/models.py:500
 msgid "School emblem or badge image"
 msgstr ""
 
-#: education/models.py:487
+#: education/models.py:504
 msgid "School Motto"
 msgstr ""
 
-#: education/models.py:491
+#: education/models.py:508
 msgid "School motto or teaching philosophy"
 msgstr ""
 
-#: education/models.py:494
+#: education/models.py:511
 msgid "Learning Motto"
 msgstr ""
 
-#: education/models.py:498
+#: education/models.py:515
 msgid "Learning motto or academic atmosphere"
 msgstr ""
 
-#: education/models.py:504
+#: education/models.py:521
 msgid "Superior Organization"
 msgstr ""
 
-#: education/models.py:508
+#: education/models.py:525
 msgid "Higher-level school or education department"
 msgstr ""
 
-#: education/models.py:512
+#: education/models.py:529
 msgid "Active"
 msgstr ""
 
-#: education/models.py:514
+#: education/models.py:531
 msgid "Whether this school is active"
 msgstr ""
 
-#: education/models.py:517
+#: education/models.py:534
 msgid "Activation Remark"
 msgstr ""
 
-#: education/models.py:521
+#: education/models.py:538
 msgid "Remark explaining why the school's active status was changed"
 msgstr ""
 
-#: education/models.py:535
+#: education/models.py:552
 msgid "School"
 msgstr ""
 
-#: education/models.py:536
+#: education/models.py:553
 #: education/templates/education/includes/_navigation.html:26
 msgid "Schools"
 msgstr ""
 
 #: education/templates/education/course/list.html:4
 #: education/templates/education/school/list.html:4
+#: education/templates/education/teacher_leave/list.html:4
 msgid "Courses List"
 msgstr ""
 
@@ -1980,14 +1997,6 @@ msgstr ""
 msgid "Students List"
 msgstr ""
 
-#: education/templates/education/teacher_leave/list.html:4
-msgid "Teachers' Leaves list"
-msgstr ""
-
-#: education/templates/education/teacher_leave/list.html:9
-msgid "New Leave Request"
-msgstr ""
-
 #: education/templates/education/teacher_profile/edit.html:5
 #: education/templates/education/teacher_profile/edit.html:7
 msgid "Edit Teacher Profile"
@@ -1997,31 +2006,39 @@ msgstr ""
 msgid "(Add School)"
 msgstr ""
 
-#: education/views.py:87
+#: education/views.py:99
 msgid "Teacher profile saved successfully."
 msgstr ""
 
-#: education/views.py:124
+#: education/views.py:145
 msgid "Student profile saved successfully."
 msgstr ""
 
-#: education/views.py:188
+#: education/views.py:185
+msgid "Teacher Leaves' List"
+msgstr ""
+
+#: education/views.py:204
+msgid "Edit Teacher Leave"
+msgstr ""
+
+#: education/views.py:223
 msgid "Request Leave"
 msgstr ""
 
-#: education/views.py:255
+#: education/views.py:303
 msgid "Teachers List"
 msgstr ""
 
-#: education/views.py:271
+#: education/views.py:319
 msgid "Add a School"
 msgstr ""
 
-#: education/views.py:294
+#: education/views.py:342
 msgid "Schools' List"
 msgstr ""
 
-#: education/views.py:310
+#: education/views.py:358
 msgid "Edit School"
 msgstr ""
 
@@ -3196,12 +3213,12 @@ msgstr ""
 msgid "Simplified Chinese"
 msgstr ""
 
-#: fnschool/views.py:57
+#: fnschool/views.py:58
 #, python-brace-format
 msgid "Query syntax error: {0}"
 msgstr ""
 
-#: fnschool/views.py:75
+#: fnschool/views.py:77
 #, python-brace-format
 msgid "New {0}"
 msgstr ""

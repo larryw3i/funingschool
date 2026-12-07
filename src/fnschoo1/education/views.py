@@ -27,7 +27,6 @@ from django.db.models import (
     ExpressionWrapper,
     F,
     IntegerField,
-    JSONNull,
     Q,
     Sum,
     Value,
@@ -79,6 +78,9 @@ def edit_teacher_profile(request):
     language_code = request.LANGUAGE_CODE or "en-us"
 
     if request.method == "POST":
+        saved_fields = {}
+        for field_name in ["name", "alias"]:
+            saved_fields[field_name] = getattr(instance, field_name, None)
         form = TeacherProfileUpdateForm(request.POST, instance=instance)
         next_url = request.POST.get("next")
 
@@ -86,20 +88,18 @@ def edit_teacher_profile(request):
             teacher_profile = form.save(commit=False)
             if not instance:
                 teacher_profile.user = request.user
-            for f in ["name", "alias"]:
-                field_value = getattr(instance, f, None) or {}
-                setattr(
-                    teacher_profile,
-                    f,
-                    {**field_value, language_code: form.cleaned_data[f]},
-                )
+            for field_name, field_value in saved_fields.items():
+                if not isinstance(field_value, dict):
+                    field_value = {}
+                field_value[language_code] = form.cleaned_data[field_name]
+                setattr(teacher_profile, field_name, field_value)
 
             teacher_profile.save()
             messages.success(request, _("Teacher profile saved successfully."))
 
             if next_url:
                 return redirect(next_url)
-            return redirect("education:list_teachers")
+            return redirect("education:edit_teacher_profile")
     else:
         initial = {}
         if instance:
@@ -109,7 +109,6 @@ def edit_teacher_profile(request):
             initial["alias"] = (
                 instance.alias.get(language_code, "") if instance.alias else ""
             )
-
         form = TeacherProfileUpdateForm(instance=instance, initial=initial)
         next_url = request.GET.get("next", "")
 
