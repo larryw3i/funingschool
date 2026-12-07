@@ -17,7 +17,7 @@ current_year = date.today().year
 year_range = list(range(current_year - 100, current_year + 1))
 
 
-class StudentProfileForm(forms.ModelForm):
+class StudentProfileUpdateForm(forms.ModelForm):
     class Meta:
         model = StudentProfile
         fields = "__all__"
@@ -73,19 +73,47 @@ class TeacherProfileUpdateForm(forms.ModelForm):
         return self.cleaned_data.get("alias")
 
 
-class CourseForm(forms.ModelForm):
+class CourseCreateForm(forms.ModelForm):
     class Meta:
         model = Course
-        fields = "__all__"
+        fields = [
+            "grade",
+            "subject",
+            "semester",
+            "topic",
+            "lesson_plan_file",
+            "presentation_file",
+            "teaching_material_file",
+        ]
+        pass
+
+
+class CourseUpdateForm(forms.ModelForm):
+    class Meta:
+        model = Course
+        fields = [
+            "grade",
+            "subject",
+            "semester",
+            "topic",
+            "lesson_plan_file",
+            "presentation_file",
+            "teaching_material_file",
+        ]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        for field_name in [
-            "teacher_profile",
-        ]:
-            self.fields.pop(field_name)
-        for field in self.fields.values():
-            field.widget.attrs.update({"class": "form-control"})
+
+        # Add form-control class to all fields
+        """
+        for field_name in self.fields:
+            self.fields[field_name].widget.attrs.setdefault("class", "")
+            if (
+                "form-control"
+                not in self.fields[field_name].widget.attrs["class"]
+            ):
+                self.fields[field_name].widget.attrs["class"] += " form-control"
+        """
 
 
 class TeacherLeaveCreateForm(forms.ModelForm):
@@ -205,11 +233,6 @@ class SchoolReviewForm(forms.ModelForm):
             "description": forms.Textarea(attrs={"rows": 4}),
             "activation_status_remark": forms.Textarea(attrs={"rows": 3}),
         }
-        help_texts = {
-            field.name: field.help_text
-            for field in School._meta.fields
-            if field.help_text
-        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -263,11 +286,6 @@ class SchoolUpdateForm(forms.ModelForm):
                 attrs={"style": "width: 33.33%; display: inline-block;"},
             ),
             "description": forms.Textarea(attrs={"rows": 4}),
-        }
-        help_texts = {
-            field.name: field.help_text
-            for field in School._meta.fields
-            if field.help_text
         }
 
     def __init__(self, *args, **kwargs):

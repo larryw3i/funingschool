@@ -27,9 +27,24 @@ urlpatterns = [
         name="list_students",
     ),
     path(
+        "create_course",
+        views.CourseCreateView.as_view(),
+        name="create_course",
+    ),
+    path(
+        "update_course/<int:pk>",
+        views.CourseUpdateView.as_view(),
+        name="update_course",
+    ),
+    path(
         "list_courses",
         views.CourseListView.as_view(),
         name="list_courses",
+    ),
+    path(
+        "delete_course/<int:pk>",
+        views.CourseDeleteView.as_view(),
+        name="delete_course",
     ),
     path(
         "list_teacher_leaves",

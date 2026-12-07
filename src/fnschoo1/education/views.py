@@ -56,9 +56,11 @@ from fnschool.views import (
 )
 
 from .forms import (
+    CourseCreateForm,
+    CourseUpdateForm,
     SchoolCreateForm,
     SchoolUpdateForm,
-    StudentProfileForm,
+    StudentProfileUpdateForm,
     TeacherLeaveCreateForm,
     TeacherProfileUpdateForm,
 )
@@ -132,7 +134,7 @@ def edit_student_profile(request):
         instance = None
 
     if request.method == "POST":
-        form = StudentProfileForm(request.POST, instance=instance)
+        form = StudentProfileUpdateForm(request.POST, instance=instance)
         next_url = request.POST.get("next")
 
         if form.is_valid():
@@ -146,7 +148,7 @@ def edit_student_profile(request):
                 return redirect(next_url)
             return redirect("education:list_students")
     else:
-        form = StudentProfileForm(instance=instance)
+        form = StudentProfileUpdateForm(instance=instance)
         next_url = request.GET.get("next", "")
 
     return render(
@@ -235,35 +237,76 @@ class TeacherLeaveDeleteView(TeacherRequiredMixin, FNDeleteView):
         return queryset
 
 
+class CourseCreateView(TeacherRequiredMixin, FNCreateView):
+    model = Course
+    form_class = CourseCreateForm
+    template_name = "education/course/edit.html"
+    success_url = reverse_lazy("education:list_courses")
+
+    def form_valid(self, form):
+        form.instance.teacher_profile = self.request.user.teacher_profile
+        return super().form_valid(form)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["title"] = _("Add a Course")
+        return context
+
+
+class CourseUpdateView(TeacherRequiredMixin, FNUpdateView):
+    model = Course
+    form_class = SchoolUpdateForm
+    template_name = "education/course/edit.html"
+    success_url = reverse_lazy("education:list_courses")
+
+    def get_queryset(self):
+        # Only allow editing schools created by current user
+        return super().get_queryset().filter(creator__user=self.request.user)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["title"] = _("Edit Course")
+        context["delete_url"] = reverse_lazy(
+            "education:delete_course", kwargs={"pk": self.object.pk}
+        )
+        return context
+
+
 class CourseListView(TeacherRequiredMixin, FNListView):
     model = Course
     template_name = "education/course/list.html"
     context_object_name = "courses"
 
+    new_item_url = "education:create_course"
+    update_url_prefix = "education:update_course"
+    sticky_column = "name"
+
     paginate_by = 10
     paginate_orphans = 2
-
-    def get_ordering(self):
-        request = self.request
-        self.ordering = get_ordering_from_cookie(request, model=self.model)
-        return self.ordering
-
-    def paginate_queryset(self, queryset, page_size):
-        search_params = get_search_params_from_cookie(self.request)
-        page = int(search_params.get("page", 1))
-        self.kwargs[self.page_kwarg] = page
-        return super().paginate_queryset(queryset, page_size)
 
     def get_queryset(self):
         queryset = super().get_queryset()
         queryset = queryset.filter(teacher_profile__user=self.request.user)
         return queryset
 
-    def get_paginate_by(self, queryset):
-        search_params = get_search_params_from_cookie(self.request)
-        page_size = int(search_params.get("page_size", self.paginate_by))
-        self.paginate_by = page_size
-        return self.paginate_by
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["title"] = _("Courses List")
+        return context
+
+    pass
+
+
+class CourseDeleteView(TeacherRequiredMixin, FNDeleteView):
+    model = Course
+    success_url = reverse_lazy("education:list_courses")
+
+    def get_queryset(self):
+        return (
+            super()
+            .get_queryset()
+            .filter(teacher_profile__user=self.request.user)
+        )
 
 
 class TeacherListView(TeacherRequiredMixin, FNListView):
@@ -300,7 +343,7 @@ class SchoolCreateView(TeacherRequiredMixin, FNCreateView):
         return context
 
 
-class SchoolListView(StudentRequiredMixin, FNListView):
+class SchoolListView(TeacherRequiredMixin, StudentRequiredMixin, FNListView):
     model = School
     template_name = "education/school/list.html"
     context_object_name = "schools"
@@ -353,27 +396,18 @@ class SchoolDeleteView(TeacherRequiredMixin, FNDeleteView):
 class StudentListView(StudentRequiredMixin, FNListView):
     model = StudentProfile
     template_name = "education/student_profile/list.html"
-    context_object_name = "students"
-
+    context_object_name = "student_profiles"
+    sticky_column = "name"
     paginate_by = 10
     paginate_orphans = 2
 
-    def paginate_queryset(self, queryset, page_size):
-        search_params = get_search_params_from_cookie(self.request)
-        page = int(search_params.get("page", 1))
-        self.kwargs[self.page_kwarg] = page
-        return super().paginate_queryset(queryset, page_size)
-
     def get_queryset(self):
         queryset = super().get_queryset()
-        queryset = queryset.filter(user=self.request.user)
         return queryset
 
-    def get_paginate_by(self, queryset):
-        search_params = get_search_params_from_cookie(self.request)
-        page_size = int(search_params.get("page_size", self.paginate_by))
-        self.paginate_by = page_size
-        return self.paginate_by
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["title"] = _("Students' List")
 
 
 # The end.

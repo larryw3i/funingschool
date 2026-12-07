@@ -22,6 +22,22 @@ class StudentProfile(models.Model):
         null=True,
     )
 
+    name = models.JSONField(
+        _("Name"),
+        default=dict,
+        blank=True,
+        null=True,
+        help_text=_("Student's name."),
+    )
+
+    alias = models.JSONField(
+        _("Alias"),
+        default=dict,
+        blank=True,
+        null=True,
+        help_text=_("Student's alias."),
+    )
+
     student_id = models.CharField(
         _("Student ID"),
         max_length=64,
@@ -313,6 +329,13 @@ class Course(models.Model):
         _("Subject"),
         max_length=128,
         help_text=_("Subject name, e.g. Mathematics, Chinese"),
+    )
+    semester = models.CharField(
+        _("Semester"),
+        max_length=16,
+        blank=True,
+        null=True,
+        help_text=_("Semester, e.g. 2024-2025-1 or 2024 Fall"),
     )
     topic = models.CharField(
         _("Topic"),
