@@ -22,7 +22,15 @@ class StudentProfile(models.Model):
         null=True,
     )
 
-    name = models.JSONField(
+    name = models.CharField(
+        _("Student Name"),
+        max_length=64,
+        null=True,
+        blank=True,
+        help_text=_("Student's Name"),
+    )
+
+    name_i18n = models.JSONField(
         _("Name"),
         default=dict,
         blank=True,
@@ -30,7 +38,7 @@ class StudentProfile(models.Model):
         help_text=_("Student's name."),
     )
 
-    alias = models.JSONField(
+    alias_i18n = models.JSONField(
         _("Alias"),
         default=dict,
         blank=True,
@@ -139,20 +147,28 @@ class TeacherProfile(models.Model):
         null=True,
     )
 
-    name = models.JSONField(
-        _("Name"),
-        default=dict,
-        blank=True,
+    name = models.CharField(
+        _("Teacher Name"),
+        max_length=64,
         null=True,
-        help_text=_("Teacher's name."),
+        blank=True,
+        help_text=_("Teacher's Name"),
     )
 
-    alias = models.JSONField(
-        _("Alias"),
+    name_i18n = models.JSONField(
+        _("I18n Teacher Name"),
         default=dict,
         blank=True,
         null=True,
-        help_text=_("Teacher's alias."),
+        help_text=_("Teacher's name (i18n) ."),
+    )
+
+    alias_i18n = models.JSONField(
+        _("I18n Alias"),
+        default=dict,
+        blank=True,
+        null=True,
+        help_text=_("Teacher's alias. (i18n) ."),
     )
 
     school = models.ForeignKey(
@@ -522,6 +538,14 @@ class School(models.Model):
         verbose_name=_("Creator"),
         related_name="created_schools",
         help_text=_("Teacher who created this school record"),
+    )
+
+    name_i18n = models.JSONField(
+        _("Public Name"),
+        default=dict,
+        blank=True,
+        null=True,
+        help_text=_("School Public Name."),
     )
 
     principal = models.ForeignKey(

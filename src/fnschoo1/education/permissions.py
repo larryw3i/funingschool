@@ -9,7 +9,7 @@ class TeacherRequiredMixin(LoginRequiredMixin):
             return self.handle_no_permission()
 
         if not hasattr(request.user, "teacher_profile"):
-            return redirect("education:edit_teacher_profile")
+            return redirect("education:update_teacher_profile")
 
         return super().dispatch(request, *args, **kwargs)
 
@@ -22,7 +22,7 @@ class StudentRequiredMixin(LoginRequiredMixin):
 
         if not hasattr(request.user, "teacher_profile"):
             if not hasattr(request.user, "student_profile"):
-                return redirect("education:edit_student_profile")
+                return redirect("education:update_student_profile")
 
         return super().dispatch(request, *args, **kwargs)
 

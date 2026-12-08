@@ -7,13 +7,13 @@ app_name = "education"
 
 urlpatterns = [
     path(
-        "edit_student_profile",
-        views.edit_student_profile,
-        name="edit_student_profile",
+        "update_student_profile",
+        views.StudentProfileUpdateView.as_view(),
+        name="update_student_profile",
     ),
     path(
         "edit_teacher_profile",
-        views.edit_teacher_profile,
+        views.TeacherProfileUpdateView.as_view(),
         name="edit_teacher_profile",
     ),
     path(

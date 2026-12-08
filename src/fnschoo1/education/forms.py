@@ -28,8 +28,31 @@ class StudentProfileUpdateForm(forms.ModelForm):
             "user",
         ]:
             self.fields.pop(field_name)
-        for field in self.fields.values():
-            field.widget.attrs.update({"class": "form-control"})
+            pass
+
+        for field_name in ["enrollment_date"]:
+            self.fields[field_name].widget = forms.SelectDateWidget(
+                years=year_range,
+                attrs={"style": "width: 33.33%; display: inline-block;"},
+            )
+            pass
+
+        for field_name in ["name_i18n", "alias_i18n"]:
+            if field_name in self.fields:
+                model_field = self._meta.model._meta.get_field(field_name)
+                self.fields[field_name] = forms.CharField(
+                    label=model_field.verbose_name,
+                    help_text=model_field.help_text,
+                    widget=forms.TextInput(
+                        attrs={
+                            "class": "form-control json-form-control i18n-json-form-control"
+                        }
+                    ),
+                    required=False,
+                )
+                pass
+            pass
+        pass
 
 
 class TeacherProfileUpdateForm(forms.ModelForm):
@@ -43,16 +66,16 @@ class TeacherProfileUpdateForm(forms.ModelForm):
             "user",
         ]:
             self.fields.pop(field_name)
+            pass
 
-        for field in self.fields.values():
-            field.widget.attrs.update({"class": "form-control"})
         for field_name in ["graduation_date", "employment_date"]:
             self.fields[field_name].widget = forms.SelectDateWidget(
                 years=year_range,
                 attrs={"style": "width: 33.33%; display: inline-block;"},
             )
+            pass
 
-        for field_name in ["name", "alias"]:
+        for field_name in ["name_i18n", "alias_i18n"]:
             if field_name in self.fields:
                 model_field = self._meta.model._meta.get_field(field_name)
                 self.fields[field_name] = forms.CharField(
@@ -60,17 +83,14 @@ class TeacherProfileUpdateForm(forms.ModelForm):
                     help_text=model_field.help_text,
                     widget=forms.TextInput(
                         attrs={
-                            "class": "form-control json-form-control language-code-json-form-control"
+                            "class": "form-control json-form-control i18n-json-form-control"
                         }
                     ),
                     required=False,
                 )
-
-    def clean_name(self):
-        return self.cleaned_data.get("name")
-
-    def clean_alias(self):
-        return self.cleaned_data.get("alias")
+                pass
+            pass
+        pass
 
 
 class CourseCreateForm(forms.ModelForm):
@@ -100,20 +120,11 @@ class CourseUpdateForm(forms.ModelForm):
             "presentation_file",
             "teaching_material_file",
         ]
+        pass
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
-        # Add form-control class to all fields
-        """
-        for field_name in self.fields:
-            self.fields[field_name].widget.attrs.setdefault("class", "")
-            if (
-                "form-control"
-                not in self.fields[field_name].widget.attrs["class"]
-            ):
-                self.fields[field_name].widget.attrs["class"] += " form-control"
-        """
+        pass
 
 
 class TeacherLeaveCreateForm(forms.ModelForm):
@@ -182,6 +193,7 @@ class SchoolCreateForm(forms.ModelForm):
         model = School
         fields = [
             "name",
+            "name_i18n",
             "established_date",
             "description",
             "emblem",
@@ -203,6 +215,33 @@ class SchoolCreateForm(forms.ModelForm):
             "learning_motto": forms.TextInput(attrs={"class": "form-control"}),
         }
         pass
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for field_name in [
+            "established_date",
+        ]:
+            self.fields[field_name].widget = forms.SelectDateWidget(
+                years=year_range,
+                attrs={"style": "width: 33.33%; display: inline-block;"},
+            )
+
+        for field_name in [
+            "name_i18n",
+        ]:
+            if field_name in self.fields:
+                model_field = self._meta.model._meta.get_field(field_name)
+                self.fields[field_name] = forms.CharField(
+                    label=model_field.verbose_name,
+                    help_text=model_field.help_text,
+                    widget=forms.TextInput(
+                        attrs={
+                            "class": "form-control json-form-control i18n-json-form-control"
+                        }
+                    ),
+                    required=False,
+                )
 
     def save(self, commit=True):
         instance = super().save(commit=False)
@@ -290,15 +329,6 @@ class SchoolUpdateForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
-        # Add form-control class to all fields
-        for field_name in self.fields:
-            self.fields[field_name].widget.attrs.setdefault("class", "")
-            if (
-                "form-control"
-                not in self.fields[field_name].widget.attrs["class"]
-            ):
-                self.fields[field_name].widget.attrs["class"] += " form-control"
 
     def clean_is_active(self):
         """Validate is_active based on superior organization logic."""

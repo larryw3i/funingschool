@@ -70,97 +70,145 @@ from .permissions import StudentRequiredMixin, TeacherRequiredMixin
 # Create your views here.
 
 
-@login_required
-def edit_teacher_profile(request):
-    if hasattr(request.user, "teacher_profile"):
-        instance = request.user.teacher_profile
-    else:
-        instance = None
+class StudentProfileUpdateView(LoginRequiredMixin, FNUpdateView):
+    model = StudentProfile
+    form_class = StudentProfileUpdateForm
+    template_name = "education/student_profile/edit.html"
 
-    language_code = request.LANGUAGE_CODE or "en-us"
+    def get_object(self, queryset=None):
+        if hasattr(self.request.user, "student_profile"):
+            object = StudentProfile.objects.get(user=self.request.user)
+            return object
+        return StudentProfile(user=self.request.user)
 
-    if request.method == "POST":
+    def get_language_code(self):
+        return self.request.LANGUAGE_CODE or "en-us"
+
+    def get_initial(self):
+        initial = super().get_initial()
+        instance = self.get_object()
+        if instance.pk:
+            lang = self.get_language_code()
+            initial["name_i18n"] = (
+                instance.name_i18n.get(lang, "") if instance.name_i18n else ""
+            )
+            initial["alias_i18n"] = (
+                instance.alias_i18n.get(lang, "") if instance.alias_i18n else ""
+            )
+        return initial
+
+    def form_valid(self, form):
+        instance = self.get_object()
+
         saved_fields = {}
-        for field_name in ["name", "alias"]:
-            saved_fields[field_name] = getattr(instance, field_name, None)
-        form = TeacherProfileUpdateForm(request.POST, instance=instance)
-        next_url = request.POST.get("next")
+        for field_name in ["name_i18n", "alias_i18n"]:
+            saved_field = getattr(instance, field_name, {})
+            if not isinstance(saved_field, dict):
+                saved_field = {}
+            saved_fields[field_name] = saved_field
 
-        if form.is_valid():
-            teacher_profile = form.save(commit=False)
-            if not instance:
-                teacher_profile.user = request.user
-            for field_name, field_value in saved_fields.items():
-                if not isinstance(field_value, dict):
-                    field_value = {}
-                field_value[language_code] = form.cleaned_data[field_name]
-                setattr(teacher_profile, field_name, field_value)
+        for field in form.cleaned_data:
+            setattr(instance, field, form.cleaned_data[field])
 
-            teacher_profile.save()
-            messages.success(request, _("Teacher profile saved successfully."))
+        if not instance.pk:
+            instance.user = self.request.user
 
-            if next_url:
-                return redirect(next_url)
-            return redirect("education:edit_teacher_profile")
-    else:
-        initial = {}
-        if instance:
-            initial["name"] = (
-                instance.name.get(language_code, "") if instance.name else ""
+        lang = self.get_language_code()
+
+        for field_name, saved_field in saved_fields.items():
+            saved_field[lang] = form.cleaned_data[field_name]
+            setattr(instance, field_name, saved_field)
+
+        instance.save()
+        messages.success(self.request, _("Student profile saved successfully."))
+        return redirect(self.get_success_url())
+
+    def get_success_url(self):
+        next_url = self.request.POST.get("next") or self.request.GET.get("next")
+        if next_url:
+            return next_url
+        return reverse_lazy("education:edit_student_profile")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        instance = self.get_object()
+        context.update(
+            {
+                "user": self.request.user,
+                "is_create": not bool(instance.pk),
+                "next": self.request.GET.get("next", ""),
+            }
+        )
+        return context
+
+
+class TeacherProfileUpdateView(LoginRequiredMixin, FNUpdateView):
+    model = TeacherProfile
+    form_class = TeacherProfileUpdateForm
+    template_name = "education/teacher_profile/edit.html"
+
+    def get_object(self, queryset=None):
+        if hasattr(self.request.user, "teacher_profile"):
+            object = TeacherProfile.objects.get(user=self.request.user)
+            return object
+        return TeacherProfile(user=self.request.user)
+
+    def get_language_code(self):
+        return self.request.LANGUAGE_CODE or "en-us"
+
+    def get_initial(self):
+        initial = super().get_initial()
+        instance = self.get_object()
+        if instance.pk:
+            lang = self.get_language_code()
+            initial["name_i18n"] = (
+                instance.name_i18n.get(lang, "") if instance.name_i18n else ""
             )
-            initial["alias"] = (
-                instance.alias.get(language_code, "") if instance.alias else ""
+            initial["alias_i18n"] = (
+                instance.alias_i18n.get(lang, "") if instance.alias_i18n else ""
             )
-        form = TeacherProfileUpdateForm(instance=instance, initial=initial)
-        next_url = request.GET.get("next", "")
+        return initial
 
-    return render(
-        request,
-        "education/teacher_profile/edit.html",
-        {
-            "form": form,
-            "user": request.user,
-            "is_create": instance is None,
-            "next": next_url,
-        },
-    )
+    def form_valid(self, form):
+        instance = self.get_object()
 
+        saved_fields = {}
+        for field_name in ["name_i18n", "alias_i18n"]:
+            saved_field = getattr(instance, field_name, {})
+            if not isinstance(saved_field, dict):
+                saved_field = {}
+            saved_fields[field_name] = saved_field
+        for field in form.cleaned_data:
+            setattr(instance, field, form.cleaned_data[field])
 
-@login_required
-def edit_student_profile(request):
-    if hasattr(request.user, "student_profile"):
-        instance = request.user.student_profile
-    else:
-        instance = None
+        if not instance.pk:
+            instance.user = self.request.user
 
-    if request.method == "POST":
-        form = StudentProfileUpdateForm(request.POST, instance=instance)
-        next_url = request.POST.get("next")
+        lang = self.get_language_code()
+        for field_name, saved_field in saved_fields.items():
+            saved_field[lang] = form.cleaned_data[field_name]
+            setattr(instance, field_name, saved_field)
+        instance.save()
+        messages.success(self.request, _("Teacher profile saved successfully."))
+        return redirect(self.get_success_url())
 
-        if form.is_valid():
-            student_profile = form.save(commit=False)
-            if not instance:
-                student_profile.user = request.user
-            student_profile.save()
-            messages.success(request, _("Student profile saved successfully."))
+    def get_success_url(self):
+        next_url = self.request.POST.get("next") or self.request.GET.get("next")
+        if next_url:
+            return next_url
+        return reverse_lazy("education:edit_teacher_profile")
 
-            if next_url:
-                return redirect(next_url)
-            return redirect("education:list_students")
-    else:
-        form = StudentProfileUpdateForm(instance=instance)
-        next_url = request.GET.get("next", "")
-
-    return render(
-        request,
-        "education/student_profile/edit.html",
-        {
-            "form": form,
-            "user": request.user,
-            "is_create": instance is None,
-            "next": next_url,
-        },
-    )
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        instance = self.get_object()
+        context.update(
+            {
+                "user": self.request.user,
+                "is_create": not bool(instance.pk),
+                "next": self.request.GET.get("next", ""),
+            }
+        )
+        return context
 
 
 class TeacherLeaveListView(TeacherRequiredMixin, FNListView):

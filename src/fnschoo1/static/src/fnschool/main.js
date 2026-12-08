@@ -275,7 +275,7 @@ $(document).ready(function () {
 })
 
 $(document).ready(function () {
-  $('.json-form-control').each(function () {
+  $('.i18n-json-form-control').each(function () {
     var v = $.trim($(this).val())
     if (['""', "''", '{}', '[]', 'null'].indexOf(v) !== -1) {
       $(this).val('')

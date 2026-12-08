@@ -16,7 +16,7 @@ def auto_format(context, instance, field_name):
     field = instance._meta.get_field(field_name)
     field_type = field.get_internal_type()
 
-    if field_type == "JSONField":
+    if field_type == "JSONField" and field_name.endswith("_i18n"):
         if not isinstance(value, dict):
             return str(value)
         request = context.get("request")
