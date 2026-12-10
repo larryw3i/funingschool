@@ -1,9 +1,10 @@
-<div class="btn-group flex-wrap border rounded" role="group">
+<div class="btn-group flex-wrap border rounded fnprofile-navigation app-navigation"
+     role="group">
   <a type="button"
      class="btn btn-primary btn-sm"
      target="fnprofile/edit_profile"
      href="{% url 'fnprofile:edit_profile' %}">{% trans 'Basic Information' %}</a>
-  {% if AS_SITE %}
+  {% if DEPLOY_SITE %}
     <a type="button"
        class="btn btn-primary btn-sm"
        target="fnprofile/edit_profile"

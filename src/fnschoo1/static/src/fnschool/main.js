@@ -143,7 +143,7 @@ function open_small_window(url) {
   var _top_ = _top
 
   var windowFeatures = `width=${_width_},height=${_height_},left=${_left_},top=${_top_},resizable=yes,scrollbars=yes`
-  window.open(url, '_blank', windowFeatures)
+  window.open(url, 'small_window', windowFeatures)
 }
 
 $(document).ready(function () {
@@ -281,6 +281,19 @@ $(document).ready(function () {
     var v = $.trim($(this).val())
     if (['""', "''", '{}', '[]', 'null'].indexOf(v) !== -1) {
       $(this).val('')
+    }
+  })
+})
+
+$(document).ready(function () {
+  $('.app-navigation a').each(function (index, element) {
+    if (
+      $(element).attr('href') ===
+      window.location.pathname + window.location.search
+    ) {
+      $(element).addClass('bg-danger')
+    } else {
+      $(element).addClass('bg-primary')
     }
   })
 })

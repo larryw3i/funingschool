@@ -147,7 +147,7 @@ class FnuserSignUpForm(UserCreationForm):
             }
         ),
         max_length=max_username_length,
-        required=settings.AS_SITE,
+        required=settings.DEPLOY_SITE,
         help_text=_("We'll send a verification email to this address."),
     )
 
@@ -183,7 +183,7 @@ class FnuserSignUpForm(UserCreationForm):
         if email_field:
             email_field.label = (
                 _("Email Address (Required)")
-                if settings.AS_SITE
+                if settings.DEPLOY_SITE
                 else _("Email Address (Optional)")
             )
             email_field.help_text = _("Please enter your email address.")
@@ -204,7 +204,7 @@ class FnuserSignUpForm(UserCreationForm):
         cleaned_data = super().clean()
         email = cleaned_data.get("email", "") or None
 
-        if settings.AS_SITE and not email:
+        if settings.DEPLOY_SITE and not email:
             raise self.add_error("email", _("Please enter email."))
         elif email:
             try:
@@ -267,7 +267,7 @@ class FnuserSignUpForm(UserCreationForm):
         email = self.cleaned_data.get("email")
 
         if not email:
-            if settings.AS_LOCAL:
+            if settings.DEPLOY_LOCAL:
                 return email
             raise ValidationError(_("Please enter an email address."))
 
@@ -324,7 +324,7 @@ class FnuserUpdateForm(ModelForm):
             widget=forms.TextInput(attrs={"placeholder": _("User Name")}),
         )
 
-        if not settings.AS_SITE:
+        if not settings.DEPLOY_SITE:
             self.fields["password"] = forms.CharField(
                 label=_("Password"),
                 widget=forms.PasswordInput(
@@ -378,7 +378,7 @@ class FnuserUpdateForm(ModelForm):
             attrs={"style": "width: 33.33%; display: inline-block;"},
         )
 
-        if settings.AS_LOCAL:
+        if settings.DEPLOY_LOCAL:
             ordered_field_names += ["password", "password_confirm"]
 
         self.fields = {

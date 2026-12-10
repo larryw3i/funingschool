@@ -189,8 +189,8 @@ MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
 LOGIN_URL = reverse_lazy("fnprofile:log_in")
 
-AS_LOCAL = True
-AS_SITE = not AS_LOCAL
+DEPLOY_LOCAL = True
+DEPLOY_SITE = not DEPLOY_LOCAL
 
 _settings_path = user_config_dir / "_settings.py"
 print(

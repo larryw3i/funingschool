@@ -48,7 +48,7 @@ LOGIN_URL = settings.LOGIN_URL
 
 def login(request, user):
     user_login = auth_login(request, user)
-    if settings.AS_SITE:
+    if settings.DEPLOY_SITE:
         user.send_login_notification_email(request)
     return user_login
 
@@ -70,7 +70,7 @@ def new_fnprofile(request):
                 fn_email = Fnemail.objects.filter(
                     user=user, is_primary=True
                 ).first()
-                if settings.AS_SITE:
+                if settings.DEPLOY_SITE:
                     if fn_email.send_verification_email(request):
                         messages.success(
                             request,
@@ -121,7 +121,7 @@ def fnprofile_log_in(request):
                     messages.warning(request, password_is_incorrect_str)
                     form.add_error("username", password_is_incorrect_str)
 
-                elif settings.AS_SITE and not user.has_verified_email():
+                elif settings.DEPLOY_SITE and not user.has_verified_email():
                     email = user.get_first_email()
                     form_email = form.cleaned_data.get("email", "") or None
 
@@ -295,7 +295,7 @@ def edit_fnprofile(request):
         if form.is_valid():
             user = None
             password = None
-            if settings.AS_LOCAL:
+            if settings.DEPLOY_LOCAL:
                 password = form.cleaned_data["password"]
                 password_confirm = form.cleaned_data["password_confirm"]
                 if (
@@ -443,7 +443,7 @@ def edit_email(request, email_id):
     form = None
     include_document = request.GET.get("include_document", "1") == "1"
     context = {}
-    if settings.AS_SITE:
+    if settings.DEPLOY_SITE:
         if not email_user:
             messages.error(request, _("An unknown error has occurred!"))
             return HttpResponse("Not found", status=404)
