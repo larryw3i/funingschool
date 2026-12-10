@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:35+0800\n"
+"POT-Creation-Date: 2026-12-10 21:42+0800\n"
 "PO-Revision-Date: 2026-12-09 19:39+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -25,11 +25,11 @@ msgstr "选择一个表格文件"
 msgid "Office Open XML Spreadsheet only. (*.xlsx)"
 msgstr "仅为 Office Open XML 表格。 (*.xlsx)"
 
-#: canteen/forms.py:106 canteen/templates/canteen/consumption/_create.html:9
+#: canteen/forms.py:104 canteen/templates/canteen/consumption/_create.html:9
 msgid "Please enter a number."
 msgstr "请输入数字。"
 
-#: canteen/forms.py:158
+#: canteen/forms.py:156
 msgid "Numbers with smaller values have higher priority."
 msgstr "数量越小，优先级越高。"
 
@@ -48,12 +48,12 @@ msgstr "默认类"
 #: canteen/templates/canteen/ingredient/list.html:190
 #: canteen/templates/canteen/ingredient/list.html:195
 #: canteen/templates/canteen/meal_type/list.html:50 fnprofile/models.py:51
-#: fnschool/templatetags/fnschool_tags.py:32
+#: fnschool/templatetags/fnschool_tags.py:37
 msgid "Yes"
 msgstr "是"
 
 #: canteen/models.py:17 canteen/templates/canteen/category/delete.html:33
-#: fnprofile/models.py:52 fnschool/templatetags/fnschool_tags.py:32
+#: fnprofile/models.py:52 fnschool/templatetags/fnschool_tags.py:37
 msgid "No"
 msgstr "否"
 
@@ -223,6 +223,8 @@ msgstr "在 {2} 消耗了 {0} 的 {1} 。"
 #: canteen/templates/canteen/base/document.html:9
 #: education/templates/education/base/content.html:9
 #: education/templates/education/base/document.html:9
+#: fnprofile/templates/fnprofile/base/content.html:9
+#: fnprofile/templates/fnprofile/base/document.html:9
 #: templates/base/content.html:9 templates/base/document.html:9
 #: templates/home.html:4
 msgid "FNSCHOOL"
@@ -244,13 +246,13 @@ msgstr "编辑食堂管理员信息"
 #: canteen/templates/canteen/canteen_manager_profile/edit.html:28
 #: education/templates/education/student_profile/edit.html:31
 #: education/templates/education/teacher_leave/edit.html:12
-#: education/templates/education/teacher_profile/edit.html:23
+#: education/templates/education/teacher_profile/edit.html:21
 msgid "Submit"
 msgstr "提交"
 
 #: canteen/templates/canteen/canteen_manager_profile/edit.html:30
 #: education/templates/education/student_profile/edit.html:33
-#: education/templates/education/teacher_profile/edit.html:25
+#: education/templates/education/teacher_profile/edit.html:23
 msgid "Save Changes"
 msgstr "保存更改"
 
@@ -269,7 +271,7 @@ msgstr "保存更改"
 #: education/templates/education/school/edit.html:13
 #: education/templates/education/student_profile/edit.html:37
 #: education/templates/education/teacher_leave/edit.html:14
-#: education/templates/education/teacher_profile/edit.html:29
+#: education/templates/education/teacher_profile/edit.html:27
 #: fnprofile/templates/fnprofile/fnemail/delete.html:36
 #: fnprofile/templates/fnprofile/fnemail/edit__content__.html:40
 #: fnprofile/templates/fnprofile/fnemail/new.html:15
@@ -385,7 +387,7 @@ msgstr "食材数量"
 #: canteen/templates/canteen/ingredient/list.cp.html:202
 #: canteen/templates/canteen/ingredient/list.html:202
 #: canteen/templates/canteen/meal_type/list.html:56
-#: templates/includes/_list_table.html:38
+#: templates/includes/_list_table.html:39
 msgid "Edit"
 msgstr "编辑"
 
@@ -1525,11 +1527,11 @@ msgstr "出入库工作簿"
 msgid "Daybook"
 msgstr "出入库"
 
-#: education/forms.py:302
+#: education/forms.py:325
 msgid "An activation remark is required when deactivating a school."
 msgstr "停用学校时需要填写备注。"
 
-#: education/forms.py:340
+#: education/forms.py:368
 msgid "Schools with a superior organization must be inactive."
 msgstr "你不是上级学校管理人员，无法激活此学校。"
 
@@ -2159,7 +2161,7 @@ msgstr "学校"
 #: education/templates/education/student_profile/list.html:4
 #: education/templates/education/teacher_leave/list.html:4
 #: education/templates/education/teacher_profile/list.html:4
-#: education/views.py:342
+#: education/views.py:348
 msgid "Courses List"
 msgstr "课程列表"
 
@@ -2181,55 +2183,55 @@ msgstr "创建学生信息"
 msgid "Edit Teacher Profile"
 msgstr "编辑教师信息"
 
-#: education/templates/education/teacher_profile/edit.html:41
+#: education/templates/education/teacher_profile/edit.html:39
 msgid "(Add School)"
 msgstr "（添加学校）"
 
-#: education/views.py:123
+#: education/views.py:124
 msgid "Student profile saved successfully."
 msgstr "学生信息保存成功。"
 
-#: education/views.py:192
+#: education/views.py:193
 msgid "Teacher profile saved successfully."
 msgstr "教师信息保存成功。"
 
-#: education/views.py:233
+#: education/views.py:234
 msgid "Teacher Leaves' List"
 msgstr "教师请假列表"
 
-#: education/views.py:252
+#: education/views.py:253
 msgid "Edit Teacher Leave"
 msgstr "教师请假"
 
-#: education/views.py:271
+#: education/views.py:272
 msgid "Request Leave"
 msgstr "请假"
 
-#: education/views.py:300
+#: education/views.py:301
 msgid "Add a Course"
 msgstr "添加一节课"
 
-#: education/views.py:316
+#: education/views.py:322
 msgid "Edit Course"
 msgstr "编辑课程"
 
-#: education/views.py:374
+#: education/views.py:380
 msgid "Teachers' List"
 msgstr "教师列表"
 
-#: education/views.py:390
+#: education/views.py:396
 msgid "Add a School"
 msgstr "添加一所学校"
 
-#: education/views.py:413
+#: education/views.py:419
 msgid "Schools' List"
 msgstr "学校列表"
 
-#: education/views.py:429
+#: education/views.py:435
 msgid "Edit School"
 msgstr "编辑学校"
 
-#: education/views.py:458
+#: education/views.py:464
 msgid "Students' List"
 msgstr "学生列表"
 
@@ -2404,7 +2406,7 @@ msgstr "请输入您的用户名或电子邮箱地址。"
 msgid "The content you entered is too long."
 msgstr "输入内容过多。"
 
-#: fnprofile/forms.py:57 fnprofile/forms.py:417
+#: fnprofile/forms.py:57 fnprofile/forms.py:417 fnprofile/models.py:103
 #: fnprofile/templates/fnprofile/fnemail/list.html:24
 msgid "Email Address"
 msgstr "电子邮件地址"
@@ -2537,15 +2539,15 @@ msgstr ""
 msgid "Username should not be part of your email address."
 msgstr "用户名不能是您的邮箱地址的一部分。"
 
-#: fnprofile/forms.py:322 fnprofile/forms.py:323
+#: fnprofile/forms.py:323 fnprofile/forms.py:324 fnprofile/models.py:91
 msgid "User Name"
 msgstr "用户名"
 
-#: fnprofile/forms.py:328 fnprofile/forms.py:330
+#: fnprofile/forms.py:329 fnprofile/forms.py:331
 msgid "Password"
 msgstr "密码"
 
-#: fnprofile/forms.py:335 fnprofile/forms.py:338
+#: fnprofile/forms.py:336 fnprofile/forms.py:339
 msgid "Confirm Password"
 msgstr "确认密码"
 
@@ -2589,10 +2591,6 @@ msgstr "这个用户所属的组。"
 msgid "Specific permissions for this user."
 msgstr "给这个用户指定权限。"
 
-#: fnprofile/models.py:91
-msgid "username"
-msgstr "用户名"
-
 #: fnprofile/models.py:95
 #, python-brace-format
 msgid "Required. {0} characters or fewer. Letters, digits and @/./+/-/_ only."
@@ -2601,10 +2599,6 @@ msgstr "必填，最多 {0} 个字符，可包含字母、数字、“@”、“
 #: fnprofile/models.py:99
 msgid "A user with that username already exists."
 msgstr "该用户名已存在。"
-
-#: fnprofile/models.py:103
-msgid "email address"
-msgstr "电子邮件地址"
 
 #: fnprofile/models.py:108
 msgid "Primary email address."
@@ -2840,7 +2834,7 @@ msgstr ""
 
 #: fnprofile/templates/fnprofile/fnemail/edit__content__.html:34
 #: fnprofile/templates/fnprofile/fnemail/edit__document__.html:33
-#: fnprofile/templates/fnprofile/fnuser/edit.html:17
+#: fnprofile/templates/fnprofile/fnuser/edit.html:16
 msgid "Update"
 msgstr "更新"
 
@@ -2894,7 +2888,7 @@ msgid "Click to send a verification email to your email address."
 msgstr "点击以发送一封验证邮件到您的邮箱地址。"
 
 #: fnprofile/templates/fnprofile/fnemail/list.html:48
-#: fnschool/templatetags/fnschool_tags.py:37
+#: fnschool/templatetags/fnschool_tags.py:57
 msgid "View"
 msgstr "查看"
 
@@ -3005,7 +2999,6 @@ msgid "Active it"
 msgstr "激活它"
 
 #: fnprofile/templates/fnprofile/fnuser/edit.html:4
-#: fnprofile/templates/fnprofile/fnuser/edit.html:7
 msgid "Update Profile"
 msgstr "更新信息"
 
@@ -3099,15 +3092,15 @@ msgstr ""
 "　　您好， %(USER_FULL_NAME)s!\n"
 "  "
 
-#: fnprofile/templates/fnprofile/includes/_navigation.html:5
+#: fnprofile/templates/fnprofile/includes/_navigation.html:6
 msgid "Basic Information"
 msgstr "基础信息"
 
-#: fnprofile/templates/fnprofile/includes/_navigation.html:10
+#: fnprofile/templates/fnprofile/includes/_navigation.html:11
 msgid "Edit Emails"
 msgstr "编辑邮件地址"
 
-#: fnprofile/templates/fnprofile/includes/_navigation.html:14
+#: fnprofile/templates/fnprofile/includes/_navigation.html:15
 msgid "Reset Password"
 msgstr "重置密码"
 
@@ -3168,85 +3161,85 @@ msgstr "两次密码不匹配。"
 msgid "Your information has been updated successfully!"
 msgstr "您的信息已更新！"
 
-#: fnprofile/views.py:369
+#: fnprofile/views.py:370
 msgid "Email added successfully! Verification email sent."
 msgstr "邮件地址添加成功！验证邮件已发送。"
 
-#: fnprofile/views.py:381
+#: fnprofile/views.py:382
 msgid "Email added, but verification email failed to send."
 msgstr "邮件地址已被添加，但是验证邮件发送失败。"
 
-#: fnprofile/views.py:388
+#: fnprofile/views.py:389
 msgid "Failed to add email. Please try again."
 msgstr "无法添加！请重试。"
 
-#: fnprofile/views.py:419
+#: fnprofile/views.py:420
 msgid "Email Details"
 msgstr "电子邮件详细"
 
-#: fnprofile/views.py:435
+#: fnprofile/views.py:436
 msgid ""
 "A verification email has been sent to your email address. Please follow the "
 "instructions in the email to complete the verification process."
 msgstr "已向您的电子邮件地址发送一封验证邮件，请按照邮件内的要求完成账号验证。"
 
-#: fnprofile/views.py:439
+#: fnprofile/views.py:440
 #, python-brace-format
 msgid ""
 "The verification email failed to be sent. Please wait for {time_interval} "
 "seconds and try again!"
 msgstr "无法发送验证邮件，请稍等 {time_interval} 秒 后重试！"
 
-#: fnprofile/views.py:447 fnprofile/views.py:521
+#: fnprofile/views.py:448 fnprofile/views.py:522
 msgid "An unknown error has occurred!"
 msgstr "发生了一个错误！"
 
-#: fnprofile/views.py:476
+#: fnprofile/views.py:477
 msgid "Email verified successfully!"
 msgstr "邮件地址验证成功！"
 
-#: fnprofile/views.py:487
+#: fnprofile/views.py:488
 msgid "Token verification failed! Please try again later!"
 msgstr "令牌验证失败！请稍后再试！"
 
-#: fnprofile/views.py:495
+#: fnprofile/views.py:496
 msgid "Please check if your email address is correct!"
 msgstr "请检查您的邮箱地址是否正确！"
 
-#: fnprofile/views.py:542
+#: fnprofile/views.py:543
 msgid "Please log in to change your information."
 msgstr "请登录以更改您的信息。"
 
-#: fnprofile/views.py:546
+#: fnprofile/views.py:547
 msgid "An error occurred while saving the form!"
 msgstr "保存表单时出现错误！"
 
-#: fnprofile/views.py:548
+#: fnprofile/views.py:549
 msgid "an unknown error has occurred!"
 msgstr "发生了一个未知错误！"
 
-#: fnprofile/views.py:556
+#: fnprofile/views.py:557
 msgid "You only have one primary email, so you cannot cancel this option."
 msgstr "您不能取消该项，因为您只有一个主邮箱地址。"
 
-#: fnprofile/views.py:569
+#: fnprofile/views.py:570
 msgid "Email set as primary"
 msgstr "设电子邮件地址为主邮件地址"
 
-#: fnprofile/views.py:571
+#: fnprofile/views.py:572
 msgid "Email settings updated"
 msgstr "邮件设置已更新"
 
-#: fnprofile/views.py:601
+#: fnprofile/views.py:602
 msgid "Cannot delete primary email"
 msgstr "无法删除主邮件地址"
 
-#: fnprofile/views.py:608
+#: fnprofile/views.py:609
 #, python-brace-format
 msgid "Email ({email_address}) deleted"
 msgstr "邮箱地址 （{email_address}） 已被删除"
 
-#: fnprofile/views.py:615
+#: fnprofile/views.py:616
 msgid "Failed to delete email."
 msgstr "无法删除电子邮件地址"
 
@@ -3552,9 +3545,15 @@ msgstr "隐藏信息。"
 msgid "Search..."
 msgstr "搜索......"
 
-#: templates/includes/_list_table.html:44
+#: templates/includes/_list_table.html:45
 msgid "No data found."
 msgstr "空空如也。"
+
+#~ msgid "username"
+#~ msgstr "用户名"
+
+#~ msgid "email address"
+#~ msgstr "电子邮件地址"
 
 #~ msgid "Address"
 #~ msgstr "地址"

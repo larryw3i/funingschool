@@ -37,7 +37,7 @@ from .forms import (
     FnemailEditForm,
     FnuserLoginForm,
     FnuserSetPasswordForm,
-    FnuserSignUpForm,
+    FnuserSignupForm,
     FnuserUpdateForm,
 )
 from .models import Fnemail, Fnuser, resend_verification_email_timedelta
@@ -60,7 +60,7 @@ def new_fnprofile(request):
 
     form = None
     if request.method == "POST":
-        form = FnuserSignUpForm(request.POST, request.FILES, request=request)
+        form = FnuserSignupForm(request.POST, request.FILES, request=request)
         if form.is_valid():
             with transaction.atomic():
                 user = form.save()
@@ -90,7 +90,7 @@ def new_fnprofile(request):
                     login(request, user)
                     return redirect("fnhome:home")
     else:
-        form = FnuserSignUpForm(request=request)
+        form = FnuserSignupForm(request=request)
 
     return render(request, "fnprofile/fnuser/new.html", {"form": form})
 

@@ -34,7 +34,7 @@ from django.utils.encoding import escape_uri_path
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 from django.views.generic import CreateView, DeleteView, DetailView, UpdateView
-from fnschool.local import get_local
+from fnschool.l10nutils import get_locale
 from openpyxl import Workbook, load_workbook
 from openpyxl.comments import Comment
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -139,8 +139,8 @@ class MealTypeWorkbook:
         self.meal_type = meal_type
         self.categories = categories
 
-        self.local = get_local(request=self.request)
-        self.is_zh_CN = self.local.is_zh_CN
+        self.locale = get_locale(request=self.request)
+        self.is_zh_CN = self.locale.is_zh_CN
 
         self._is_school = None
 
@@ -264,7 +264,7 @@ class MealTypeWorkbook:
             _(
                 "Total Price Text: {total_price_text}        {total_price}"
             ).format(
-                total_price_text=self.local.get_monetary_amount(
+                total_price_text=self.locale.get_monetary_amount(
                     summary_total_price
                 ),
                 total_price=summary_total_price.normalize(),
@@ -453,7 +453,7 @@ class MealTypeWorkbook:
             _(
                 "Total Price Text: {total_price_text}        {total_price}"
             ).format(
-                total_price_text=self.local.get_monetary_amount(
+                total_price_text=self.locale.get_monetary_amount(
                     summary_total_price
                 ),
                 total_price=summary_total_price.normalize(),
@@ -617,7 +617,7 @@ class MealTypeWorkbook:
             _(
                 "Total Price Text: {total_price_text}        {total_price}"
             ).format(
-                total_price_text=self.local.get_monetary_amount(
+                total_price_text=self.locale.get_monetary_amount(
                     summary_total_price
                 ),
                 total_price=summary_total_price.normalize(),

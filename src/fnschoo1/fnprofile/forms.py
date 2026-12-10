@@ -26,7 +26,7 @@ from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import CreateView
-from fnschool.local import get_local
+from fnschool.l10nutils import get_locale
 
 from .fntoken import account_activation_token
 from .models import Fnemail, Fnuser, max_email_count, max_username_length
@@ -135,7 +135,7 @@ class FnuserLoginForm(AuthenticationForm):
         return cleaned_data
 
 
-class FnuserSignUpForm(UserCreationForm):
+class FnuserSignupForm(UserCreationForm):
 
     email = forms.EmailField(
         label=_("Email"),
@@ -315,7 +315,7 @@ class FnuserUpdateForm(ModelForm):
 
     def __init__(self, *args, **kwargs):
         self.request = kwargs.pop("request")
-        self.local = get_local(request=self.request)
+        self.locale = get_locale(request=self.request)
 
         super().__init__(*args, **kwargs)
         self.fields["username"] = forms.CharField(
@@ -348,7 +348,7 @@ class FnuserUpdateForm(ModelForm):
             "username",
             *(
                 ("last_name", "first_name")
-                if self.local.is_zh_CN
+                if self.locale.is_zh_CN
                 else ("first_name", "last_name")
             ),
             "phone",
@@ -365,7 +365,7 @@ class FnuserUpdateForm(ModelForm):
             "household_province",
             "nationality",
         ]
-        if self.local.is_zh_CN:
+        if self.locale.is_zh_CN:
             household_address_field_names = household_address_field_names[::-1]
         household_address_field_names.append("household_note")
 

@@ -36,7 +36,7 @@ from django.views.generic import CreateView
 from fnschool import *
 from fnschool import _
 from fnschool.cookieutils import get_ordering_from_cookie
-from fnschool.local import get_local
+from fnschool.l10nutils import get_locale
 
 default_timedelta = timedelta(minutes=5)
 resend_verification_email_timedelta = 1 * default_timedelta
@@ -67,7 +67,7 @@ def get_uuid_hex():
     )
 
 
-class Fnuser(AbstractUser, PermissionsMixin):
+class Fnuser(AbstractUser):
 
     groups = models.ManyToManyField(
         "auth.Group",
@@ -88,7 +88,7 @@ class Fnuser(AbstractUser, PermissionsMixin):
     )
 
     username = models.CharField(
-        _("username"),
+        _("User Name"),
         max_length=max_username_length,
         unique=True,
         help_text=_(
@@ -100,7 +100,7 @@ class Fnuser(AbstractUser, PermissionsMixin):
         },
     )
     email = models.EmailField(
-        _("email address"),
+        _("Email Address"),
         blank=True,
         null=True,
         unique=True,
@@ -227,7 +227,7 @@ class Fnuser(AbstractUser, PermissionsMixin):
             full_name = self.username
             return full_name
         if request:
-            local = get_local(request=request)
+            local = get_locale(request=request)
             full_name = (
                 "{0}{1}".format(self.last_name, self.first_name)
                 if local.is_zh_CN

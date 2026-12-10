@@ -44,7 +44,7 @@ from fnschool.cookieutils import (
     get_search_params_from_cookie,
 )
 from fnschool.dateutils import parse_date
-from fnschool.local import get_local
+from fnschool.l10nutils import get_locale
 from fnschool.modelutils import get_model_fields
 from fnschool.queryutils import QParser
 from fnschool.views import (

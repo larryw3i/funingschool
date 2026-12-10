@@ -44,7 +44,7 @@ from fnschool.cookieutils import (
     get_search_params_from_cookie,
 )
 from fnschool.dateutils import parse_date
-from fnschool.local import get_local
+from fnschool.l10nutils import get_locale
 from fnschool.modelutils import get_model_fields
 from fnschool.views import (
     FNCreateView,
@@ -983,7 +983,7 @@ def get_template_workbook_of_purchased_ingredients(request):
     global storage_date_header, ingredient_name_header, meal_type_header
     global quantity_header, quantity_unit_name_header, total_price_header
     global is_ignorable_header
-    local = get_local(request=request)
+    local = get_locale(request=request)
     headers = [
         storage_date_header,
         ingredient_name_header,

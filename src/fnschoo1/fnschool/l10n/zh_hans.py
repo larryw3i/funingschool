@@ -11,7 +11,7 @@ from pathlib import Path
 
 from django.utils import translation
 from django.utils.module_loading import import_string
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 from fnschool.local.base import LocalHelper
 
 
@@ -135,7 +135,7 @@ class ZhHansLocalHelper(LocalHelper):
         return output
 
 
-def get_local(*args, **kwargs):
+def get_locale(*args, **kwargs):
     local = ZhHansLocalHelper(*args, **kwargs)
     return local
 
