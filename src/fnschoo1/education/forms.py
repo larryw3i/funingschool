@@ -342,8 +342,8 @@ class SchoolUpdateForm(forms.ModelForm):
         for field_name in ["established_date", "abolished_date"]:
             widgets.update(
                 {
-                    field_name: forms.DateTimeInput(
-                        attrs={"type": "datetime-local"},
+                    field_name: forms.DateInput(
+                        attrs={"type": "date"},
                         format="%Y-%m-%dT%H:%M",
                     )
                 }

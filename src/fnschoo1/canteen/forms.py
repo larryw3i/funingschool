@@ -36,12 +36,10 @@ class IngredientForm(forms.ModelForm):
         current_year = date.today().year
         year_range = list(range(current_year - 100, current_year + 1))
         widgets = {
-            "storage_date": forms.SelectDateWidget(
-                years=year_range,
-                attrs={
-                    "style": "width: 33.33%; display: inline-block;",
-                },
-            ),
+            "storage_date": forms.DateInput(
+                attrs={"type": "date"},
+                format="%Y-%m-%d",
+            )
         }
 
     def clean_storage_date(self):

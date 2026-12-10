@@ -35,10 +35,10 @@ from .forms import (
     FnemailAddForm,
     FnemailDeleteForm,
     FnemailEditForm,
-    FnuserEditForm,
     FnuserLoginForm,
     FnuserSetPasswordForm,
     FnuserSignUpForm,
+    FnuserUpdateForm,
 )
 from .models import Fnemail, Fnuser, resend_verification_email_timedelta
 
@@ -288,7 +288,7 @@ def edit_fnprofile(request):
         return HttpResponse("Not Found", status=404)
 
     if request.method == "POST":
-        form = FnuserEditForm(
+        form = FnuserUpdateForm(
             request.POST, request.FILES, instance=request.user, request=request
         )
 
@@ -323,7 +323,8 @@ def edit_fnprofile(request):
             )
             return redirect("fnprofile:edit_profile")
     else:
-        form = FnuserEditForm(instance=request.user, request=request)
+        form = FnuserUpdateForm(instance=request.user, request=request)
+    print(form)
     return render(request, "fnprofile/fnuser/edit.html", {"form": form})
 
 

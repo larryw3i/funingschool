@@ -1,14 +1,16 @@
 from urllib.parse import urlencode
 
 from django import template
+from django.contrib.auth import get_user_model
 from django.utils.translation import gettext as _
+
+User = get_user_model()
 
 register = template.Library()
 
 
 @register.simple_tag(takes_context=True)
 def auto_format(context, instance, field_name):
-    """Format a single field value based on its type."""
     value = getattr(instance, field_name, None)
     if value is None or value == "":
         return ""
@@ -16,11 +18,14 @@ def auto_format(context, instance, field_name):
     field = instance._meta.get_field(field_name)
     field_type = field.get_internal_type()
 
+    request = context.get("request")
+    lang_code = getattr(request, "LANGUAGE_CODE", "en-us")
+
     if field_type == "JSONField" and field_name.endswith("_i18n"):
+        if not value:
+            return ""
         if not isinstance(value, dict):
             return str(value)
-        request = context.get("request")
-        lang_code = getattr(request, "LANGUAGE_CODE", "en-us")
         value = value.get(lang_code, value)
         return value
 
@@ -30,6 +35,21 @@ def auto_format(context, instance, field_name):
         return value.strftime("%Y/%m/%d %H:%M")
     if field_type == "BooleanField":
         return _("Yes") if value else _("No")
+
+    if field.is_relation and field.related_model is User:
+        _user = value
+        first_name, last_name = _user.first_name, _user.last_name
+        print(lang_code)
+        if first_name or last_name:
+            value = (
+                (last_name + " " + first_name)
+                if lang_code in ["zh-cn", "zh-hans", "zh-sg"]
+                else (first_name + " " + last_name)
+            )
+        else:
+            value = _user.username
+        return value
+
     if field_type in ("ForeignKey", "OneToOneField"):
         return str(value)
     if field_type in ("ImageField", "FileField"):

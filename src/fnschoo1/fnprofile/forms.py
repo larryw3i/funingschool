@@ -311,11 +311,12 @@ class FnuserSignUpForm(UserCreationForm):
         return user
 
 
-class FnuserEditForm(ModelForm):
+class FnuserUpdateForm(ModelForm):
 
     def __init__(self, *args, **kwargs):
         self.request = kwargs.pop("request")
         self.local = get_local(request=self.request)
+
         super().__init__(*args, **kwargs)
         self.fields["username"] = forms.CharField(
             max_length=128,
@@ -353,7 +354,6 @@ class FnuserEditForm(ModelForm):
             "phone",
             "date_of_birth",
             "gender",
-            "address",
             "bio",
         ]
 
