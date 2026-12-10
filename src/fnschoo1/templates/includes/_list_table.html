@@ -3,7 +3,10 @@
 {% load fnschool_tags %}
 {% load crispy_forms_tags %}
 
-{% include 'includes/_list_search.html' %}
+
+{% if object_list %}
+  {% include 'includes/_list_search.html' %}
+{% endif %}
 <div class='table-wrapper table-container'>
   <table class="table table-striped">
     <thead>

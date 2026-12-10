@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 21:52+0800\n"
+"POT-Creation-Date: 2026-12-09 19:35+0800\n"
 "PO-Revision-Date: 2026-05-31 20:53+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -51,12 +51,12 @@ msgstr ""
 #: canteen/templates/canteen/ingredient/list.html:190
 #: canteen/templates/canteen/ingredient/list.html:195
 #: canteen/templates/canteen/meal_type/list.html:50 fnprofile/models.py:51
-#: fnschool/templatetags/fnschool_tags.py:24
+#: fnschool/templatetags/fnschool_tags.py:32
 msgid "Yes"
 msgstr ""
 
 #: canteen/models.py:17 canteen/templates/canteen/category/delete.html:33
-#: fnprofile/models.py:52 fnschool/templatetags/fnschool_tags.py:24
+#: fnprofile/models.py:52 fnschool/templatetags/fnschool_tags.py:32
 msgid "No"
 msgstr ""
 
@@ -72,7 +72,7 @@ msgstr ""
 msgid "Manager information"
 msgstr ""
 
-#: canteen/models.py:43 fnprofile/models.py:226
+#: canteen/models.py:43 fnprofile/models.py:222
 #, python-brace-format
 msgid "{0}'s information"
 msgstr ""
@@ -140,7 +140,7 @@ msgstr ""
 msgid "Category Priority"
 msgstr ""
 
-#: canteen/models.py:142 fnprofile/models.py:421
+#: canteen/models.py:142 fnprofile/models.py:417
 msgid "User"
 msgstr ""
 
@@ -233,22 +233,18 @@ msgstr ""
 
 #: canteen/templates/canteen/canteen_manager_profile/edit.html:4
 #: canteen/templates/canteen/category/list.html:4
-#: education/templates/education/course/edit.html:4
 msgid "Category list"
 msgstr ""
 
 #: canteen/templates/canteen/canteen_manager_profile/edit.html:10
-#: education/templates/education/course/edit.html:10
 msgid "Create Canteen Manager Profile"
 msgstr ""
 
 #: canteen/templates/canteen/canteen_manager_profile/edit.html:12
-#: education/templates/education/course/edit.html:12
 msgid "Edit Canteen Manager Profile"
 msgstr ""
 
 #: canteen/templates/canteen/canteen_manager_profile/edit.html:28
-#: education/templates/education/course/edit.html:28
 #: education/templates/education/student_profile/edit.html:31
 #: education/templates/education/teacher_leave/edit.html:12
 #: education/templates/education/teacher_profile/edit.html:23
@@ -256,7 +252,6 @@ msgid "Submit"
 msgstr ""
 
 #: canteen/templates/canteen/canteen_manager_profile/edit.html:30
-#: education/templates/education/course/edit.html:30
 #: education/templates/education/student_profile/edit.html:33
 #: education/templates/education/teacher_profile/edit.html:25
 msgid "Save Changes"
@@ -273,7 +268,7 @@ msgstr ""
 #: canteen/templates/canteen/meal_type/create.html:15
 #: canteen/templates/canteen/meal_type/delete.html:47
 #: canteen/templates/canteen/meal_type/update.html:21
-#: education/templates/education/course/edit.html:34
+#: education/templates/education/course/edit.html:13
 #: education/templates/education/school/edit.html:13
 #: education/templates/education/student_profile/edit.html:37
 #: education/templates/education/teacher_leave/edit.html:14
@@ -299,6 +294,7 @@ msgstr ""
 #: canteen/templates/canteen/ingredient/update.html:19
 #: canteen/templates/canteen/meal_type/create.html:13
 #: canteen/templates/canteen/meal_type/update.html:19
+#: education/templates/education/course/edit.html:12
 #: education/templates/education/school/edit.html:12
 #: fnprofile/templates/fnprofile/fnemail/new.html:13
 msgid "Save"
@@ -328,7 +324,7 @@ msgstr ""
 #: canteen/templates/canteen/category/delete.html:20
 #: canteen/templates/canteen/category/list.html:28
 #: canteen/templates/canteen/meal_type/delete.html:25
-#: canteen/templates/canteen/meal_type/list.html:28 fnprofile/models.py:473
+#: canteen/templates/canteen/meal_type/list.html:28 fnprofile/models.py:469
 msgid "Created at"
 msgstr ""
 
@@ -380,7 +376,7 @@ msgstr ""
 #: canteen/templates/canteen/ingredient/list.cp.html:202
 #: canteen/templates/canteen/ingredient/list.html:202
 #: canteen/templates/canteen/meal_type/list.html:56
-#: templates/includes/_list_table.html:36
+#: templates/includes/_list_table.html:38
 msgid "Edit"
 msgstr ""
 
@@ -1449,534 +1445,641 @@ msgstr ""
 msgid "Daybook"
 msgstr ""
 
-#: education/forms.py:238
+#: education/forms.py:302
 msgid "An activation remark is required when deactivating a school."
 msgstr ""
 
-#: education/forms.py:290
+#: education/forms.py:340
 msgid "Schools with a superior organization must be inactive."
 msgstr ""
 
 #: education/models.py:26
-msgid "Student ID"
+msgid "Student Name"
 msgstr ""
 
-#: education/models.py:29
-msgid "Unique student identification number"
-msgstr ""
-
-#: education/models.py:32 education/models.py:205
-msgid "Grade"
+#: education/models.py:30
+msgid "Student's Name"
 msgstr ""
 
 #: education/models.py:34
-msgid "Grade level, e.g. 2024"
+msgid "Name"
 msgstr ""
 
-#: education/models.py:37
-msgid "Class"
+#: education/models.py:38
+msgid "Student's name."
 msgstr ""
 
-#: education/models.py:39
-msgid "Class name, e.g. Class 3"
-msgstr ""
-
-#: education/models.py:43
-msgid "Enrollment Date"
+#: education/models.py:42
+msgid "Alias"
 msgstr ""
 
 #: education/models.py:46
-msgid "Date of enrollment"
+msgid "Student's alias."
 msgstr ""
 
-#: education/models.py:50 education/models.py:179 education/models.py:308
-#: education/models.py:369 education/models.py:542
-msgid "Created At"
+#: education/models.py:50
+msgid "Student ID"
 msgstr ""
 
-#: education/models.py:54 education/models.py:183 education/models.py:312
-#: education/models.py:373 education/models.py:546
-msgid "Updated At"
+#: education/models.py:53
+msgid "Unique student identification number"
 msgstr ""
 
-#: education/models.py:60
-msgid "Student"
+#: education/models.py:56 education/models.py:340
+msgid "Grade"
+msgstr ""
+
+#: education/models.py:58
+msgid "Grade level, e.g. 2024"
 msgstr ""
 
 #: education/models.py:61
+msgid "Class"
+msgstr ""
+
+#: education/models.py:63
+msgid "Class name, e.g. Class 3"
+msgstr ""
+
+#: education/models.py:67
+msgid "Enrollment Date"
+msgstr ""
+
+#: education/models.py:70
+msgid "Date of enrollment"
+msgstr ""
+
+#: education/models.py:73 education/models.py:262 fnprofile/models.py:142
+msgid "Nationality"
+msgstr ""
+
+#: education/models.py:77 education/models.py:266 fnprofile/models.py:146
+msgid "Nationality of the user"
+msgstr ""
+
+#: education/models.py:81 education/models.py:270 fnprofile/models.py:150
+msgid "Household Province"
+msgstr ""
+
+#: education/models.py:85 education/models.py:274 fnprofile/models.py:154
+msgid "Household registration province"
+msgstr ""
+
+#: education/models.py:88 education/models.py:277 fnprofile/models.py:157
+msgid "Household State / Prefecture"
+msgstr ""
+
+#: education/models.py:92 education/models.py:281 fnprofile/models.py:161
+msgid "Household registration state or prefecture"
+msgstr ""
+
+#: education/models.py:95 education/models.py:284 fnprofile/models.py:164
+msgid "Household County / City"
+msgstr ""
+
+#: education/models.py:99 education/models.py:288 fnprofile/models.py:168
+msgid "Household registration county or city"
+msgstr ""
+
+#: education/models.py:102 education/models.py:291 fnprofile/models.py:171
+msgid "Household Township"
+msgstr ""
+
+#: education/models.py:106 education/models.py:295 fnprofile/models.py:175
+msgid "Household registration township"
+msgstr ""
+
+#: education/models.py:109 education/models.py:298 fnprofile/models.py:178
+msgid "Household Village Group"
+msgstr ""
+
+#: education/models.py:113 education/models.py:302 fnprofile/models.py:182
+msgid "Household registration village group"
+msgstr ""
+
+#: education/models.py:117 education/models.py:306 fnprofile/models.py:186
+msgid "Household Note"
+msgstr ""
+
+#: education/models.py:121 education/models.py:310 fnprofile/models.py:190
+msgid "Household registration note"
+msgstr ""
+
+#: education/models.py:125 education/models.py:314 education/models.py:450
+#: education/models.py:511 education/models.py:692
+msgid "Created At"
+msgstr ""
+
+#: education/models.py:129 education/models.py:318 education/models.py:454
+#: education/models.py:515 education/models.py:696
+msgid "Updated At"
+msgstr ""
+
+#: education/models.py:135
+msgid "Student"
+msgstr ""
+
+#: education/models.py:136
 #: education/templates/education/includes/_navigation.html:14
 msgid "Students"
 msgstr ""
 
-#: education/models.py:76
-msgid "Name"
-msgstr ""
-
-#: education/models.py:80
-msgid "Teacher's name."
-msgstr ""
-
-#: education/models.py:84
-msgid "Alias"
-msgstr ""
-
-#: education/models.py:88
-msgid "Teacher's alias."
-msgstr ""
-
-#: education/models.py:94
-msgid "Affiliated School"
-msgstr ""
-
-#: education/models.py:98
-msgid "The school this teacher belongs to"
-msgstr ""
-
-#: education/models.py:101
-msgid "Teacher Certificate Number"
-msgstr ""
-
-#: education/models.py:105
-msgid "Teacher qualification certificate number"
-msgstr ""
-
-#: education/models.py:108
-msgid "Teacher Certificate Image"
-msgstr ""
-
-#: education/models.py:112
-msgid "Upload teacher qualification certificate image"
-msgstr ""
-
-#: education/models.py:115
-msgid "Graduation Date"
-msgstr ""
-
-#: education/models.py:118
-msgid "Date of graduation"
-msgstr ""
-
-#: education/models.py:121
-msgid "Graduated From"
-msgstr ""
-
-#: education/models.py:125
-msgid "University or college graduated from"
-msgstr ""
-
-#: education/models.py:128
-msgid "Degree Certificate Number"
-msgstr ""
-
-#: education/models.py:133
-msgid "Degree certificate serial number"
-msgstr ""
-
-#: education/models.py:136
-msgid "Degree Certificate Image"
-msgstr ""
-
-#: education/models.py:140
-msgid "Upload degree certificate image"
-msgstr ""
-
-#: education/models.py:143
-msgid "Graduation Certificate Number"
-msgstr ""
-
-#: education/models.py:148
-msgid "Graduation certificate serial number"
-msgstr ""
-
 #: education/models.py:151
-msgid "Graduation Certificate Image"
+msgid "Teacher Name"
 msgstr ""
 
 #: education/models.py:155
+msgid "Teacher's Name"
+msgstr ""
+
+#: education/models.py:159
+msgid "I18n Teacher Name"
+msgstr ""
+
+#: education/models.py:163
+msgid "Teacher's name (i18n) ."
+msgstr ""
+
+#: education/models.py:167
+msgid "I18n Alias"
+msgstr ""
+
+#: education/models.py:171
+msgid "Teacher's alias. (i18n) ."
+msgstr ""
+
+#: education/models.py:177
+msgid "Affiliated School"
+msgstr ""
+
+#: education/models.py:181
+msgid "The school this teacher belongs to"
+msgstr ""
+
+#: education/models.py:184
+msgid "Teacher Certificate Number"
+msgstr ""
+
+#: education/models.py:188
+msgid "Teacher qualification certificate number"
+msgstr ""
+
+#: education/models.py:191
+msgid "Teacher Certificate Image"
+msgstr ""
+
+#: education/models.py:195
+msgid "Upload teacher qualification certificate image"
+msgstr ""
+
+#: education/models.py:198
+msgid "Graduation Date"
+msgstr ""
+
+#: education/models.py:201
+msgid "Date of graduation"
+msgstr ""
+
+#: education/models.py:204
+msgid "Graduated From"
+msgstr ""
+
+#: education/models.py:208
+msgid "University or college graduated from"
+msgstr ""
+
+#: education/models.py:211
+msgid "Degree Certificate Number"
+msgstr ""
+
+#: education/models.py:216
+msgid "Degree certificate serial number"
+msgstr ""
+
+#: education/models.py:219
+msgid "Degree Certificate Image"
+msgstr ""
+
+#: education/models.py:223
+msgid "Upload degree certificate image"
+msgstr ""
+
+#: education/models.py:226
+msgid "Graduation Certificate Number"
+msgstr ""
+
+#: education/models.py:231
+msgid "Graduation certificate serial number"
+msgstr ""
+
+#: education/models.py:234
+msgid "Graduation Certificate Image"
+msgstr ""
+
+#: education/models.py:238
 msgid "Upload graduation certificate image"
 msgstr ""
 
-#: education/models.py:158
+#: education/models.py:241
 msgid "Major Category"
 msgstr ""
 
-#: education/models.py:162
+#: education/models.py:245
 msgid "Broad major category, e.g. Science, Engineering"
 msgstr ""
 
-#: education/models.py:165
+#: education/models.py:248
 msgid "Major Subcategory"
 msgstr ""
 
-#: education/models.py:169
+#: education/models.py:252
 msgid "Specific major, e.g. Computer Science"
 msgstr ""
 
-#: education/models.py:172
+#: education/models.py:255
 msgid "Employment Date"
 msgstr ""
 
-#: education/models.py:175
+#: education/models.py:258
 msgid "Date when the teacher was employed"
 msgstr ""
 
-#: education/models.py:189 education/models.py:200 education/models.py:268
-#: education/models.py:329
+#: education/models.py:324 education/models.py:335 education/models.py:410
+#: education/models.py:471
 msgid "Teacher"
 msgstr ""
 
-#: education/models.py:190
+#: education/models.py:325
 #: education/templates/education/includes/_navigation.html:10
 msgid "Teachers"
 msgstr ""
 
-#: education/models.py:202
+#: education/models.py:337
 msgid "Teacher who teaches this course"
 msgstr ""
 
-#: education/models.py:207
+#: education/models.py:342
 msgid "Target grade level, e.g. 2024"
 msgstr ""
 
-#: education/models.py:210
+#: education/models.py:345
 msgid "Subject"
 msgstr ""
 
-#: education/models.py:212
+#: education/models.py:347
 msgid "Subject name, e.g. Mathematics, Chinese"
 msgstr ""
 
-#: education/models.py:215
+#: education/models.py:350
+msgid "Semester"
+msgstr ""
+
+#: education/models.py:354
+msgid "Semester, e.g. 2024-2025-1 or 2024 Fall"
+msgstr ""
+
+#: education/models.py:357
 msgid "Topic"
 msgstr ""
 
-#: education/models.py:217
+#: education/models.py:359
 msgid "Lesson topic or title"
 msgstr ""
 
-#: education/models.py:220
+#: education/models.py:362
 msgid "Lesson Plan File"
 msgstr ""
 
-#: education/models.py:224
+#: education/models.py:366
 msgid "Upload lesson plan file (PDF, Word, etc.)"
 msgstr ""
 
-#: education/models.py:227
+#: education/models.py:369
 msgid "Presentation File"
 msgstr ""
 
-#: education/models.py:231
+#: education/models.py:373
 msgid "Upload presentation file (PPT, PDF, etc.)"
 msgstr ""
 
-#: education/models.py:234
+#: education/models.py:376
 msgid "Teaching Material File"
 msgstr ""
 
-#: education/models.py:238
+#: education/models.py:380
 msgid "Upload other teaching materials"
 msgstr ""
 
-#: education/models.py:242 fnprofile/models.py:214
+#: education/models.py:384 fnprofile/models.py:210
 msgid "Time of creating."
 msgstr ""
 
-#: education/models.py:246 fnprofile/models.py:218
+#: education/models.py:388 fnprofile/models.py:214
 msgid "Time of updating."
 msgstr ""
 
-#: education/models.py:250
+#: education/models.py:392
 msgid "Course"
 msgstr ""
 
-#: education/models.py:251
+#: education/models.py:393
 #: education/templates/education/includes/_navigation.html:22
 msgid "Courses"
 msgstr ""
 
-#: education/models.py:260
+#: education/models.py:402
 msgid "Pending"
 msgstr ""
 
-#: education/models.py:261
+#: education/models.py:403
 msgid "Approved"
 msgstr ""
 
-#: education/models.py:262
+#: education/models.py:404
 msgid "Rejected"
 msgstr ""
 
-#: education/models.py:270
+#: education/models.py:412
 msgid "Teacher requesting leave"
 msgstr ""
 
-#: education/models.py:273 education/models.py:341
+#: education/models.py:415 education/models.py:483
 msgid "Start Time"
 msgstr ""
 
-#: education/models.py:274
+#: education/models.py:416
 msgid "Leave start date and time"
 msgstr ""
 
-#: education/models.py:277 education/models.py:345
+#: education/models.py:419 education/models.py:487
 msgid "End Time"
 msgstr ""
 
-#: education/models.py:278
+#: education/models.py:420
 msgid "Leave end date and time"
 msgstr ""
 
-#: education/models.py:281
+#: education/models.py:423
 msgid "Reason"
 msgstr ""
 
-#: education/models.py:282
+#: education/models.py:424
 msgid "Reason for leave"
 msgstr ""
 
-#: education/models.py:287
+#: education/models.py:429
 msgid "Approver"
 msgstr ""
 
-#: education/models.py:291
+#: education/models.py:433
 msgid "Teacher who approves this leave"
 msgstr ""
 
-#: education/models.py:294
+#: education/models.py:436
 msgid "Status"
 msgstr ""
 
-#: education/models.py:298
+#: education/models.py:440
 msgid "Leave approval status"
 msgstr ""
 
-#: education/models.py:301 education/models.py:363
+#: education/models.py:443 education/models.py:505
 msgid "Remark"
 msgstr ""
 
-#: education/models.py:304 education/models.py:366
+#: education/models.py:446 education/models.py:508
 msgid "Additional remarks or notes"
 msgstr ""
 
-#: education/models.py:317
+#: education/models.py:459
 msgid "Teacher's Leave"
 msgstr ""
 
-#: education/models.py:318
+#: education/models.py:460
 #: education/templates/education/includes/_navigation.html:18
 msgid "Teachers' Leaves"
 msgstr ""
 
-#: education/models.py:331
+#: education/models.py:473
 msgid "Teacher participating in training"
 msgstr ""
 
-#: education/models.py:334
+#: education/models.py:476
 msgid "Training Notice File"
 msgstr ""
 
-#: education/models.py:338
+#: education/models.py:480
 msgid "Upload training notice file (PDF, Word, etc.)"
 msgstr ""
 
-#: education/models.py:342
+#: education/models.py:484
 msgid "Training start date and time"
 msgstr ""
 
-#: education/models.py:346
+#: education/models.py:488
 msgid "Training end date and time"
 msgstr ""
 
-#: education/models.py:349
+#: education/models.py:491
 msgid "Training Image"
 msgstr ""
 
-#: education/models.py:353
+#: education/models.py:495
 msgid "Upload training participation photo"
 msgstr ""
 
-#: education/models.py:356
+#: education/models.py:498
 msgid "Training Hours"
 msgstr ""
 
-#: education/models.py:360
+#: education/models.py:502
 msgid "Total training hours"
 msgstr ""
 
-#: education/models.py:378
+#: education/models.py:520
 msgid "Teacher Training"
 msgstr ""
 
-#: education/models.py:379
+#: education/models.py:521
 msgid "Teacher Trainings"
 msgstr ""
 
-#: education/models.py:388
+#: education/models.py:530
 msgid "School Name"
 msgstr ""
 
-#: education/models.py:390
+#: education/models.py:532
 msgid "School name"
 msgstr ""
 
-#: education/models.py:396
+#: education/models.py:538
 msgid "Creator"
 msgstr ""
 
-#: education/models.py:398
+#: education/models.py:540
 msgid "Teacher who created this school record"
 msgstr ""
 
-#: education/models.py:404
+#: education/models.py:544
+msgid "Public Name"
+msgstr ""
+
+#: education/models.py:548
+msgid "School Public Name."
+msgstr ""
+
+#: education/models.py:554
 msgid "Principal"
 msgstr ""
 
-#: education/models.py:408
+#: education/models.py:558
 msgid "Headmaster / principal of the school"
 msgstr ""
 
-#: education/models.py:413
+#: education/models.py:563
 msgid "Party Secretary"
 msgstr ""
 
-#: education/models.py:417
+#: education/models.py:567
 msgid "Party secretary of the school"
 msgstr ""
 
-#: education/models.py:423
+#: education/models.py:573
 msgid "Vice Principal of Academics"
 msgstr ""
 
-#: education/models.py:428
+#: education/models.py:578
 msgid "In charge of curriculum, teaching research, teaching quality"
 msgstr ""
 
-#: education/models.py:434
+#: education/models.py:584
 msgid "Vice Principal of Student Affairs"
 msgstr ""
 
-#: education/models.py:439
+#: education/models.py:589
 msgid ""
 "In charge of student moral education, discipline, class advisor management"
 msgstr ""
 
-#: education/models.py:445
+#: education/models.py:595
 msgid "Vice Principal of Logistics"
 msgstr ""
 
-#: education/models.py:449
+#: education/models.py:599
 msgid "In charge of cafeteria, dormitory, security, maintenance"
 msgstr ""
 
-#: education/models.py:454
+#: education/models.py:604
 msgid "Vice Principal of Administration"
 msgstr ""
 
-#: education/models.py:458
+#: education/models.py:608
 msgid "In charge of HR, office, archives, attendance"
 msgstr ""
 
-#: education/models.py:463
+#: education/models.py:613
 msgid "Vice Principal of Research"
 msgstr ""
 
-#: education/models.py:467
+#: education/models.py:617
 msgid "In charge of research projects, teacher training"
 msgstr ""
 
-#: education/models.py:472
+#: education/models.py:622
 msgid "Director of Information Center"
 msgstr ""
 
-#: education/models.py:476
+#: education/models.py:626
 msgid "Director of the school's information center"
 msgstr ""
 
-#: education/models.py:479
+#: education/models.py:629
 msgid "Established Date"
 msgstr ""
 
-#: education/models.py:480
+#: education/models.py:630
 msgid "Date when the school was founded"
 msgstr ""
 
-#: education/models.py:483
+#: education/models.py:633
 msgid "Abolished Date"
 msgstr ""
 
-#: education/models.py:486
+#: education/models.py:636
 msgid "Date when the school was abolished, if applicable"
 msgstr ""
 
-#: education/models.py:489
+#: education/models.py:639
 msgid "Description"
 msgstr ""
 
-#: education/models.py:492
+#: education/models.py:642
 msgid "Brief introduction of the school"
 msgstr ""
 
-#: education/models.py:496
+#: education/models.py:646
 msgid "Emblem"
 msgstr ""
 
-#: education/models.py:500
+#: education/models.py:650
 msgid "School emblem or badge image"
 msgstr ""
 
-#: education/models.py:504
+#: education/models.py:654
 msgid "School Motto"
 msgstr ""
 
-#: education/models.py:508
+#: education/models.py:658
 msgid "School motto or teaching philosophy"
 msgstr ""
 
-#: education/models.py:511
+#: education/models.py:661
 msgid "Learning Motto"
 msgstr ""
 
-#: education/models.py:515
+#: education/models.py:665
 msgid "Learning motto or academic atmosphere"
 msgstr ""
 
-#: education/models.py:521
+#: education/models.py:671
 msgid "Superior Organization"
 msgstr ""
 
-#: education/models.py:525
+#: education/models.py:675
 msgid "Higher-level school or education department"
 msgstr ""
 
-#: education/models.py:529
+#: education/models.py:679
 msgid "Active"
 msgstr ""
 
-#: education/models.py:531
+#: education/models.py:681
 msgid "Whether this school is active"
 msgstr ""
 
-#: education/models.py:534
+#: education/models.py:684
 msgid "Activation Remark"
 msgstr ""
 
-#: education/models.py:538
+#: education/models.py:688
 msgid "Remark explaining why the school's active status was changed"
 msgstr ""
 
-#: education/models.py:552
+#: education/models.py:702
 msgid "School"
 msgstr ""
 
-#: education/models.py:553
+#: education/models.py:703
 #: education/templates/education/includes/_navigation.html:26
 msgid "Schools"
 msgstr ""
 
 #: education/templates/education/course/list.html:4
 #: education/templates/education/school/list.html:4
+#: education/templates/education/student_profile/list.html:4
 #: education/templates/education/teacher_leave/list.html:4
+#: education/templates/education/teacher_profile/list.html:4
+#: education/views.py:342
 msgid "Courses List"
 msgstr ""
 
@@ -1993,10 +2096,6 @@ msgstr ""
 msgid "Create Student Profile"
 msgstr ""
 
-#: education/templates/education/student_profile/list.html:4
-msgid "Students List"
-msgstr ""
-
 #: education/templates/education/teacher_profile/edit.html:5
 #: education/templates/education/teacher_profile/edit.html:7
 msgid "Edit Teacher Profile"
@@ -2006,40 +2105,52 @@ msgstr ""
 msgid "(Add School)"
 msgstr ""
 
-#: education/views.py:99
-msgid "Teacher profile saved successfully."
-msgstr ""
-
-#: education/views.py:145
+#: education/views.py:123
 msgid "Student profile saved successfully."
 msgstr ""
 
-#: education/views.py:185
+#: education/views.py:192
+msgid "Teacher profile saved successfully."
+msgstr ""
+
+#: education/views.py:233
 msgid "Teacher Leaves' List"
 msgstr ""
 
-#: education/views.py:204
+#: education/views.py:252
 msgid "Edit Teacher Leave"
 msgstr ""
 
-#: education/views.py:223
+#: education/views.py:271
 msgid "Request Leave"
 msgstr ""
 
-#: education/views.py:303
-msgid "Teachers List"
+#: education/views.py:300
+msgid "Add a Course"
 msgstr ""
 
-#: education/views.py:319
+#: education/views.py:316
+msgid "Edit Course"
+msgstr ""
+
+#: education/views.py:374
+msgid "Teachers' List"
+msgstr ""
+
+#: education/views.py:390
 msgid "Add a School"
 msgstr ""
 
-#: education/views.py:342
+#: education/views.py:413
 msgid "Schools' List"
 msgstr ""
 
-#: education/views.py:358
+#: education/views.py:429
 msgid "Edit School"
+msgstr ""
+
+#: education/views.py:458
+msgid "Students' List"
 msgstr ""
 
 #: fnhome/templates/fnhome/home.html:5
@@ -2407,218 +2518,158 @@ msgid "Gender"
 msgstr ""
 
 #: fnprofile/models.py:134
-msgid "Address"
-msgstr ""
-
-#: fnprofile/models.py:138
 msgid "Avatar"
 msgstr ""
 
-#: fnprofile/models.py:142
+#: fnprofile/models.py:138
 msgid "Biography"
 msgstr ""
 
-#: fnprofile/models.py:146
-msgid "Nationality"
-msgstr ""
-
-#: fnprofile/models.py:150
-msgid "Nationality of the user"
-msgstr ""
-
-#: fnprofile/models.py:154
-msgid "Household Province"
-msgstr ""
-
-#: fnprofile/models.py:158
-msgid "Household registration province"
-msgstr ""
-
-#: fnprofile/models.py:161
-msgid "Household State / Prefecture"
-msgstr ""
-
-#: fnprofile/models.py:165
-msgid "Household registration state or prefecture"
-msgstr ""
-
-#: fnprofile/models.py:168
-msgid "Household County / City"
-msgstr ""
-
-#: fnprofile/models.py:172
-msgid "Household registration county or city"
-msgstr ""
-
-#: fnprofile/models.py:175
-msgid "Household Township"
-msgstr ""
-
-#: fnprofile/models.py:179
-msgid "Household registration township"
-msgstr ""
-
-#: fnprofile/models.py:182
-msgid "Household Village Group"
-msgstr ""
-
-#: fnprofile/models.py:186
-msgid "Household registration village group"
-msgstr ""
-
-#: fnprofile/models.py:190
-msgid "Household Note"
-msgstr ""
-
 #: fnprofile/models.py:194
-msgid "Household registration note"
-msgstr ""
-
-#: fnprofile/models.py:198
 msgid "Logout token"
 msgstr ""
 
-#: fnprofile/models.py:202
+#: fnprofile/models.py:198
 msgid "Token of logout."
 msgstr ""
 
-#: fnprofile/models.py:206
+#: fnprofile/models.py:202
 msgid "Reset password token"
 msgstr ""
 
-#: fnprofile/models.py:210
+#: fnprofile/models.py:206
 msgid "Token of resetting password."
 msgstr ""
 
-#: fnprofile/models.py:222 fnprofile/models.py:223
+#: fnprofile/models.py:218 fnprofile/models.py:219
 msgid "user information"
 msgstr ""
 
-#: fnprofile/models.py:302 fnprofile/models.py:304
+#: fnprofile/models.py:298 fnprofile/models.py:300
 msgid "Unknown"
 msgstr ""
 
-#: fnprofile/models.py:305
+#: fnprofile/models.py:301
 msgid "You have logged in to FNSCHOOL ."
 msgstr ""
 
-#: fnprofile/models.py:357
+#: fnprofile/models.py:353
 msgid "Reset your FNSCHOOL login password."
 msgstr ""
 
-#: fnprofile/models.py:378
+#: fnprofile/models.py:374
 msgid "Your password has been regenerated."
 msgstr ""
 
-#: fnprofile/models.py:415
+#: fnprofile/models.py:411
 msgid "ID"
 msgstr ""
 
-#: fnprofile/models.py:426
+#: fnprofile/models.py:422
 msgid "Email address"
 msgstr ""
 
-#: fnprofile/models.py:429
+#: fnprofile/models.py:425
 msgid "Please enter a valid email address"
 msgstr ""
 
-#: fnprofile/models.py:433
+#: fnprofile/models.py:429
 msgid "Is verified"
 msgstr ""
 
-#: fnprofile/models.py:435
+#: fnprofile/models.py:431
 msgid "Whether the email has been verified"
 msgstr ""
 
-#: fnprofile/models.py:439
+#: fnprofile/models.py:435
 msgid "Verification token"
 msgstr ""
 
-#: fnprofile/models.py:443
+#: fnprofile/models.py:439
 msgid "Token for email verification"
 msgstr ""
 
-#: fnprofile/models.py:447
+#: fnprofile/models.py:443
 msgid "Verification email sent at"
 msgstr ""
 
-#: fnprofile/models.py:450
+#: fnprofile/models.py:446
 msgid "When the verification email was last sent"
 msgstr ""
 
-#: fnprofile/models.py:454 fnprofile/templates/fnprofile/fnemail/list.html:26
+#: fnprofile/models.py:450 fnprofile/templates/fnprofile/fnemail/list.html:26
 msgid "Verified at"
 msgstr ""
 
-#: fnprofile/models.py:457
+#: fnprofile/models.py:453
 msgid "When the email was verified"
 msgstr ""
 
-#: fnprofile/models.py:461
+#: fnprofile/models.py:457
 msgid "is disabled"
 msgstr ""
 
-#: fnprofile/models.py:463
+#: fnprofile/models.py:459
 msgid "Whether this email address is disabled"
 msgstr ""
 
-#: fnprofile/models.py:467
+#: fnprofile/models.py:463
 msgid "Is primary"
 msgstr ""
 
-#: fnprofile/models.py:469
+#: fnprofile/models.py:465
 msgid "Whether this is the primary email address"
 msgstr ""
 
-#: fnprofile/models.py:479
+#: fnprofile/models.py:475
 msgid "Updated at"
 msgstr ""
 
-#: fnprofile/models.py:493 fnprofile/models.py:688
+#: fnprofile/models.py:489 fnprofile/models.py:684
 msgid "Unverified"
 msgstr ""
 
-#: fnprofile/models.py:508
+#: fnprofile/models.py:504
 msgid "User Email"
 msgstr ""
 
-#: fnprofile/models.py:509
+#: fnprofile/models.py:505
 msgid "User Emails"
 msgstr ""
 
-#: fnprofile/models.py:518
+#: fnprofile/models.py:514
 msgid "This email has been used by other user."
 msgstr ""
 
-#: fnprofile/models.py:526
+#: fnprofile/models.py:522
 msgid "You can only have one primary email."
 msgstr ""
 
-#: fnprofile/models.py:583
+#: fnprofile/models.py:579
 msgid "Activate your account."
 msgstr ""
 
-#: fnprofile/models.py:607
+#: fnprofile/models.py:603
 msgid "Invalid email format."
 msgstr ""
 
-#: fnprofile/models.py:665
+#: fnprofile/models.py:661
 msgid "Email must be verified before setting as primary."
 msgstr ""
 
-#: fnprofile/models.py:672
+#: fnprofile/models.py:668
 msgid "Email must be active to set as primary."
 msgstr ""
 
-#: fnprofile/models.py:686
+#: fnprofile/models.py:682
 msgid "Disabled"
 msgstr ""
 
-#: fnprofile/models.py:690
+#: fnprofile/models.py:686
 msgid "Primary"
 msgstr ""
 
-#: fnprofile/models.py:692
+#: fnprofile/models.py:688
 msgid "Verified"
 msgstr ""
 
@@ -2672,7 +2723,7 @@ msgstr ""
 
 #: fnprofile/templates/fnprofile/fnemail/edit__content__.html:34
 #: fnprofile/templates/fnprofile/fnemail/edit__document__.html:33
-#: fnprofile/templates/fnprofile/profile/edit.html:17
+#: fnprofile/templates/fnprofile/fnuser/edit.html:17
 msgid "Update"
 msgstr ""
 
@@ -2718,7 +2769,7 @@ msgid "Click to send a verification email to your email address."
 msgstr ""
 
 #: fnprofile/templates/fnprofile/fnemail/list.html:48
-#: fnschool/templatetags/fnschool_tags.py:29
+#: fnschool/templatetags/fnschool_tags.py:37
 msgid "View"
 msgstr ""
 
@@ -2793,6 +2844,96 @@ msgstr ""
 msgid "Active it"
 msgstr ""
 
+#: fnprofile/templates/fnprofile/fnuser/edit.html:4
+#: fnprofile/templates/fnprofile/fnuser/edit.html:7
+msgid "Update Profile"
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/log_in.html:4
+#: fnprofile/templates/fnprofile/fnuser/log_in.html:7
+#: fnprofile/templates/fnprofile/fnuser/log_in.html:22
+msgid "Log in"
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/log_in.html:9
+msgid "Your username and password didn't match. Please try again."
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/log_in.html:18
+msgid "If you haven't verified your email, please log in here to verify it."
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/log_in.html:26
+msgid "Don't have an account?"
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/log_in.html:27
+msgid "Register here"
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/log_out.html:3
+#: fnprofile/templates/fnprofile/fnuser/log_out.html:6
+msgid "Logged Out"
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/log_out.html:7
+msgid "You have been successfully logged out."
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/log_out.html:9
+msgid "Log in again"
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/new.html:4
+msgid "Create an account."
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/new.html:7
+msgid "Create new account."
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/new.html:12
+msgid "Confirm"
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/new.html:16
+msgid "Already have an account?"
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/new.html:17
+msgid "Login here"
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/new.html:24
+msgid "Terms of Service"
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/new.html:54
+msgid ""
+"Remember your password! If you forget it, your account will only be deleted "
+"after expiration, and FNSCHOOL will not reset your password for you!"
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/set_password.html:4
+msgid "Set New Password"
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/set_password.html:7
+msgid "Set your password."
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/set_password.html:11
+msgid "Update password"
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnuser/view.html:4
+#, python-format
+msgid ""
+"\n"
+"    Hello, %(USER_FULL_NAME)s!\n"
+"  "
+msgstr ""
+
 #: fnprofile/templates/fnprofile/includes/_fnprofile_navigation.html:5
 msgid "Basic Information"
 msgstr ""
@@ -2803,96 +2944,6 @@ msgstr ""
 
 #: fnprofile/templates/fnprofile/includes/_fnprofile_navigation.html:14
 msgid "Reset Password"
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/edit.html:4
-#: fnprofile/templates/fnprofile/profile/edit.html:7
-msgid "Update Profile"
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/log_in.html:4
-#: fnprofile/templates/fnprofile/profile/log_in.html:7
-#: fnprofile/templates/fnprofile/profile/log_in.html:22
-msgid "Log in"
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/log_in.html:9
-msgid "Your username and password didn't match. Please try again."
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/log_in.html:18
-msgid "If you haven't verified your email, please log in here to verify it."
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/log_in.html:26
-msgid "Don't have an account?"
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/log_in.html:27
-msgid "Register here"
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/log_out.html:3
-#: fnprofile/templates/fnprofile/profile/log_out.html:6
-msgid "Logged Out"
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/log_out.html:7
-msgid "You have been successfully logged out."
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/log_out.html:9
-msgid "Log in again"
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/new.html:4
-msgid "Create an account."
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/new.html:7
-msgid "Create new account."
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/new.html:12
-msgid "Confirm"
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/new.html:16
-msgid "Already have an account?"
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/new.html:17
-msgid "Login here"
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/new.html:24
-msgid "Terms of Service"
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/new.html:54
-msgid ""
-"Remember your password! If you forget it, your account will only be deleted "
-"after expiration, and FNSCHOOL will not reset your password for you!"
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/set_password.html:4
-msgid "Set New Password"
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/set_password.html:7
-msgid "Set your password."
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/set_password.html:11
-msgid "Update password"
-msgstr ""
-
-#: fnprofile/templates/fnprofile/profile/view.html:4
-#, python-format
-msgid ""
-"\n"
-"    Hello, %(USER_FULL_NAME)s!\n"
-"  "
 msgstr ""
 
 #: fnprofile/views.py:58
@@ -3331,6 +3382,6 @@ msgstr ""
 msgid "Search..."
 msgstr ""
 
-#: templates/includes/_list_table.html:42
+#: templates/includes/_list_table.html:44
 msgid "No data found."
 msgstr ""

@@ -255,14 +255,16 @@ $(document).ready(function () {
 $(document).ready(function () {
   function update_table_container_height() {
     var list_search_form = $('.list-search-form')
-    var search_bottom =
-      list_search_form.offset().top + list_search_form.outerHeight()
+    var search_element_bottom =
+      list_search_form.length > 0
+        ? list_search_form.offset().top + list_search_form.outerHeight()
+        : 0
     var pagination_height = $('.pagination').outerHeight() || 0
     var footer_top = $('.copyleft-container').offset().top
     var extra_padding = 10
 
     var available_height =
-      footer_top - search_bottom - pagination_height - extra_padding
+      footer_top - search_element_bottom - pagination_height - extra_padding
 
     $('.table-container').css({
       'max-height': Math.max(available_height, 150) + 'px',
