@@ -4,8 +4,7 @@
   {% trans "Update Profile" %}
 {% endblock %}
 {% block content %}
-  <h2>{% trans "Update Profile" %}</h2>
-  {% include 'fnprofile/includes/_fnprofile_navigation.html' %}
+  {% include 'fnprofile/includes/_navigation.html' %}
   <form method="post"
         action="{% url 'fnprofile:edit_profile' %}"
         class="form-profile-edit"

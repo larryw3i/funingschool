@@ -2934,15 +2934,15 @@ msgid ""
 "  "
 msgstr ""
 
-#: fnprofile/templates/fnprofile/includes/_fnprofile_navigation.html:5
+#: fnprofile/templates/fnprofile/includes/_navigation.html:5
 msgid "Basic Information"
 msgstr ""
 
-#: fnprofile/templates/fnprofile/includes/_fnprofile_navigation.html:10
+#: fnprofile/templates/fnprofile/includes/_navigation.html:10
 msgid "Edit Emails"
 msgstr ""
 
-#: fnprofile/templates/fnprofile/includes/_fnprofile_navigation.html:14
+#: fnprofile/templates/fnprofile/includes/_navigation.html:14
 msgid "Reset Password"
 msgstr ""
 

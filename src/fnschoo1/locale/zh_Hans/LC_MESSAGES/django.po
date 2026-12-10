@@ -3099,15 +3099,15 @@ msgstr ""
 "　　您好， %(USER_FULL_NAME)s!\n"
 "  "
 
-#: fnprofile/templates/fnprofile/includes/_fnprofile_navigation.html:5
+#: fnprofile/templates/fnprofile/includes/_navigation.html:5
 msgid "Basic Information"
 msgstr "基础信息"
 
-#: fnprofile/templates/fnprofile/includes/_fnprofile_navigation.html:10
+#: fnprofile/templates/fnprofile/includes/_navigation.html:10
 msgid "Edit Emails"
 msgstr "编辑邮件地址"
 
-#: fnprofile/templates/fnprofile/includes/_fnprofile_navigation.html:14
+#: fnprofile/templates/fnprofile/includes/_navigation.html:14
 msgid "Reset Password"
 msgstr "重置密码"
 
