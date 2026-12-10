@@ -62,6 +62,7 @@ from .forms import (
     SchoolUpdateForm,
     StudentProfileUpdateForm,
     TeacherLeaveCreateForm,
+    TeacherLeaveUpdateForm,
     TeacherProfileUpdateForm,
 )
 from .models import Course, School, StudentProfile, TeacherLeave, TeacherProfile
@@ -238,7 +239,7 @@ class TeacherLeaveListView(TeacherRequiredMixin, FNListView):
 
 class TeacherLeaveUpdateView(TeacherRequiredMixin, FNUpdateView):
     model = TeacherLeave
-    form_class = SchoolUpdateForm
+    form_class = TeacherLeaveUpdateForm
     template_name = "education/teacher_leave/edit.html"
     success_url = reverse_lazy("education:list_teacher_leaves")
 
