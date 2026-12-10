@@ -31,9 +31,8 @@ class StudentProfileUpdateForm(forms.ModelForm):
             pass
 
         for field_name in ["enrollment_date"]:
-            self.fields[field_name].widget = forms.SelectDateWidget(
-                years=year_range,
-                attrs={"style": "width: 33.33%; display: inline-block;"},
+            self.fields[field_name].widget = forms.DateInput(
+                attrs={"type": "date"}, format="%Y-%m-%d"
             )
             pass
 
@@ -69,9 +68,8 @@ class TeacherProfileUpdateForm(forms.ModelForm):
             pass
 
         for field_name in ["graduation_date", "employment_date"]:
-            self.fields[field_name].widget = forms.SelectDateWidget(
-                years=year_range,
-                attrs={"style": "width: 33.33%; display: inline-block;"},
+            self.fields[field_name].widget = forms.DateInput(
+                attrs={"type": "date"}, format="%Y-%m-%d"
             )
             pass
 
@@ -260,18 +258,15 @@ class SchoolReviewForm(forms.ModelForm):
 
         current_year = date.today().year
         year_range = list(range(current_year - 100, current_year + 1))
-        widgets = {
-            "established_date": forms.SelectDateWidget(
-                years=year_range,
-                attrs={"style": "width: 33.33%; display: inline-block;"},
-            ),
-            "abolished_date": forms.SelectDateWidget(
-                years=year_range,
-                attrs={"style": "width: 33.33%; display: inline-block;"},
-            ),
-            "description": forms.Textarea(attrs={"rows": 4}),
-            "activation_status_remark": forms.Textarea(attrs={"rows": 3}),
-        }
+        for field_name in ["established_date", "abolished_date"]:
+            widgets.update(
+                {
+                    field_name: forms.DateTimeInput(
+                        attrs={"type": "datetime-local"},
+                        format="%Y-%m-%dT%H:%M",
+                    )
+                }
+            )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -315,17 +310,22 @@ class SchoolUpdateForm(forms.ModelForm):
             "created_at",  # Auto-set timestamp
             "updated_at",  # Auto-set timestamp
         ]
-        widgets = {
-            "established_date": forms.SelectDateWidget(
-                years=year_range,
-                attrs={"style": "width: 33.33%; display: inline-block;"},
-            ),
-            "abolished_date": forms.SelectDateWidget(
-                years=year_range,
-                attrs={"style": "width: 33.33%; display: inline-block;"},
-            ),
-            "description": forms.Textarea(attrs={"rows": 4}),
-        }
+
+        for field_name in ["established_date", "abolished_date"]:
+            widgets.update(
+                {
+                    field_name: forms.DateTimeInput(
+                        attrs={"type": "datetime-local"},
+                        format="%Y-%m-%dT%H:%M",
+                    )
+                }
+            )
+
+        widgets.update(
+            {
+                "description": forms.Textarea(attrs={"rows": 4}),
+            }
+        )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
