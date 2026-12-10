@@ -304,13 +304,18 @@ class CourseCreateView(TeacherRequiredMixin, FNCreateView):
 
 class CourseUpdateView(TeacherRequiredMixin, FNUpdateView):
     model = Course
-    form_class = SchoolUpdateForm
+    form_class = CourseUpdateForm
     template_name = "education/course/edit.html"
     success_url = reverse_lazy("education:list_courses")
 
     def get_queryset(self):
         # Only allow editing schools created by current user
-        return super().get_queryset().filter(creator__user=self.request.user)
+        queryset = (
+            super()
+            .get_queryset()
+            .filter(teacher_profile__user=self.request.user)
+        )
+        return queryset
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

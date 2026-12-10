@@ -10,7 +10,7 @@
       {% csrf_token %}
       {{ form|crispy }}
       <button type="submit" class="btn btn-primary">{% trans "Save" %}</button>
-      <a href="{% url 'education:list_schools' %}" class="btn btn-secondary">{% trans "Cancel" %}</a>
+      <a href="{% url 'education:list_courses' %}" class="btn btn-secondary">{% trans "Cancel" %}</a>
       {% include 'includes/_delete_button.html' %}
     </form>
   </div>
