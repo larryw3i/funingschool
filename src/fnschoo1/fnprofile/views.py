@@ -324,7 +324,6 @@ def edit_fnprofile(request):
             return redirect("fnprofile:edit_profile")
     else:
         form = FnuserUpdateForm(instance=request.user, request=request)
-    print(form)
     return render(request, "fnprofile/fnuser/edit.html", {"form": form})
 
 
@@ -384,7 +383,6 @@ def new_email(request):
                         )
 
             except Exception as e:
-                print(e)
                 form.add_error(
                     "email", _("Failed to add email. Please try again.")
                 )
@@ -441,7 +439,6 @@ def edit_email(request, email_id):
     ).format(time_interval=resend_verification_email_timedelta)
 
     form = None
-    include_document = request.GET.get("include_document", "1") == "1"
     context = {}
     if settings.DEPLOY_SITE:
         if not email_user:
@@ -571,8 +568,7 @@ def edit_email(request, email_id):
                 else:
                     messages.success(request, _("Email settings updated"))
 
-                if not include_document:
-                    return render(request, "close.html")
+                return render(request, "close.html")
                 return redirect("fnprofile:list_emails")
         else:
             form = FnemailEditForm(instance=email, request=request)
@@ -585,11 +581,7 @@ def edit_email(request, email_id):
     )
     context.update({"form": form, "email": email, "username": username})
 
-    if include_document:
-        return render(
-            request, "fnprofile/fnemail/edit__document__.html", context
-        )
-    return render(request, "fnprofile/fnemail/edit__content__.html", context)
+    return render(request, "fnprofile/fnemail/edit.html", context)
 
 
 @login_required

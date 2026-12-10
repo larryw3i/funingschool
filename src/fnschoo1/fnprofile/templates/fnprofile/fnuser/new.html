@@ -1,10 +1,9 @@
-{% extends "base/document.html" %}
+{% extends "fnprofile/base/document.html" %}
 {% load crispy_forms_tags %}
 {% block title %}
   {% trans "Create an account." %}
 {% endblock %}
 {% block content %}
-  <h2>{% trans "Create new account." %}</h2>
   <form method="post" action="{% url 'fnprofile:new_profile' %}">
     {% csrf_token %}
     {{ form|crispy }}

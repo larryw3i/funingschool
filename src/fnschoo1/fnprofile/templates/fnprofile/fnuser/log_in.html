@@ -1,10 +1,9 @@
-{% extends "base/document.html" %}
+{% extends "fnprofile/base/document.html" %}
 {% load crispy_forms_tags %}
 {% block title %}
   {% trans "Log in" %}
 {% endblock %}
 {% block content %}
-  <h2>{% trans "Log in" %}</h2>
   {% if form.errors %}
     <p>{% trans "Your username and password didn't match. Please try again." %}</p>
   {% endif %}

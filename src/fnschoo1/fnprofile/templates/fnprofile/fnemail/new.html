@@ -1,11 +1,10 @@
-{% extends "base/content.html" %}
+{% extends "fnprofile/base/content.html" %}
 {% load i18n %}
 {% load crispy_forms_tags %}
 {% block title %}
   {% trans "Add Email" %}
 {% endblock %}
 {% block content %}
-  <h1>{% trans "Add your email address" %}</h1>
   <form method="post" action="{% url 'fnprofile:new_email' %}">
     {% csrf_token %}
     {{ form|crispy }}
@@ -17,6 +16,5 @@
     </div>
   </form>
 {% endblock %}
-i
 
 <!-- The end -->

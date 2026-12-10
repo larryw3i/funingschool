@@ -1,4 +1,4 @@
-{% extends "base/document.html" %}
+{% extends "fnprofile/base/document.html" %}
 {% load crispy_forms_tags %}
 
 {% block title %}
@@ -6,7 +6,6 @@
 {% endblock %}
 
 {% block content %}
-  <h2>{% trans 'Active Email' %}</h2>
   <h3>
     {% blocktrans with username=username email=email%}
       Do you want to activate this email ({{ username }} {{ email }})?

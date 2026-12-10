@@ -12,7 +12,7 @@ from pathlib import Path
 from django.utils import translation
 from django.utils.module_loading import import_string
 from django.utils.translation import gettext_lazy as _
-from fnschool.local.base import LocalHelper
+from fnschool.l10n.base import LocalHelper
 
 
 class ZhHansLocalHelper(LocalHelper):

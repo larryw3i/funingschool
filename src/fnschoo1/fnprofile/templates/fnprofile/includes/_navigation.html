@@ -1,16 +1,16 @@
 <div class="btn-group flex-wrap border rounded fnprofile-navigation app-navigation"
      role="group">
   <a type="button"
-     class="btn btn-primary btn-sm"
+     class="btn"
      target="fnprofile/edit_profile"
      href="{% url 'fnprofile:edit_profile' %}">{% trans 'Basic Information' %}</a>
   {% if DEPLOY_SITE %}
     <a type="button"
-       class="btn btn-primary btn-sm"
+       class="btn"
        target="fnprofile/edit_profile"
        href="{% url 'fnprofile:list_emails' %}">{% trans 'Edit Emails' %}</a>
     <a type="button"
-       class="btn btn-primary btn-sm"
+       class="btn"
        target="fnprofile/edit_profile"
        href="{% url 'fnprofile:edit_profile' %}?reset_password=1&next={{ request.path }}">{% trans 'Reset Password' %} &#128231;</a>
 
