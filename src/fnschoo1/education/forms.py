@@ -232,9 +232,6 @@ class SchoolUpdateForm(FNModelForm):
             },
         )
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
     def clean_is_active(self):
         is_active = self.cleaned_data.get("is_active")
         superior = self.cleaned_data.get("superior_organization")

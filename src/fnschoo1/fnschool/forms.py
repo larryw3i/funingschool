@@ -56,7 +56,7 @@ class FNModelForm(ModelForm):
                 pass
             elif name.endswith("_i18n"):
                 model_field = self._meta.model._meta.get_field(name)
-                self.fields[field_name] = forms.CharField(
+                self.fields[name] = forms.CharField(
                     label=model_field.verbose_name,
                     help_text=model_field.help_text,
                     widget=forms.TextInput(

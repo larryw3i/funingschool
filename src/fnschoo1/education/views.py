@@ -100,7 +100,6 @@ class StudentProfileUpdateView(LoginRequiredMixin, FNUpdateView):
 
     def form_valid(self, form):
         instance = self.get_object()
-
         saved_fields = {}
         for field_name in ["name_i18n", "alias_i18n"]:
             saved_field = getattr(instance, field_name, {})
@@ -156,25 +155,12 @@ class TeacherProfileUpdateView(LoginRequiredMixin, FNUpdateView):
         return TeacherProfile(user=self.request.user)
 
     def form_valid(self, form):
-        instance = self.get_object()
-
-        saved_fields = {}
-        for field_name in ["name_i18n", "alias_i18n"]:
-            saved_field = getattr(instance, field_name, {})
-            if not isinstance(saved_field, dict):
-                saved_field = {}
-            saved_fields[field_name] = saved_field
-        for field in form.cleaned_data:
-            setattr(instance, field, form.cleaned_data[field])
-
-        if not instance.pk:
-            instance.user = self.request.user
-
-        lang = self.get_language_code()
-        for field_name, saved_field in saved_fields.items():
-            saved_field[lang] = form.cleaned_data[field_name]
-            setattr(instance, field_name, saved_field)
-        instance.save()
+        super().form_valid(form)
+        object = form.save(commit=False)
+        object.user = self.request.user
+        object.save()
+        print("object.name_i18n")
+        print(object.name_i18n)
         messages.success(self.request, _("Teacher profile saved successfully."))
         return redirect(self.get_success_url())
 
