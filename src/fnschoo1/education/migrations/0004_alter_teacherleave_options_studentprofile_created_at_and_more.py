@@ -80,14 +80,14 @@ class Migration(migrations.Migration):
                     ),
                 ),
                 (
-                    "start_time",
+                    "start_datetime",
                     models.DateTimeField(
                         help_text="Training start date and time",
                         verbose_name="Start Time",
                     ),
                 ),
                 (
-                    "end_time",
+                    "end_datetime",
                     models.DateTimeField(
                         help_text="Training end date and time",
                         verbose_name="End Time",
@@ -152,7 +152,7 @@ class Migration(migrations.Migration):
             options={
                 "verbose_name": "Teacher Training",
                 "verbose_name_plural": "Teacher Trainings",
-                "ordering": ["-start_time"],
+                "ordering": ["-start_datetime"],
             },
         ),
     ]

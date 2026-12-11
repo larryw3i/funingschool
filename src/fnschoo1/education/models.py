@@ -411,11 +411,11 @@ class TeacherLeave(models.Model):
         related_name="leaves",
         help_text=_("Teacher requesting leave"),
     )
-    start_time = models.DateTimeField(
+    start_datetime = models.DateTimeField(
         _("Start Time"),
         help_text=_("Leave start date and time"),
     )
-    end_time = models.DateTimeField(
+    end_datetime = models.DateTimeField(
         _("End Time"),
         help_text=_("Leave end date and time"),
     )
@@ -461,7 +461,7 @@ class TeacherLeave(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"{self.teacher} - {self.start_time.date()} to {self.end_time.date()}"
+        return f"{self.teacher} - {self.start_datetime.date()} to {self.end_datetime.date()}"
 
 
 class TeacherTraining(models.Model):
@@ -479,11 +479,11 @@ class TeacherTraining(models.Model):
         null=True,
         help_text=_("Upload training notice file (PDF, Word, etc.)"),
     )
-    start_time = models.DateTimeField(
+    start_datetime = models.DateTimeField(
         _("Start Time"),
         help_text=_("Training start date and time"),
     )
-    end_time = models.DateTimeField(
+    end_datetime = models.DateTimeField(
         _("End Time"),
         help_text=_("Training end date and time"),
     )
@@ -519,10 +519,10 @@ class TeacherTraining(models.Model):
     class Meta:
         verbose_name = _("Teacher Training")
         verbose_name_plural = _("Teacher Trainings")
-        ordering = ["-start_time"]
+        ordering = ["-start_datetime"]
 
     def __str__(self):
-        return f"{self.teacher_profile} - {self.start_time.date()}"
+        return f"{self.teacher_profile} - {self.start_datetime.date()}"
 
 
 class School(models.Model):

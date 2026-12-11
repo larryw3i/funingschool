@@ -44,7 +44,7 @@ class Migration(migrations.Migration):
         migrations.AlterModelOptions(
             name="teachertraining",
             options={
-                "ordering": ["-start_time"],
+                "ordering": ["-start_datetime"],
                 "verbose_name": "教师培训",
                 "verbose_name_plural": "教师培训",
             },
@@ -188,7 +188,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AlterField(
             model_name="teacherleave",
-            name="end_time",
+            name="end_datetime",
             field=models.DateTimeField(
                 help_text="请假结束时间", verbose_name="结束时间"
             ),
@@ -209,7 +209,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AlterField(
             model_name="teacherleave",
-            name="start_time",
+            name="start_datetime",
             field=models.DateTimeField(
                 help_text="请假开始时间", verbose_name="开始时间"
             ),
@@ -376,7 +376,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AlterField(
             model_name="teachertraining",
-            name="end_time",
+            name="end_datetime",
             field=models.DateTimeField(
                 help_text="培训结束时间", verbose_name="结束时间"
             ),
@@ -390,7 +390,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AlterField(
             model_name="teachertraining",
-            name="start_time",
+            name="start_datetime",
             field=models.DateTimeField(
                 help_text="培训开始时间", verbose_name="开始时间"
             ),

@@ -215,14 +215,14 @@ class Migration(migrations.Migration):
                     ),
                 ),
                 (
-                    "start_time",
+                    "start_datetime",
                     models.DateTimeField(
                         help_text="Leave start date and time",
                         verbose_name="Start Time",
                     ),
                 ),
                 (
-                    "end_time",
+                    "end_datetime",
                     models.DateTimeField(
                         help_text="Leave end date and time",
                         verbose_name="End Time",

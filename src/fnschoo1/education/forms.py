@@ -3,6 +3,7 @@ from datetime import date, datetime
 from django import forms
 from django.db.models import CheckConstraint, Q, Sum
 from fnschool import _
+from fnschool.forms import FNModelForm
 
 from .models import (
     Course,
@@ -17,7 +18,7 @@ current_year = date.today().year
 year_range = list(range(current_year - 100, current_year + 1))
 
 
-class StudentProfileUpdateForm(forms.ModelForm):
+class StudentProfileUpdateForm(FNModelForm):
     class Meta:
         model = StudentProfile
         fields = "__all__"
@@ -29,32 +30,10 @@ class StudentProfileUpdateForm(forms.ModelForm):
         ]:
             self.fields.pop(field_name)
             pass
-
-        for field_name in ["enrollment_date"]:
-            self.fields[field_name].widget = forms.DateInput(
-                attrs={"type": "date"}, format="%Y-%m-%d"
-            )
-            pass
-
-        for field_name in ["name_i18n", "alias_i18n"]:
-            if field_name in self.fields:
-                model_field = self._meta.model._meta.get_field(field_name)
-                self.fields[field_name] = forms.CharField(
-                    label=model_field.verbose_name,
-                    help_text=model_field.help_text,
-                    widget=forms.TextInput(
-                        attrs={
-                            "class": "form-control json-form-control i18n-json-form-control"
-                        }
-                    ),
-                    required=False,
-                )
-                pass
-            pass
         pass
 
 
-class TeacherProfileUpdateForm(forms.ModelForm):
+class TeacherProfileUpdateForm(FNModelForm):
     class Meta:
         model = TeacherProfile
         fields = "__all__"
@@ -66,32 +45,10 @@ class TeacherProfileUpdateForm(forms.ModelForm):
         ]:
             self.fields.pop(field_name)
             pass
-
-        for field_name in ["graduation_date", "employment_date"]:
-            self.fields[field_name].widget = forms.DateInput(
-                attrs={"type": "date"}, format="%Y-%m-%d"
-            )
-            pass
-
-        for field_name in ["name_i18n", "alias_i18n"]:
-            if field_name in self.fields:
-                model_field = self._meta.model._meta.get_field(field_name)
-                self.fields[field_name] = forms.CharField(
-                    label=model_field.verbose_name,
-                    help_text=model_field.help_text,
-                    widget=forms.TextInput(
-                        attrs={
-                            "class": "form-control json-form-control i18n-json-form-control"
-                        }
-                    ),
-                    required=False,
-                )
-                pass
-            pass
         pass
 
 
-class CourseCreateForm(forms.ModelForm):
+class CourseCreateForm(FNModelForm):
     class Meta:
         model = Course
         fields = [
@@ -106,7 +63,7 @@ class CourseCreateForm(forms.ModelForm):
         pass
 
 
-class CourseUpdateForm(forms.ModelForm):
+class CourseUpdateForm(FNModelForm):
     class Meta:
         model = Course
         fields = [
@@ -125,36 +82,16 @@ class CourseUpdateForm(forms.ModelForm):
         pass
 
 
-class TeacherLeaveCreateForm(forms.ModelForm):
+class TeacherLeaveCreateForm(FNModelForm):
     class Meta:
         model = TeacherLeave
         fields = "__all__"
-        widgets = {}
-        for field_name in ["start_time", "end_time"]:
-            widgets.update(
-                {
-                    field_name: forms.DateTimeInput(
-                        attrs={"type": "datetime-local"},
-                        format="%Y-%m-%dT%H:%M",
-                    )
-                }
-            )
 
 
-class TeacherLeaveUpdateForm(forms.ModelForm):
+class TeacherLeaveUpdateForm(FNModelForm):
     class Meta:
         model = TeacherLeave
         fields = "__all__"
-        widgets = {}
-        for field_name in ["start_time", "end_time"]:
-            widgets.update(
-                {
-                    field_name: forms.DateTimeInput(
-                        attrs={"type": "datetime-local"},
-                        format="%Y-%m-%dT%H:%M",
-                    )
-                }
-            )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -163,15 +100,13 @@ class TeacherLeaveUpdateForm(forms.ModelForm):
             "status",
         ]:
             self.fields.pop(field_name)
-        for field in self.fields.values():
-            field.widget.attrs.update({"class": "form-control"})
 
         today = date.today()
-        self.fields["start_time"].initial = today
-        self.fields["end_time"].initial = today
+        self.fields["start_datetime"].initial = today
+        self.fields["end_datetime"].initial = today
 
 
-class TeacherLeaveReviewForm(forms.ModelForm):
+class TeacherLeaveReviewForm(FNModelForm):
     class Meta:
         model = TeacherLeave
         fields = "__all__"
@@ -190,7 +125,7 @@ class TeacherLeaveReviewForm(forms.ModelForm):
                 )
 
 
-class TeacherTrainingForm(forms.ModelForm):
+class TeacherTrainingForm(FNModelForm):
     class Meta:
         model = TeacherTraining
         fields = "__all__"
@@ -198,11 +133,9 @@ class TeacherTrainingForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields.pop("teacher_profile")
-        for field in self.fields.values():
-            field.widget.attrs.update({"class": "form-control"})
 
 
-class SchoolCreateForm(forms.ModelForm):
+class SchoolCreateForm(FNModelForm):
     class Meta:
         model = School
         fields = [
@@ -224,49 +157,11 @@ class SchoolCreateForm(forms.ModelForm):
             "school_motto": forms.TextInput(attrs={"class": "form-control"}),
             "learning_motto": forms.TextInput(attrs={"class": "form-control"}),
         }
-        for field_name in [
-            "established_date",
-        ]:
-            widgets.update(
-                {
-                    field_name: forms.DateInput(
-                        attrs={"type": "date"},
-                        format="%Y-%m-%d",
-                    )
-                }
-            )
 
         pass
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
-        for field_name in [
-            "established_date",
-        ]:
-            widgets.update(
-                {
-                    field_name: forms.DateInput(
-                        attrs={"type": "date"}, format="%Y-%m-%d"
-                    )
-                }
-            )
-
-        for field_name in [
-            "name_i18n",
-        ]:
-            if field_name in self.fields:
-                model_field = self._meta.model._meta.get_field(field_name)
-                self.fields[field_name] = forms.CharField(
-                    label=model_field.verbose_name,
-                    help_text=model_field.help_text,
-                    widget=forms.TextInput(
-                        attrs={
-                            "class": "form-control json-form-control i18n-json-form-control"
-                        }
-                    ),
-                    required=False,
-                )
 
     def save(self, commit=True):
         instance = super().save(commit=False)
@@ -278,7 +173,7 @@ class SchoolCreateForm(forms.ModelForm):
         pass
 
 
-class SchoolReviewForm(forms.ModelForm):
+class SchoolReviewForm(FNModelForm):
     class Meta:
         model = School
         fields = "__all__"
@@ -320,7 +215,7 @@ class SchoolReviewForm(forms.ModelForm):
         return is_active
 
 
-class SchoolUpdateForm(forms.ModelForm):
+class SchoolUpdateForm(FNModelForm):
     class Meta:
         model = School
         exclude = [
@@ -331,23 +226,8 @@ class SchoolUpdateForm(forms.ModelForm):
             "updated_at",
         ]
         widgets = {}
-        for field_name in ["established_date", "abolished_date"]:
-            widgets.update(
-                {
-                    field_name: forms.DateInput(
-                        attrs={"type": "date"},
-                        format="%Y-%m-%dT%H:%M",
-                    )
-                }
-            )
-
         widgets.update(
             {
-                "name_i18n": forms.TextInput(
-                    attrs={
-                        "class": "form-control json-form-control i18n-json-form-control"
-                    }
-                ),
                 "description": forms.Textarea(attrs={"rows": 4}),
             },
         )

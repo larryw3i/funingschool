@@ -47,7 +47,7 @@ class Migration(migrations.Migration):
         migrations.AlterModelOptions(
             name="teachertraining",
             options={
-                "ordering": ["-start_time"],
+                "ordering": ["-start_datetime"],
                 "verbose_name": "Teacher Training",
                 "verbose_name_plural": "Teacher Trainings",
             },
@@ -211,7 +211,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AlterField(
             model_name="teacherleave",
-            name="end_time",
+            name="end_datetime",
             field=models.DateTimeField(
                 help_text="Leave end date and time", verbose_name="End Time"
             ),
@@ -235,7 +235,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AlterField(
             model_name="teacherleave",
-            name="start_time",
+            name="start_datetime",
             field=models.DateTimeField(
                 help_text="Leave start date and time", verbose_name="Start Time"
             ),
@@ -417,7 +417,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AlterField(
             model_name="teachertraining",
-            name="end_time",
+            name="end_datetime",
             field=models.DateTimeField(
                 help_text="Training end date and time", verbose_name="End Time"
             ),
@@ -434,7 +434,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AlterField(
             model_name="teachertraining",
-            name="start_time",
+            name="start_datetime",
             field=models.DateTimeField(
                 help_text="Training start date and time",
                 verbose_name="Start Time",
