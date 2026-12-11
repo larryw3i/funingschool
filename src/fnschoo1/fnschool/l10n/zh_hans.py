@@ -12,10 +12,10 @@ from pathlib import Path
 from django.utils import translation
 from django.utils.module_loading import import_string
 from django.utils.translation import gettext_lazy as _
-from fnschool.l10n.base import LocalHelper
+from fnschool.l10n.base import FNLocal
 
 
-class ZhHansLocalHelper(LocalHelper):
+class ZhHansLocal(FNLocal):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         pass
@@ -136,7 +136,7 @@ class ZhHansLocalHelper(LocalHelper):
 
 
 def get_locale(*args, **kwargs):
-    local = ZhHansLocalHelper(*args, **kwargs)
+    local = ZhHansLocal(*args, **kwargs)
     return local
 
 
