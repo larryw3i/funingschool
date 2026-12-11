@@ -24,6 +24,39 @@ from fnschool.queryutils import QParser
 
 
 class FNUpdateView(UpdateView):
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        delete_url_prefix = getattr(self, "delete_url_prefix", None)
+        if delete_url_prefix:
+            context["delete_url"] = reverse_lazy(
+                delete_url_prefix, kwargs={"pk": self.object.pk}
+            )
+            pass
+        return context
+
+    def get_language_code(self):
+        return self.request.LANGUAGE_CODE or "en-us"
+
+    def get_field_names(self):
+        field_names = [f.name for f in self.object._meta.fields]
+        return field_names
+
+    def get_initial(self):
+        initial = super().get_initial()
+        instance = self.get_object()
+        if instance.pk:
+            lang = self.get_language_code()
+            for field_name in self.get_field_names:
+                if field_name.endswith("_i18n"):
+                    field = getattr(instance, field_name, None)
+                    if field:
+                        initial[field_name] = field.get(lang, "") or ""
+                        pass
+                    pass
+                pass
+        return initial
+
     pass
 
 
@@ -91,6 +124,10 @@ class FNListView(ListView):
                     if f["name"] == sticky_column:
                         context["sticky_index"] = i
                         break
+                    pass
+                pass
+            pass
+
         return context
 
 

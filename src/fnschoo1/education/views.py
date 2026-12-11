@@ -149,26 +149,11 @@ class TeacherProfileUpdateView(LoginRequiredMixin, FNUpdateView):
     template_name = "education/teacher_profile/edit.html"
 
     def get_object(self, queryset=None):
+        queryset = queryset or TeacherProfile.objects
         if hasattr(self.request.user, "teacher_profile"):
-            object = TeacherProfile.objects.get(user=self.request.user)
+            object = queryset.get(user=self.request.user)
             return object
         return TeacherProfile(user=self.request.user)
-
-    def get_language_code(self):
-        return self.request.LANGUAGE_CODE or "en-us"
-
-    def get_initial(self):
-        initial = super().get_initial()
-        instance = self.get_object()
-        if instance.pk:
-            lang = self.get_language_code()
-            initial["name_i18n"] = (
-                instance.name_i18n.get(lang, "") if instance.name_i18n else ""
-            )
-            initial["alias_i18n"] = (
-                instance.alias_i18n.get(lang, "") if instance.alias_i18n else ""
-            )
-        return initial
 
     def form_valid(self, form):
         instance = self.get_object()
@@ -242,6 +227,7 @@ class TeacherLeaveUpdateView(TeacherRequiredMixin, FNUpdateView):
     form_class = TeacherLeaveUpdateForm
     template_name = "education/teacher_leave/edit.html"
     success_url = reverse_lazy("education:list_teacher_leaves")
+    delete_url_prefix = "education:delete_teacher_leave"
 
     def get_queryset(self):
         queryset = super().get_queryset()
@@ -251,9 +237,6 @@ class TeacherLeaveUpdateView(TeacherRequiredMixin, FNUpdateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["title"] = _("Edit Teacher Leave")
-        context["delete_url"] = reverse_lazy(
-            "education:delete_teacher_leave", kwargs={"pk": self.object.pk}
-        )
         return context
 
 
@@ -307,6 +290,7 @@ class CourseUpdateView(TeacherRequiredMixin, FNUpdateView):
     form_class = CourseUpdateForm
     template_name = "education/course/edit.html"
     success_url = reverse_lazy("education:list_courses")
+    delete_url_prefix = "education:delete_course"
 
     def get_queryset(self):
         # Only allow editing schools created by current user
@@ -320,9 +304,6 @@ class CourseUpdateView(TeacherRequiredMixin, FNUpdateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["title"] = _("Edit Course")
-        context["delete_url"] = reverse_lazy(
-            "education:delete_course", kwargs={"pk": self.object.pk}
-        )
         return context
 
 
@@ -425,17 +406,19 @@ class SchoolUpdateView(TeacherRequiredMixin, FNUpdateView):
     form_class = SchoolUpdateForm
     template_name = "education/school/edit.html"
     success_url = reverse_lazy("education:list_schools")
+    delete_url_prefix = "education:delete_school"
+
+    def get_object(self, queryset=None):
+        queryset = queryset or School.objects
+        object = queryset.get(pk=self.object.pk)
+        return object
 
     def get_queryset(self):
-        # Only allow editing schools created by current user
         return super().get_queryset().filter(creator__user=self.request.user)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["title"] = _("Edit School")
-        context["delete_url"] = reverse_lazy(
-            "education:delete_school", kwargs={"pk": self.object.pk}
-        )
         return context
 
 

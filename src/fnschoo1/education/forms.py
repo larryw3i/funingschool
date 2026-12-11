@@ -302,14 +302,6 @@ class SchoolReviewForm(forms.ModelForm):
         editable_fields = ["is_active", "activation_status_remark"]
 
         for field_name in self.fields:
-            self.fields[field_name].widget.attrs.setdefault("class", "")
-            if (
-                "form-control"
-                not in self.fields[field_name].widget.attrs["class"]
-            ):
-                self.fields[field_name].widget.attrs["class"] += " form-control"
-
-            # Disable all fields except the editable ones
             if field_name not in editable_fields:
                 self.fields[field_name].disabled = True
 
@@ -334,9 +326,9 @@ class SchoolUpdateForm(forms.ModelForm):
         exclude = [
             "is_active",
             "activation_status_remark",
-            "creator",  # Set automatically, should not be changed
-            "created_at",  # Auto-set timestamp
-            "updated_at",  # Auto-set timestamp
+            "creator",
+            "created_at",
+            "updated_at",
         ]
         widgets = {}
         for field_name in ["established_date", "abolished_date"]:
@@ -351,15 +343,19 @@ class SchoolUpdateForm(forms.ModelForm):
 
         widgets.update(
             {
+                "name_i18n": forms.TextInput(
+                    attrs={
+                        "class": "form-control json-form-control i18n-json-form-control"
+                    }
+                ),
                 "description": forms.Textarea(attrs={"rows": 4}),
-            }
+            },
         )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
     def clean_is_active(self):
-        """Validate is_active based on superior organization logic."""
         is_active = self.cleaned_data.get("is_active")
         superior = self.cleaned_data.get("superior_organization")
 
