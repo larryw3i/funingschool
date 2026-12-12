@@ -24,7 +24,6 @@ from fnschool.queryutils import QParser
 
 
 class FNUpdateView(UpdateView):
-
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         delete_url_prefix = getattr(self, "delete_url_prefix", None)

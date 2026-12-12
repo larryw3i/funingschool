@@ -155,7 +155,6 @@ class TeacherProfileUpdateView(LoginRequiredMixin, FNUpdateView):
         return TeacherProfile(user=self.request.user)
 
     def form_valid(self, form):
-        form = self.clean_i18n(form)
         object = form.save(commit=False)
         object.user = self.request.user
         object.save()

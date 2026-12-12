@@ -89,11 +89,9 @@ class FNModelForm(ModelForm):
                 continue
             if field_name not in self.cleaned_data:
                 continue
-
             _model = self._meta.model
             if field_name not in {f.name for f in _model._meta.fields}:
                 continue
-
             model_field = _model._meta.get_field(field_name)
             if not isinstance(model_field, models.JSONField):
                 continue
@@ -103,9 +101,14 @@ class FNModelForm(ModelForm):
             if isinstance(value, dict):
                 field_value = dict(value)
             else:
-                saved_field = getattr(instance, field_name, None)
+                saved_field = (
+                    _model.objects.filter(pk=instance.pk)
+                    .values_list(field_name, flat=True)
+                    .first()
+                    or {}
+                )
                 field_value = (
-                    dict(saved_field) if isinstance(saved_field, dict) else {}
+                    saved_field if isinstance(saved_field, dict) else {}
                 )
                 field_value[lang] = value
             setattr(instance, field_name, field_value)
