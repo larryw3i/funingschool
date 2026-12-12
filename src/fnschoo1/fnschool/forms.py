@@ -34,8 +34,8 @@ class FNModelForm(ModelForm):
         self.request = request
         super().__init__(*args, **kwargs)
 
-        for name, field in self.fields.items():
-            if name.endswith("_datetime"):
+        for field_name, field in self.fields.items():
+            if field_name.endswith("_datetime"):
                 field.widget = forms.DateTimeInput(
                     attrs={"type": "datetime-local"},
                     format="%Y-%m-%dT%H:%M",
@@ -43,21 +43,21 @@ class FNModelForm(ModelForm):
                 field.input_formats = ["%Y-%m-%dT%H:%M", "%Y-%m-%d %H:%M:%S"]
                 pass
 
-            elif name.endswith("_date"):
+            elif field_name.endswith("_date"):
                 field.widget = forms.DateInput(
                     attrs={"type": "date"}, format="%Y-%m-%d"
                 )
                 field.input_formats = ["%Y-%m-%d"]
                 pass
-            elif name.endswith("_time"):
+            elif field_name.endswith("_time"):
                 field.widget = forms.TimeInput(
                     attrs={"type": "time"}, format="%H:%M"
                 )
                 field.input_formats = ["%H:%M", "%H:%M:%S"]
                 pass
-            elif name.endswith("_i18n"):
-                model_field = self._meta.model._meta.get_field(name)
-                self.fields[name] = forms.CharField(
+            elif self._is_i18n_json_field(field_name):
+                model_field = self._meta.model._meta.get_field(field_name)
+                self.fields[field_name] = forms.CharField(
                     label=model_field.verbose_name,
                     help_text=model_field.help_text,
                     widget=forms.TextInput(
@@ -72,6 +72,22 @@ class FNModelForm(ModelForm):
             pass
         pass
 
+    def _is_i18n_json_field(self, field_name):
+        if not field_name.endswith("_i18n"):
+            return False
+        if (
+            getattr(self, "cleaned_data", None)
+            and field_name not in self.cleaned_data
+        ):
+            return False
+        _model = self._meta.model
+        if field_name not in {f.name for f in _model._meta.fields}:
+            return False
+        model_field = _model._meta.get_field(field_name)
+        if not isinstance(model_field, models.JSONField):
+            return False
+        return True
+
     def get_language_code(self):
         request = getattr(self, "request", None)
         if request is not None:
@@ -85,22 +101,14 @@ class FNModelForm(ModelForm):
         lang = self.get_language_code()
 
         for field_name in self.fields:
-            if not field_name.endswith("_i18n"):
+            if not self._is_i18n_json_field(field_name):
                 continue
-            if field_name not in self.cleaned_data:
-                continue
-            _model = self._meta.model
-            if field_name not in {f.name for f in _model._meta.fields}:
-                continue
-            model_field = _model._meta.get_field(field_name)
-            if not isinstance(model_field, models.JSONField):
-                continue
-
             value = self.cleaned_data[field_name]
             field_value = None
             if isinstance(value, dict):
                 field_value = dict(value)
             else:
+                _model = self._meta.model
                 saved_field = (
                     _model.objects.filter(pk=instance.pk)
                     .values_list(field_name, flat=True)

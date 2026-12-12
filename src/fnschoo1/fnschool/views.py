@@ -1,6 +1,7 @@
 from urllib.parse import unquote
 
 from django.contrib import messages
+from django.db import models
 from django.http import HttpResponse, QueryDict
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
@@ -46,13 +47,21 @@ class FNUpdateView(UpdateView):
         field_names = [f.name for f in self.object._meta.fields]
         return field_names
 
+    def _is_i18n_json_field(self, field_name):
+        if not field_name.endswith("_i18n"):
+            return False
+        if field_name not in {f.name for f in self.model._meta.fields}:
+            return False
+        model_field = self.model._meta.get_field(field_name)
+        return isinstance(model_field, models.JSONField)
+
     def get_initial(self):
         initial = super().get_initial()
         instance = self.get_object()
         if instance.pk:
             lang = self.get_language_code()
             for field_name in self.get_field_names():
-                if not field_name.endswith("_i18n"):
+                if not self._is_i18n_json_field(field_name):
                     continue
                 field_value = getattr(instance, field_name, None)
                 if not field_value or not isinstance(field_value, dict):
