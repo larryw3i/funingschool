@@ -35,26 +35,17 @@ class FNUpdateView(UpdateView):
             pass
         return context
 
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["request"] = self.request
+        return kwargs
+
     def get_language_code(self):
         return self.request.LANGUAGE_CODE or "en-us"
 
     def get_field_names(self):
         field_names = [f.name for f in self.object._meta.fields]
         return field_names
-
-    def form_valid(self, form):
-        object = self.get_object()
-        language_code = self.get_language_code()
-        for field_name in self.get_field_names():
-            if not field_name.endswith("_i18n"):
-                continue
-            saved_field = getattr(object, field_name, {})
-            if not isinstance(saved_field, dict):
-                saved_field = {}
-            saved_field[language_code] = form.cleaned_data[field_name]
-            form.cleaned_data[field_name] = saved_field
-            pass
-        return None
 
     def get_initial(self):
         initial = super().get_initial()

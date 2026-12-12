@@ -155,12 +155,10 @@ class TeacherProfileUpdateView(LoginRequiredMixin, FNUpdateView):
         return TeacherProfile(user=self.request.user)
 
     def form_valid(self, form):
-        super().form_valid(form)
+        form = self.clean_i18n(form)
         object = form.save(commit=False)
         object.user = self.request.user
         object.save()
-        print("object.name_i18n")
-        print(object.name_i18n)
         messages.success(self.request, _("Teacher profile saved successfully."))
         return redirect(self.get_success_url())
 

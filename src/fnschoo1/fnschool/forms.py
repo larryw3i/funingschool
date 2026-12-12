@@ -14,7 +14,7 @@ from django.contrib.sessions.models import Session
 from django.contrib.sites.shortcuts import get_current_site
 from django.core.exceptions import ValidationError
 from django.core.mail import EmailMessage
-from django.db import transaction
+from django.db import models, transaction
 from django.db.models import Q
 from django.forms import ModelForm
 from django.http import HttpResponse
@@ -30,7 +30,8 @@ from django.views.generic import CreateView
 
 class FNModelForm(ModelForm):
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, request=None, **kwargs):
+        self.request = request
         super().__init__(*args, **kwargs)
 
         for name, field in self.fields.items():
@@ -68,6 +69,53 @@ class FNModelForm(ModelForm):
                 )
             else:
                 pass
+            pass
+        pass
+
+    def get_language_code(self):
+        request = getattr(self, "request", None)
+        if request is not None:
+            return request.LANGUAGE_CODE or "en-us"
+        from django.utils.translation import get_language
+
+        return get_language() or "en-us"
+
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        lang = self.get_language_code()
+
+        for field_name in self.fields:
+            if not field_name.endswith("_i18n"):
+                continue
+            if field_name not in self.cleaned_data:
+                continue
+
+            _model = self._meta.model
+            if field_name not in {f.name for f in _model._meta.fields}:
+                continue
+
+            model_field = _model._meta.get_field(field_name)
+            if not isinstance(model_field, models.JSONField):
+                continue
+
+            value = self.cleaned_data[field_name]
+            field_value = None
+            if isinstance(value, dict):
+                field_value = dict(value)
+            else:
+                saved_field = getattr(instance, field_name, None)
+                field_value = (
+                    dict(saved_field) if isinstance(saved_field, dict) else {}
+                )
+                field_value[lang] = value
+            setattr(instance, field_name, field_value)
+
+        if commit:
+            instance.save()
+            self._save_m2m()
+        else:
+            self.save_m2m = self._save_m2m
+        return instance
 
     pass
 
