@@ -60,7 +60,7 @@ from openpyxl.utils import get_column_letter
 
 from .decorators import canteen_manager_required
 from .forms import (
-    CanteenManagerProfileForm,
+    CanteenManagerProfileUpdateForm,
     CategoryForm,
     ConsumptionForm,
     IngredientForm,
@@ -147,11 +147,6 @@ date_patterns = [
     (r"\b\d{4}\.\d{2}\.\d{2}\b", "%Y.%m.%d"),
     (r"\b\d{8}\b", "%Y%m%d"),
 ]
-
-
-def edit_canteen_manager(request):
-
-    pass
 
 
 def get_decimal_places(decimal_number):
@@ -614,226 +609,26 @@ class IngredientListView(CanteenManagerRequiredMixin, FNListView):
         return context
 
 
-@canteen_manager_required
-def list_ingredients(request):
-    search_params = get_search_params_from_cookie(request)
-    search_query = search_params.get("q", None)
-    search_query_cp = search_query or ""
-    fields = [
-        f
-        for f in Ingredient._meta.fields
-        if f.name in IngredientForm._meta.fields
-    ]
-    context = {}
+class IngredientListView(CanteenManagerRequiredMixin, FNListView):
+    model = Ingredient
+    template_name = "canteen/ingredient/list.html"
+    context_object_name = "ingredients"
 
-    ingredients = Ingredient.objects
-    queries = Q(user=request.user)
-    search_query_dates = []
-    if search_query:
-        for pattern, fmt in date_patterns:
-            matches = re.findall(pattern, search_query)
-            for match in matches:
-                try:
-                    date_obj = datetime.strptime(match, fmt).date()
-                    search_query_dates.append(date_obj)
-                    search_query = search_query.replace(match, "")
-                except ValueError:
-                    continue
+    new_item_url = "canteen:create_ingredient"
+    update_url_prefix = "canteen:edit_ingredient"
+    sticky_column = "name"
 
-        if len(search_query_dates) > 1:
-            queries &= Q(storage_date__gte=min(search_query_dates))
-            queries &= Q(storage_date__lte=max(search_query_dates))
-        elif len(search_query_dates) == 1:
-            queries &= Q(storage_date=search_query_dates[0])
+    paginate_by = 10
+    paginate_orphans = 2
 
-        unit_names = (
-            Ingredient.objects.filter(user=request.user)
-            .values("quantity_unit_name")
-            .distinct()
-        )
-        unit_names = [
-            c.get("quantity_unit_name")
-            for c in unit_names
-            if c.get("quantity_unit_name") in str(search_query)
-        ]
-        for unit_name in unit_names:
-            queries &= Q(quantity_unit_name__icontains=unit_name)
-            search_query = search_query.replace(unit_name, "")
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        queryset = queryset.filter(Q(user=self.request.user))
+        return queryset
 
-        categories = (
-            Ingredient.objects.filter(user=request.user)
-            .values("category__name")
-            .distinct()
-        )
-
-        categories_new = []
-        for c in categories:
-            category__name = c.get("category__name")
-            if category__name and category__name in search_query:
-                categories_new.append(category__name)
-
-        categories = categories_new
-
-        for category in categories:
-            queries &= Q(category__name__icontains=category)
-            search_query = search_query.replace(category, "")
-
-        meal_types = (
-            Ingredient.objects.filter(user=request.user)
-            .values("meal_type__name")
-            .distinct()
-        )
-        meal_types = [
-            m.get("meal_type__name")
-            for m in meal_types
-            if m.get("meal_type__name") in search_query
-        ]
-        for meal_type in meal_types:
-            queries &= Q(meal_type__name__icontains=meal_type)
-            search_query = search_query.replace(meal_type, "")
-
-        nums = re.findall(r"\d+(?:\.\d+)?", search_query)
-        nums_cp = nums
-        nums = [Decimal(n) for n in nums]
-        if not nums:
-            pass
-        elif len(nums) > 1:
-            num_range = [min(nums), max(nums)]
-            queries &= Q(quantity__range=num_range) | Q(
-                total_price__range=num_range
-            )
-        else:
-            num = nums[0]
-            queries &= Q(quantity=num) | Q(total_price=num)
-        for n in nums_cp:
-            search_query = search_query.replace(n, "")
-
-        names = re.split(r"\s+", search_query)
-        name_queries = Q()
-        for name in names:
-            name_queries |= Q(name__icontains=name)
-        queries &= name_queries
-
-    if search_params and "category" in search_params:
-        category_id = search_params["category"]
-        if category_id == "None":
-            queries &= Q(category=None)
-            pass
-        else:
-            category_id = (
-                int(category_id) if category_id.isnumeric() else category_id
-            )
-            queries &= Q(category__id=category_id)
-            pass
-        context.update({"selected_category": category_id})
-    else:
-        context.update({"selected_category": None})
-
-    if search_params and "meal_type" in search_params:
-        meal_type_id = search_params["meal_type"]
-        if meal_type_id == "None":
-            queries &= Q(meal_type=None)
-            pass
-        else:
-            meal_type_id = (
-                int(meal_type_id) if meal_type_id.isnumeric() else meal_type_id
-            )
-            queries &= Q(meal_type__id=meal_type_id)
-            pass
-        context.update({"selected_meal_type": meal_type_id})
-    else:
-        context.update({"selected_meal_type": None})
-
-    ingredients = ingredients.filter(queries)
-
-    if ingredients.count():
-        orders = get_ordering_from_cookie(request, model=Ingredient)
-        if len(orders) < 1:
-            ingredients = ingredients.order_by("storage_date", "category")
-        else:
-            ingredients = ingredients.order_by(*orders)
-
-    page_size = int(search_params.get("page_size", 10))
-    ingredients_len = len(ingredients)
-    paginator = Paginator(ingredients, page_size)
-    page_number = int(search_params.get("page", 1))
-    page_obj = paginator.get_page(page_number)
-
-    meal_types = list(
-        set(
-            [
-                i.meal_type
-                for i in ingredients
-                if i.meal_type and not i.meal_type.is_disabled
-            ]
-        )
-    )
-    total_price_title = ""
-    total_price = Decimal("0.0")
-    storage_months = (
-        Ingredient.objects.annotate(month=TruncMonth("storage_date"))
-        .values_list("month", flat=True)
-        .distinct()
-    )
-
-    storage_months = sorted(storage_months, reverse=True)
-
-    for month in storage_months:
-        month_total_price = Decimal("0.0")
-        month_total_price_title = ""
-
-        for meal_type in meal_types:
-            meal_type_total_price = sum(
-                ingredients.filter(
-                    Q(meal_type=meal_type)
-                    & Q(storage_date__year=month.year)
-                    & Q(storage_date__month=month.month)
-                ).values_list("total_price", flat=True)
-            )
-            meal_type_total_price = Decimal(meal_type_total_price)
-            month_total_price += meal_type_total_price
-            total_price += meal_type_total_price
-            month_total_price_title += "+" + _(
-                "{meal_type}:{meal_type_total_price}"
-            ).format(
-                meal_type=meal_type.name,
-                meal_type_total_price=meal_type_total_price.normalize(),
-            )
-            pass
-
-        total_price_title += (
-            "\n"
-            + _("{month}:{total_price}").format(
-                month=_("{year}.{month}").format(
-                    year=month.year, month=f"{month.month:0>2}"
-                ),
-                total_price=month_total_price.normalize(),
-            )
-            + "="
-        ) + month_total_price_title[1:]
-        month_total_price_title = None
-        month_total_price = None
-
-    total_price_title = str(total_price.normalize()) + total_price_title
-    categories = Category.objects.filter(
-        user=request.user, is_disabled=False
-    ).all()
-    meal_types = MealType.objects.filter(
-        user=request.user, is_disabled=False
-    ).all()
-
-    context.update(
-        {
-            "page_obj": page_obj,
-            "search_query": search_query_cp,
-            "page_size": page_size,
-            "total_price_title": total_price_title,
-            "ingredients_len": ingredients_len,
-            "categories": categories,
-            "meal_types": meal_types,
-        }
-    )
-    return render(request, "canteen/ingredient/list.html", context)
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["title"] = _("Ingredients' List")
 
 
 def create_ingredients(request):
@@ -1275,6 +1070,58 @@ class IngredientCreateView(LoginRequiredMixin, FNCreateView):
         return super().form_valid(form)
 
 
+class CanteenManagerProfileUpdateView(
+    CanteenManagerRequiredMixin, FNUpdateView
+):
+    model = CanteenManagerProfile
+    form_class = CanteenManagerProfileUpdateForm
+    template_name = "canteen/canteen_manager_profile/edit.html"
+
+    def get_object(self, queryset=None):
+        queryset = queryset or CanteenManagerProfile.objects
+        if hasattr(self.request.user, "canteen_manager_profile"):
+            object = queryset.get(user=self.request.user)
+            return object
+        return CanteenManagerProfile(user=self.request.user)
+
+    def form_valid(self, form):
+        object = form.save(commit=False)
+        object.user = self.request.user
+        object.save()
+        messages.success(
+            self.request, _("Canteen manager profile saved successfully.")
+        )
+        return redirect(self.get_success_url())
+
+    def get_success_url(self):
+        next_url = self.request.POST.get("next") or self.request.GET.get("next")
+        if next_url:
+            return next_url
+        return reverse_lazy("canteen:edit_canteen_manager_profile")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        instance = self.get_object()
+        is_create = not bool(instance.pk)
+        context.update(
+            {
+                "user": self.request.user,
+                "is_create": is_create,
+                "next": self.request.GET.get("next", ""),
+            }
+        )
+        context.update(
+            {
+                "title": (
+                    _("Create New Profile") if is_create else _("Edit Profile")
+                )
+            }
+        )
+        return context
+
+    pass
+
+
 @login_required
 def edit_canteen_manager_profile(request):
     if hasattr(request.user, "canteen_manager_profile"):
@@ -1283,7 +1130,7 @@ def edit_canteen_manager_profile(request):
         instance = None
 
     if request.method == "POST":
-        form = CanteenManagerProfileForm(request.POST, instance=instance)
+        form = CanteenManagerProfileUpdateForm(request.POST, instance=instance)
         next_url = request.POST.get("next")
 
         if form.is_valid():
@@ -1299,7 +1146,7 @@ def edit_canteen_manager_profile(request):
                 return redirect(next_url)
             return redirect("canteen:list_ingredients")
     else:
-        form = CanteenManagerProfileForm(instance=instance)
+        form = CanteenManagerProfileUpdateForm(instance=instance)
         next_url = request.GET.get("next", "")
 
     return render(

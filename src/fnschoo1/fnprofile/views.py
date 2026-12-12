@@ -32,11 +32,11 @@ from fnschool.cookieutils import (
 
 from .fntoken import account_activation_token
 from .forms import (
-    FnemailAddForm,
+    FnemailCreateForm,
     FnemailDeleteForm,
-    FnemailEditForm,
+    FnemailUpdateForm,
     FnuserLoginForm,
-    FnuserSetPasswordForm,
+    FnuserPasswordSetForm,
     FnuserSignupForm,
     FnuserUpdateForm,
 )
@@ -228,7 +228,7 @@ def edit_fnprofile(request):
             return HttpResponse("Not Found", status=404)
         user = get_object_or_404(Fnuser, pk=user_id)
         if request.method == "POST":
-            form = FnuserSetPasswordForm(user, request.POST)
+            form = FnuserPasswordSetForm(user, request.POST)
             if form.is_valid():
                 if not user.verify_reset_password_token(reset_password_token):
                     return HttpResponse("Not Found", status=404)
@@ -273,7 +273,7 @@ def edit_fnprofile(request):
             + reset_password_token
         )
 
-        form = FnuserSetPasswordForm(user)
+        form = FnuserPasswordSetForm(user)
         return render(
             request,
             "fnprofile/fnuser/set_password.html",
@@ -353,7 +353,7 @@ def list_emails(request):
 def new_email(request):
     user = request.user
     if request.method == "POST":
-        form = FnemailAddForm(request.POST, request=request)
+        form = FnemailCreateForm(request.POST, request=request)
         if form.is_valid():
             try:
                 with transaction.atomic():
@@ -387,13 +387,13 @@ def new_email(request):
                     "email", _("Failed to add email. Please try again.")
                 )
     else:
-        form = FnemailAddForm(request=request)
+        form = FnemailCreateForm(request=request)
 
     context = {
         "form": form,
     }
 
-    return render(request, "fnprofile/fnemail/new.html", context)
+    return render(request, "fnprofile/fnemail/create.html", context)
 
 
 @login_required
@@ -510,7 +510,7 @@ def edit_email(request, email_id):
                 pass
 
         elif request.method == "POST":
-            form = FnemailEditForm(
+            form = FnemailUpdateForm(
                 request.POST, instance=email, request=request
             )
             if not form.is_valid():
@@ -529,7 +529,7 @@ def edit_email(request, email_id):
 
     if not form:
         if request.method == "POST":
-            form = FnemailEditForm(
+            form = FnemailUpdateForm(
                 request.POST, request=request, instance=email
             )
             if not form.is_valid():
@@ -571,7 +571,7 @@ def edit_email(request, email_id):
                 return render(request, "close.html")
                 return redirect("fnprofile:list_emails")
         else:
-            form = FnemailEditForm(instance=email, request=request)
+            form = FnemailUpdateForm(instance=email, request=request)
 
     username = form.instance.user.username
     username = (

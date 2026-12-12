@@ -3,6 +3,7 @@ from datetime import date, datetime
 from django import forms
 from django.db.models import CheckConstraint, Q, Sum
 from fnschool import _
+from fnschool.forms import FNModelForm
 
 from .models import (
     CanteenManagerProfile,
@@ -166,24 +167,19 @@ class MealTypeForm(forms.ModelForm):
         fields = ["name", "abbreviation", "is_disabled"]
 
 
-class CanteenManagerProfileForm(forms.ModelForm):
+class CanteenManagerProfileUpdateForm(FNModelForm):
     class Meta:
         model = CanteenManagerProfile
-        fields = [
-            "affiliation",
-            "superior_department",
-        ]
-        widgets = {
-            "affiliation": forms.TextInput(attrs={"class": "form-control"}),
-            "superior_department": forms.TextInput(
-                attrs={"class": "form-control"}
-            ),
-        }
+        fields = "__all__"
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        for field in self.fields.values():
-            field.widget.attrs.update({"class": "form-control"})
+        for field_name in [
+            "user",
+        ]:
+            self.fields.pop(field_name)
+            pass
+        pass
 
 
 # The end.

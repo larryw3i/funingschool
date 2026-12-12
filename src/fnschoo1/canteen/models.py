@@ -35,6 +35,67 @@ class CanteenManagerProfile(models.Model):
         verbose_name=_("Superior department"),
     )
 
+    nationality = models.CharField(
+        _("Nationality"),
+        max_length=64,
+        blank=True,
+        null=True,
+        help_text=_("Nationality of the user"),
+    )
+
+    household_province = models.CharField(
+        _("Household Province"),
+        max_length=64,
+        blank=True,
+        null=True,
+        help_text=_("Household registration province"),
+    )
+    household_state_or_prefecture = models.CharField(
+        _("Household State / Prefecture"),
+        max_length=64,
+        blank=True,
+        null=True,
+        help_text=_("Household registration state or prefecture"),
+    )
+    household_county_or_city = models.CharField(
+        _("Household County / City"),
+        max_length=64,
+        blank=True,
+        null=True,
+        help_text=_("Household registration county or city"),
+    )
+    household_township = models.CharField(
+        _("Household Township"),
+        max_length=64,
+        blank=True,
+        null=True,
+        help_text=_("Household registration township"),
+    )
+    household_village_group = models.CharField(
+        _("Household Village Group"),
+        max_length=128,
+        blank=True,
+        null=True,
+        help_text=_("Household registration village group"),
+    )
+
+    household_note = models.TextField(
+        _("Household Note"),
+        max_length=512,
+        blank=True,
+        null=True,
+        help_text=_("Household registration note"),
+    )
+
+    created_at = models.DateTimeField(
+        _("Created At"),
+        auto_now_add=True,
+    )
+    updated_at = models.DateTimeField(
+        _("Updated At"),
+        auto_now=True,
+    )
+
     class Meta:
         verbose_name = _("Manager information")
         verbose_name_plural = _("Manager information")

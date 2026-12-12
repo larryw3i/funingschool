@@ -88,7 +88,7 @@ urlpatterns = [
     ),
     path(
         "list_ingredients",
-        views.list_ingredients,
+        views.IngredientListView.as_view(),
         name="list_ingredients",
     ),
     path(
@@ -113,7 +113,7 @@ urlpatterns = [
     ),
     path(
         "edit_canteen_manager_profile",
-        views.edit_canteen_manager_profile,
+        views.CanteenManagerProfileUpdateView.as_view(),
         name="edit_canteen_manager_profile",
     ),
 ]

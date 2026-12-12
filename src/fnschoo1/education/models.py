@@ -411,6 +411,7 @@ class TeacherLeave(models.Model):
         related_name="leaves",
         help_text=_("Teacher requesting leave"),
     )
+
     start_datetime = models.DateTimeField(
         _("Start Time"),
         help_text=_("Leave start date and time"),
@@ -419,6 +420,7 @@ class TeacherLeave(models.Model):
         _("End Time"),
         help_text=_("Leave end date and time"),
     )
+
     reason = models.TextField(
         _("Reason"),
         help_text=_("Reason for leave"),

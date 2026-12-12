@@ -142,7 +142,13 @@ function open_small_window(url) {
   var _left_ = left
   var _top_ = _top
 
-  var windowFeatures = `width=${_width_},height=${_height_},left=${_left_},top=${_top_},resizable=yes,scrollbars=yes`
+  var windowFeatures =
+    `width=${_width_}` +
+    `,height=${_height_}` +
+    `,left=${_left_}` +
+    `,top=${_top_},` +
+    `resizable=yes` +
+    `,scrollbars=yes`
   window.open(url, 'small_window', windowFeatures)
 }
 

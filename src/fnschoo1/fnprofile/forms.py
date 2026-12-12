@@ -395,12 +395,12 @@ class FnuserUpdateForm(ModelForm):
         return cleaned_data
 
 
-class FnuserSetPasswordForm(SetPasswordForm):
+class FnuserPasswordSetForm(SetPasswordForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
 
-class FnemailAddForm(forms.ModelForm):
+class FnemailCreateForm(forms.ModelForm):
     class Meta:
         model = Fnemail
         fields = ["email"]
@@ -452,7 +452,7 @@ class FnemailAddForm(forms.ModelForm):
         return email
 
 
-class FnemailEditForm(forms.ModelForm):
+class FnemailUpdateForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         self.request = kwargs.pop("request")
