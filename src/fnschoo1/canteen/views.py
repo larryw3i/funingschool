@@ -1122,43 +1122,4 @@ class CanteenManagerProfileUpdateView(
     pass
 
 
-@login_required
-def edit_canteen_manager_profile(request):
-    if hasattr(request.user, "canteen_manager_profile"):
-        instance = request.user.canteen_manager_profile
-    else:
-        instance = None
-
-    if request.method == "POST":
-        form = CanteenManagerProfileUpdateForm(request.POST, instance=instance)
-        next_url = request.POST.get("next")
-
-        if form.is_valid():
-            canteen_manager_profile = form.save(commit=False)
-            if not instance:
-                canteen_manager_profile.user = request.user
-            canteen_manager_profile.save()
-            messages.success(
-                request, _("Canteen manager profile saved successfully.")
-            )
-
-            if next_url:
-                return redirect(next_url)
-            return redirect("canteen:list_ingredients")
-    else:
-        form = CanteenManagerProfileUpdateForm(instance=instance)
-        next_url = request.GET.get("next", "")
-
-    return render(
-        request,
-        "canteen/canteen_manager_profile/edit.html",
-        {
-            "form": form,
-            "user": request.user,
-            "is_create": instance is None,
-            "next": next_url,
-        },
-    )
-
-
 # The end.

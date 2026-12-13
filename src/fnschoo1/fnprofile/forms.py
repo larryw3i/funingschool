@@ -395,7 +395,7 @@ class FnuserUpdateForm(ModelForm):
         return cleaned_data
 
 
-class FnuserPasswordSetForm(SetPasswordForm):
+class FnuserPasswordUpdateForm(SetPasswordForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 

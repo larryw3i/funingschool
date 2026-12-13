@@ -124,8 +124,6 @@ class FNModelForm(ModelForm):
         if commit:
             instance.save()
             self._save_m2m()
-        else:
-            self.save_m2m = self._save_m2m
         return instance
 
     pass

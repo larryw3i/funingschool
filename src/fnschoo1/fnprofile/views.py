@@ -36,7 +36,7 @@ from .forms import (
     FnemailDeleteForm,
     FnemailUpdateForm,
     FnuserLoginForm,
-    FnuserPasswordSetForm,
+    FnuserPasswordUpdateForm,
     FnuserSignupForm,
     FnuserUpdateForm,
 )
@@ -185,10 +185,10 @@ def delete_sessions(user):
 def fnprofile_log_out(request):
     logout_token = request.GET.get("logout_token", None)
     if logout_token:
-        user_id_r = request.GET.get("user_id", None)
-        if not user_id_r:
+        user_id_enc = request.GET.get("user_id", None)
+        if not user_id_enc:
             return HttpResponse("Not Found", status=404)
-        user_id = force_str(urlsafe_base64_decode(user_id_r))
+        user_id = force_str(urlsafe_base64_decode(user_id_enc))
         user = get_object_or_404(Fnuser, pk=user_id)
         delete_sessions(user)
         messages.info(request, _("You account has been loged out."))
@@ -212,7 +212,9 @@ def edit_fnprofile(request):
         messages.info(
             request,
             _(
-                "A password reset email has been sent to your email address. Please reset your password according to the instructions in the email."
+                "A password reset email has been sent to your email address. "
+                + "Please reset your password according to the instructions "
+                + "in the email."
             ),
         )
 
@@ -222,13 +224,13 @@ def edit_fnprofile(request):
 
     reset_password_token = request.GET.get("reset_password_token", None)
     if reset_password_token:
-        user_id_r = request.GET.get("user_id", None)
-        user_id = force_str(urlsafe_base64_decode(user_id_r))
+        user_id_enc = request.GET.get("user_id", None)
+        user_id = force_str(urlsafe_base64_decode(user_id_enc))
         if not user_id:
             return HttpResponse("Not Found", status=404)
         user = get_object_or_404(Fnuser, pk=user_id)
         if request.method == "POST":
-            form = FnuserPasswordSetForm(user, request.POST)
+            form = FnuserPasswordUpdateForm(user, request.POST)
             if form.is_valid():
                 if not user.verify_reset_password_token(reset_password_token):
                     return HttpResponse("Not Found", status=404)
@@ -243,8 +245,9 @@ def edit_fnprofile(request):
 
         if not user.verify_reset_password_token(reset_password_token):
             return HttpResponse("Not Found", status=404)
+
         delete_sessions(user)
-        generate_password = request.GET.get("generate", "0") == "1"
+        generate_password = request.GET.get("generate", None)
         if generate_password:
             generated_password = make_password(None)
             user.reset_password_token = None
@@ -268,12 +271,12 @@ def edit_fnprofile(request):
             + current_site.domain
             + reverse("fnprofile:edit_profile")
             + "?user_id="
-            + user_id_r
+            + user_id_enc
             + "&reset_password_token="
             + reset_password_token
         )
 
-        form = FnuserPasswordSetForm(user)
+        form = FnuserPasswordUpdateForm(user)
         return render(
             request,
             "fnprofile/fnuser/set_password.html",
