@@ -305,27 +305,34 @@ $(document).ready(function () {
 })
 
 $(document).ready(function () {
-  var edit_btn_group = $('.edit-btn-group');
-  var footer = $('footer.fixed-bottom');
-  var form_container = $('.form-container');
+  var edit_btn_group = $('.edit-btn-group')
+  var footer = $('footer.fixed-bottom')
+  var form_container = $('.form-container')
 
   function fix_edit_btn_group() {
-    if (!edit_btn_group.length || !footer.length) return;
-    var footer_height = footer.outerHeight(true);
+    if (!edit_btn_group.length || !footer.length) return
+    var footer_height = footer.outerHeight(true)
     edit_btn_group.css({
       position: 'fixed',
       bottom: footer_height + 'px',
-      zIndex: 1030
-    });
+      zIndex: 1030,
+    })
 
     if (form_container.length) {
-      var btn_group_height = edit_btn_group.outerHeight(true);
-      form_container.css('padding-bottom', (btn_group_height )+ 'px');
+      var btn_group_height = edit_btn_group.outerHeight(true)
+      form_container.css('padding-bottom', btn_group_height + 'px')
     }
   }
 
-  fix_edit_btn_group();
-  $(window).on('scroll resize', fix_edit_btn_group);
-});
+  fix_edit_btn_group()
+  $(window).on('scroll resize', fix_edit_btn_group)
+})
+
+$(document).ready(function () {
+  $('.cancel-btn').on('click', function (e) {
+    e.preventDefault()
+    history.back()
+  })
+})
 
 // The end.

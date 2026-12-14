@@ -33,6 +33,10 @@ class FNUpdateView(UpdateView):
                 delete_url_prefix, kwargs={"pk": self.object.pk}
             )
             pass
+        context["form_action_url"] = form_action = getattr(
+            self, "form_action_url", self.request.get_full_path()
+        )
+
         return context
 
     def get_form_kwargs(self):

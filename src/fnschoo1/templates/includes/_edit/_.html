@@ -6,12 +6,16 @@
 {% endblock %}
 {% block content %}
   <div class="container form-container mt-4">
-    <form method="post" enctype="multipart/form-data">
+    <form method="post"
+          enctype="multipart/form-data"
+          action='{{ form_action_url }}'>
       {% csrf_token %}
       {{ form|crispy }}
-      <div class="btn-group edit-btn-group" role="group" aria-label="{% trans 'Actions' %}">
+      <div class="btn-group edit-btn-group"
+           role="group"
+           aria-label="{% trans 'Actions' %}">
         <button type="submit" class="btn btn-primary">{% trans "Save" %}</button>
-        <a href="{% url 'education:list_schools' %}" class="btn btn-secondary">{% trans "Cancel" %}</a>
+        <a class="btn btn-secondary cancel-btn">{% trans "Cancel" %}</a>
         {% include 'includes/_delete_button.html' %}
       </div>
     </form>
