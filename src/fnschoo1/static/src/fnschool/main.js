@@ -295,6 +295,7 @@ $(document).ready(function () {
   var $app_navigation = $('.app-navigation')
   var $fnschool_navbar = $('.fnschool-navbar')
   var $main_container = $('main.container')
+  var indicated = false
 
   $app_navigation.find('a').each(function (index, element) {
     if (
@@ -302,10 +303,20 @@ $(document).ready(function () {
       window.location.pathname + window.location.search
     ) {
       $(element).addClass('bg-danger')
+      indicated = true
     } else {
       $(element).addClass('bg-primary')
     }
   })
+  if (!indicated) {
+    $app_navigation.append(
+      $('<a>', {
+        type: 'button',
+        class: 'btn btn-danger',
+        text: document.title.trim(),
+      })
+    )
+  }
 
   if (!$app_navigation.length || !$fnschool_navbar.length) return
 
