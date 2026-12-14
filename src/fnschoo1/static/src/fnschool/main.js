@@ -292,7 +292,11 @@ $(document).ready(function () {
 })
 
 $(document).ready(function () {
-  $('.app-navigation a').each(function (index, element) {
+  var $app_navigation = $('.app-navigation')
+  var $fnschool_navbar = $('.fnschool-navbar')
+  var $main_container = $('main.container')
+
+  $app_navigation.find('a').each(function (index, element) {
     if (
       $(element).attr('href') ===
       window.location.pathname + window.location.search
@@ -302,6 +306,25 @@ $(document).ready(function () {
       $(element).addClass('bg-primary')
     }
   })
+
+  if (!$app_navigation.length || !$fnschool_navbar.length) return
+
+  function fix_app_navigation() {
+    var fnschool_navbar_height = $fnschool_navbar.outerHeight(true) || 0
+    var app_navigation_height = $app_navigation.outerHeight() || 0
+    $app_navigation.css({
+      position: 'fixed',
+      top: fnschool_navbar_height + 'px',
+      zIndex: 10,
+    })
+    $main_container.css(
+      'padding-top',
+      fnschool_navbar_height + app_navigation_height + 'px'
+    )
+  }
+
+  fix_app_navigation()
+  $(window).on('resize', fix_app_navigation)
 })
 
 $(document).ready(function () {
@@ -315,7 +338,7 @@ $(document).ready(function () {
     edit_btn_group.css({
       position: 'fixed',
       bottom: footer_height + 'px',
-      zIndex: 1030,
+      zIndex: 10,
     })
 
     if (form_container.length) {

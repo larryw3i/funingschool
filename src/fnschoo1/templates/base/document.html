@@ -27,8 +27,9 @@
     <script src="{% static 'node_modules/bootstrap5/js/bootstrap.bundle.min.js' %}"></script>
     <script src="{% static 'node_modules/jquery/jquery.min.js' %}"></script>
     <script src="{% static 'node_modules/popperjs2/popper.min.js' %}"></script>
-    {% if APP_NAME %}
-      <script src="{% static 'src/fnschool/' %}{{ APP_NAME }}/main.js"></script>
+    <script src="{% static 'src/fnschool/main.js' %}"></script>
+    {% if APP_MAIN_JS_STATIC %}
+      <script src="{% static APP_MAIN_JS_STATIC %}"></script>
     {% endif %}
     {% include 'base/_js.html' %}
     {% include 'base/_css.html' %}
@@ -38,6 +39,7 @@
       {% include 'includes/_header.html' %}
     </header>
     <main class="container" data-bs-scroll="true" data-bs-backdrop="false">
+      {% include NAVIGATION_TEMPLATE %}
       {% block content %}{% endblock %}
     </main>
     <footer class="py-3 bg-dark fixed-bottom border-top border-success">

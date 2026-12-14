@@ -92,7 +92,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.i18n",
                 ## fnschool ##
-                "fnschool.context_processors.settings",
+                "fnschool.context_processors.fnschool_context",
             ],
             "builtins": [
                 "django.templatetags.i18n",
