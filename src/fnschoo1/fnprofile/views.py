@@ -360,7 +360,6 @@ def new_email(request):
         if form.is_valid():
             try:
                 with transaction.atomic():
-
                     email = form.save(commit=False)
                     email.user = user
                     email.save()

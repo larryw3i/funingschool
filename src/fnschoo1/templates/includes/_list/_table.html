@@ -1,0 +1,52 @@
+{# includes/_list_table.html #}
+{% load i18n %}
+{% load fnschool_tags %}
+{% load crispy_forms_tags %}
+
+
+{% if object_list %}
+  {% include 'includes/_list_search.html' %}
+{% endif %}
+<div class='table-wrapper table-container'>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        {% for f in fields %}
+          <th class='{% if sticky_index is not None and forloop.counter0 <= sticky_index %}sticky-cell{% endif %} sortable-header'
+              onclick='set_ordering_to_cookie("{{ f.name }}")'>
+            {% if f.name in ordering %}&#8593;{% endif %}
+            {% if '-'|add:f.name in ordering %}&#8595;{% endif %}
+            {{ f.verbose_name }}
+          </th>
+        {% endfor %}
+        <th class='sticky-right'>
+          {% if new_item_url %}
+            <a href="{{ new_item_url }}"
+               target="{{ new_item_url }}"
+               class="text-link sticky-right">{{ new_item_label }}</a>
+          {% endif %}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for obj in object_list %}
+        <tr>
+          {% for f in fields %}
+            <td class='{% if sticky_index is not None and forloop.counter0 <= sticky_index %}sticky-cell{% endif %}'>{% auto_format obj f.name %}</td>
+          {% endfor %}
+          <td class='sticky-right'>
+            {% if update_url_prefix %}
+              <a href="{% url update_url_prefix pk=obj.pk %}">{% trans "Edit" %}</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="{{ fields|length }}">{% trans "No data found." %}</td>
+          <td></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "includes/_paginator.html" %}

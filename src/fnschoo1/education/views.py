@@ -393,7 +393,7 @@ class SchoolUpdateView(TeacherRequiredMixin, FNUpdateView):
 
     def get_object(self, queryset=None):
         queryset = queryset or School.objects
-        object = queryset.get(pk=self.object.pk)
+        object = queryset.get(pk=self.kwargs["pk"])
         return object
 
     def get_queryset(self):
