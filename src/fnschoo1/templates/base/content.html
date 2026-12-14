@@ -28,8 +28,10 @@
     <script src="{% static 'node_modules/bootstrap5/js/bootstrap.bundle.min.js' %}"></script>
     <script src="{% static 'node_modules/jquery/jquery.min.js' %}"></script>
     <script src="{% static 'node_modules/popperjs2/popper.min.js' %}"></script>
-
     <script src="{% static 'src/fnschool/main.js' %}"></script>
+    {% if APP_NAME %}
+      <script src="{% static 'src/fnschool/' %}{{ APP_NAME }}/main.js"></script>
+    {% endif %}
     {% include 'base/_js.html' %}
     {% include 'base/_css.html' %}
   </head>
