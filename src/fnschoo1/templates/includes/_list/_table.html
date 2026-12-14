@@ -18,8 +18,7 @@
         {% endfor %}
         <th class='sticky-right'>
           {% if new_item_url %}
-            <a href="{{ new_item_url }}"
-               target="{{ new_item_url }}"
+            <a onclick="window.open('{{ new_item_url }}', '{{ new_item_url }}')"
                class="text-link sticky-right">{{ new_item_label }}</a>
           {% endif %}
         </th>
@@ -33,7 +32,10 @@
           {% endfor %}
           <td class='sticky-right'>
             {% if update_url_prefix %}
-              <a href="{% url update_url_prefix pk=obj.pk %}">{% trans "Edit" %}</a>
+              <a class='text-link'
+                 onclick="window.open('{% url update_url_prefix pk=obj.pk %}','{{ update_url_prefix }}')">
+                {% trans "Edit" %}
+              </a>
             {% endif %}
           </td>
         </tr>

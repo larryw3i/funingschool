@@ -365,7 +365,9 @@ $(document).ready(function () {
 $(document).ready(function () {
   $('.cancel-btn').on('click', function (e) {
     e.preventDefault()
-    history.back()
+    if (window.opener) {
+      window.close()
+    }
   })
 })
 

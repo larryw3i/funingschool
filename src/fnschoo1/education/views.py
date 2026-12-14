@@ -170,12 +170,16 @@ class TeacherProfileUpdateView(LoginRequiredMixin, FNUpdateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         instance = self.get_object()
+        is_create = not bool(instance.pk)
         context.update(
             {
                 "user": self.request.user,
-                "is_create": not bool(instance.pk),
+                "is_create": is_create,
                 "next": self.request.GET.get("next", ""),
             }
+        )
+        context.update(
+            {"title": _("Update Profile") if is_create else _("Edit Profile")}
         )
         return context
 
