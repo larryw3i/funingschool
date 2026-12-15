@@ -239,7 +239,7 @@ class TeacherLeaveCreateView(TeacherRequiredMixin, FNCreateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["title"] = _("Request Leave")
+        context["title"] = _("New Leave Request")
         return context
 
 

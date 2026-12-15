@@ -309,7 +309,7 @@ $(document).ready(function () {
     }
   })
   if (!indicated) {
-    $app_navigation.append(
+    $app_navigation.prepend(
       $('<a>', {
         type: 'button',
         class: 'btn btn-danger',
