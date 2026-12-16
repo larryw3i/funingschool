@@ -24,20 +24,7 @@ from fnschool.modelutils import get_model_field_names, get_model_fields
 from fnschool.queryutils import QParser
 
 
-class FNUpdateView(UpdateView):
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        delete_url_prefix = getattr(self, "delete_url_prefix", None)
-        if delete_url_prefix:
-            context["delete_url"] = reverse_lazy(
-                delete_url_prefix, kwargs={"pk": self.object.pk}
-            )
-            pass
-        context["form_action_url"] = form_action = getattr(
-            self, "form_action_url", self.request.get_full_path()
-        )
-
-        return context
+class FNModelFormMixin:
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
@@ -45,11 +32,12 @@ class FNUpdateView(UpdateView):
         return kwargs
 
     def get_language_code(self):
-        return self.request.LANGUAGE_CODE or "en-us"
+        return self.request.LANGUAGE_CODE or "en"
 
     def get_field_names(self):
-        field_names = [f.name for f in self.object._meta.fields]
-        return field_names
+        instance = getattr(self, "object", None)
+        model = instance._meta.model if instance is not None else self.model
+        return [f.name for f in model._meta.fields]
 
     def _is_i18n_json_field(self, field_name):
         if not field_name.endswith("_i18n"):
@@ -61,21 +49,42 @@ class FNUpdateView(UpdateView):
 
     def get_initial(self):
         initial = super().get_initial()
-        instance = self.get_object()
-        if instance.pk:
-            lang = self.get_language_code()
-            for field_name in self.get_field_names():
-                if not self._is_i18n_json_field(field_name):
-                    continue
-                field_value = getattr(instance, field_name, None)
-                if not field_value or not isinstance(field_value, dict):
-                    field_value = {}
-                initial[field_name] = field_value.get(lang, "") or ""
-                pass
-            pass
+        instance = getattr(self, "object", None)
+        if instance is None or not instance.pk:
+            return initial
+
+        lang = self.get_language_code()
+        for field_name in self.get_field_names():
+            if not self._is_i18n_json_field(field_name):
+                continue
+            field_value = getattr(instance, field_name, None)
+            if not isinstance(field_value, dict):
+                field_value = {}
+            initial[field_name] = field_value.get(lang, "") or ""
         return initial
 
-    pass
+
+class FNUpdateView(FNModelFormMixin, UpdateView):
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        delete_url_prefix = getattr(self, "delete_url_prefix", None)
+        if delete_url_prefix:
+            context["delete_url"] = reverse_lazy(
+                delete_url_prefix, kwargs={"pk": self.object.pk}
+            )
+        context["form_action_url"] = getattr(
+            self, "form_action_url", self.request.get_full_path()
+        )
+        return context
+
+
+class FNCreateView(FNModelFormMixin, CreateView):
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["form_action_url"] = getattr(
+            self, "form_action_url", self.request.get_full_path()
+        )
+        return context
 
 
 class FNDetailView(DetailView):
@@ -83,10 +92,6 @@ class FNDetailView(DetailView):
 
 
 class FNDeleteView(DeleteView):
-    pass
-
-
-class FNCreateView(CreateView):
     pass
 
 

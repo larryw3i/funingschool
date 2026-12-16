@@ -4,7 +4,7 @@ from urllib.parse import urlencode
 from django import forms
 from django.conf import settings
 from django.contrib import messages
-from django.contrib.auth import authenticate
+from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth import login as auth_login
 from django.contrib.auth import logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
@@ -34,7 +34,11 @@ class FNModelForm(ModelForm):
         self.request = request
         super().__init__(*args, **kwargs)
 
+        User = get_user_model()
+        print(self.request)
+        language_code = getattr(self.request, "LANGUAGE_CODE", "en")
         for field_name, field in self.fields.items():
+            field_queryset = getattr(field, "queryset", None)
             if field_name.endswith("_datetime"):
                 field.widget = forms.DateTimeInput(
                     attrs={"type": "datetime-local"},
@@ -67,10 +71,46 @@ class FNModelForm(ModelForm):
                     ),
                     required=False,
                 )
+            elif (
+                field_name.endswith("_profile")
+                and field_queryset
+                and isinstance(field, forms.ModelChoiceField)
+                and any(
+                    [
+                        f.name == "user"
+                        and f.is_relation
+                        and f.related_model is User
+                        for f in field_queryset.model._meta.get_fields()
+                    ]
+                )
+            ):
+                profile_label = self._get_profile_label(language_code)
+                field.label_from_instance = profile_label
             else:
                 pass
             pass
         pass
+
+    def _get_profile_label(self, language_code):
+
+        def label(obj):
+            name_i18n = getattr(obj, "name_i18n", None)
+            if isinstance(name_i18n, dict):
+                name_i18n = name_i18n.get(language_code, None)
+                if name_i18n:
+                    return name_i18n
+
+            user = getattr(obj, "user", None)
+            is_zh = language_code.startswith("zh")
+            if user is None:
+                return str(obj)
+            first = user.first_name or ""
+            last = user.last_name or ""
+            if is_zh:
+                return f"{last}{first}".strip() or user.username
+            return f"{first} {last}".strip() or user.username
+
+        return label
 
     def _is_i18n_json_field(self, field_name):
         if not field_name.endswith("_i18n"):

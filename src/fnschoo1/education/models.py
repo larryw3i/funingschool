@@ -425,7 +425,7 @@ class TeacherLeave(models.Model):
         _("Reason"),
         help_text=_("Reason for leave"),
     )
-    approver = models.ForeignKey(
+    approver_profile = models.ForeignKey(
         TeacherProfile,
         on_delete=models.SET_NULL,
         verbose_name=_("Approver"),
