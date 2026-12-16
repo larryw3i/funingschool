@@ -24,7 +24,7 @@ from fnschool.modelutils import get_model_field_names, get_model_fields
 from fnschool.queryutils import QParser
 
 
-class FNModelFormMixin:
+class FNUpdateViewMixin:
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
@@ -64,7 +64,7 @@ class FNModelFormMixin:
         return initial
 
 
-class FNUpdateView(FNModelFormMixin, UpdateView):
+class FNUpdateView(FNUpdateViewMixin, UpdateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         delete_url_prefix = getattr(self, "delete_url_prefix", None)
@@ -78,7 +78,7 @@ class FNUpdateView(FNModelFormMixin, UpdateView):
         return context
 
 
-class FNCreateView(FNModelFormMixin, CreateView):
+class FNCreateView(FNUpdateViewMixin, CreateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["form_action_url"] = getattr(

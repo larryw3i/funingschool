@@ -87,6 +87,18 @@ class TeacherLeaveCreateForm(FNModelForm):
         model = TeacherLeave
         fields = "__all__"
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field_name in [
+            "teacher_profile",
+            "status",
+        ]:
+            self.fields.pop(field_name)
+
+        today = date.today()
+        self.fields["start_datetime"].initial = today
+        self.fields["end_datetime"].initial = today
+
 
 class TeacherLeaveUpdateForm(FNModelForm):
     class Meta:
