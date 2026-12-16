@@ -95,12 +95,26 @@ class FNModelForm(ModelForm):
 
         def label(obj):
             name_i18n = getattr(obj, "name_i18n", None)
+            profile_school = (
+                getattr(obj, "school", None) if hasattr(obj, "school") else None
+            )
             name = getattr(obj, "name", None) if hasattr(obj, "name") else None
             if isinstance(name_i18n, dict):
                 name_i18n = name_i18n.get(language_code, None)
                 if name_i18n:
                     if name:
-                        name_i18n = name_i18n + _("({0})").format(name)
+                        if profile_school:
+                            name_i18n = name_i18n + _(
+                                "({user_profile_name} {school_name})"
+                            ).format(
+                                user_profile_name=name,
+                                school_name=profile_school.name_i18n
+                                or profile_school.name,
+                            )
+                        else:
+                            name_i18n = name_i18n + _(
+                                "({user_profile_name})"
+                            ).format(user_profile_name=name)
                     return name_i18n
 
             user = getattr(obj, "user", None)
