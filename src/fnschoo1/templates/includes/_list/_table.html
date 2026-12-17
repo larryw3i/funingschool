@@ -38,6 +38,7 @@
                    onclick="window.open('{{ action.url }}','{{ action.target }}')">
                   {{ action.label }}
                 </a>
+                {% if not forloop.last %}|{% endif %}
               {% endfor %}
             {% endif %}
           </td>
