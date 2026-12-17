@@ -125,6 +125,7 @@ DATABASES = {
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
+ALLOW_REGISTRATION = True
 AUTH_USER_MODEL = "fnprofile.Fnuser"
 ## AUTH_USER_MODEL = "auth.User"
 AUTH_PASSWORD_VALIDATORS = [

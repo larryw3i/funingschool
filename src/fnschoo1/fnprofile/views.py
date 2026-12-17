@@ -67,11 +67,11 @@ def new_fnprofile(request):
                 user.set_password(form.cleaned_data["password1"])
                 user.username = form.cleaned_data["username"]
                 user.save()
-                fn_email = Fnemail.objects.filter(
+                saved_email = Fnemail.objects.filter(
                     user=user, is_primary=True
                 ).first()
-                if settings.DEPLOY_SITE:
-                    if fn_email.send_verification_email(request):
+                if settings.DEPLOY_SITE and settings.ALLOW_REGISTRATION:
+                    if saved_email.send_verification_email(request):
                         messages.success(
                             request,
                             _(
@@ -85,7 +85,7 @@ def new_fnprofile(request):
                                 "Registration successful, but verification email failed to send."
                             ),
                         )
-                    return redirect("fnprofile:edit_email", fn_email.id)
+                    return redirect("fnprofile:edit_email", saved_email.id)
                 else:
                     login(request, user)
                     return redirect("fnhome:home")
