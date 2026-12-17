@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 17:35+0800\n"
+"POT-Creation-Date: 2026-12-18 01:36+0800\n"
 "PO-Revision-Date: 2026-05-31 20:53+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -304,6 +304,7 @@ msgid "FNSCHOOL"
 msgstr ""
 
 #: canteen/templates/canteen/canteen_manager_profile/edit.html:18
+#: templates/includes/_edit/_.html:22
 msgid "Submit"
 msgstr ""
 
@@ -325,7 +326,7 @@ msgstr ""
 #: fnprofile/templates/fnprofile/fnemail/create.html:14
 #: fnprofile/templates/fnprofile/fnemail/delete.html:31
 #: fnprofile/templates/fnprofile/fnemail/edit.html:33
-#: templates/includes/_edit/_.html:19 templates/includes/_footer.html:38
+#: templates/includes/_edit/_.html:25 templates/includes/_footer.html:38
 msgid "Cancel"
 msgstr ""
 
@@ -344,7 +345,6 @@ msgstr ""
 #: canteen/templates/canteen/meal_type/create.html:13
 #: canteen/templates/canteen/meal_type/update.html:19
 #: fnprofile/templates/fnprofile/fnemail/create.html:12
-#: templates/includes/_edit/_.html:18
 msgid "Save"
 msgstr ""
 
@@ -426,8 +426,7 @@ msgstr ""
 
 #: canteen/templates/canteen/category/list.html:60
 #: canteen/templates/canteen/ingredient/list.cp.html:202
-#: canteen/templates/canteen/meal_type/list.html:56
-#: templates/includes/_list/_table.html:37
+#: canteen/templates/canteen/meal_type/list.html:56 education/views.py:217
 #: templates/includes/_list_table.html:39
 msgid "Edit"
 msgstr ""
@@ -908,7 +907,7 @@ msgstr ""
 msgid "Create New Profile"
 msgstr ""
 
-#: canteen/views.py:1116 education/views.py:182
+#: canteen/views.py:1116 education/views.py:183
 msgid "Edit Profile"
 msgstr ""
 
@@ -1478,11 +1477,11 @@ msgstr ""
 msgid "Daybook"
 msgstr ""
 
-#: education/forms.py:212
+#: education/forms.py:225
 msgid "An activation remark is required when deactivating a school."
 msgstr ""
 
-#: education/forms.py:241
+#: education/forms.py:254
 msgid "Schools with a superior organization must be inactive."
 msgstr ""
 
@@ -2041,59 +2040,75 @@ msgstr ""
 msgid "Schools"
 msgstr ""
 
-#: education/views.py:123
+#: education/views.py:124
 msgid "Student profile saved successfully."
 msgstr ""
 
-#: education/views.py:161
+#: education/views.py:162
 msgid "Teacher profile saved successfully."
 msgstr ""
 
-#: education/views.py:182 fnprofile/templates/fnprofile/fnuser/edit.html:4
+#: education/views.py:183 fnprofile/templates/fnprofile/fnuser/edit.html:4
 msgid "Update Profile"
 msgstr ""
 
-#: education/views.py:206
+#: education/views.py:195
+msgid "Take a leave"
+msgstr ""
+
+#: education/views.py:217 education/views.py:254
+msgid "Review"
+msgstr ""
+
+#: education/views.py:234
 msgid "Teacher Leaves' List"
 msgstr ""
 
-#: education/views.py:226
+#: education/views.py:253
+msgid "Review Teacher Leave"
+msgstr ""
+
+#: education/views.py:265
+msgid "Teacher leave reviewed."
+msgstr ""
+
+#: education/views.py:283
 msgid "Edit Teacher Leave"
 msgstr ""
 
-#: education/views.py:242
+#: education/views.py:299
 msgid "New Leave Request"
 msgstr ""
 
-#: education/views.py:271
+#: education/views.py:328
 msgid "Add a Course"
 msgstr ""
 
-#: education/views.py:293
+#: education/views.py:350
 msgid "Edit Course"
 msgstr ""
 
-#: education/views.py:316
+#: education/views.py:373
 msgid "Courses List"
 msgstr ""
 
-#: education/views.py:348
+#: education/views.py:405
 msgid "Teachers' List"
 msgstr ""
 
-#: education/views.py:364
+#: education/views.py:421
 msgid "Add a School"
 msgstr ""
 
-#: education/views.py:387
+#: education/views.py:444
 msgid "Schools' List"
 msgstr ""
 
-#: education/views.py:408
+#: education/views.py:465
 msgid "Edit School"
 msgstr ""
 
-#: education/views.py:434
+#: education/views.py:491
 msgid "Students' List"
 msgstr ""
 
@@ -2979,6 +2994,16 @@ msgstr ""
 msgid "Failed to delete email."
 msgstr ""
 
+#: fnschool/forms.py:108
+#, python-brace-format
+msgid "({user_profile_name} {school_name})"
+msgstr ""
+
+#: fnschool/forms.py:116
+#, python-brace-format
+msgid "({user_profile_name})"
+msgstr ""
+
 #: fnschool/queryutils.py:14
 msgid "q___exact"
 msgstr ""
@@ -3143,30 +3168,25 @@ msgstr ""
 msgid "_date_"
 msgstr ""
 
-#: fnschool/settings.py:158
+#: fnschool/settings.py:159
 msgid "English"
 msgstr ""
 
-#: fnschool/settings.py:159
+#: fnschool/settings.py:160
 msgid "Spanish"
 msgstr ""
 
-#: fnschool/settings.py:160
+#: fnschool/settings.py:161
 msgid "French"
 msgstr ""
 
-#: fnschool/settings.py:161
+#: fnschool/settings.py:162
 msgid "Simplified Chinese"
 msgstr ""
 
-#: fnschool/views.py:109
+#: fnschool/views.py:117
 #, python-brace-format
 msgid "Query syntax error: {0}"
-msgstr ""
-
-#: fnschool/views.py:128
-#, python-brace-format
-msgid "New {0}"
 msgstr ""
 
 #: templates/base/_js.html:4
@@ -3283,7 +3303,7 @@ msgstr ""
 msgid "Search..."
 msgstr ""
 
-#: templates/includes/_list/_table.html:44
+#: templates/includes/_list/_table.html:47
 #: templates/includes/_list_table.html:45
 msgid "No data found."
 msgstr ""

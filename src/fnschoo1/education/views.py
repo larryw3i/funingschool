@@ -190,8 +190,11 @@ class TeacherLeaveListView(TeacherRequiredMixin, FNListView):
     template_name = "education/teacher_leave/list.html"
     context_object_name = "teacher_leaves"
 
-    new_item_url = "education:create_teacher_leave"
-    update_url_prefix = "education:update_teacher_leave"
+    new_item_link = {
+        "url": reverse_lazy("education:create_teacher_leave"),
+        "label": _("Take a leave"),
+        "target": "education:create_teacher_leave",
+    }
     sticky_column = "name"
 
     paginate_by = 10
@@ -199,18 +202,24 @@ class TeacherLeaveListView(TeacherRequiredMixin, FNListView):
 
     def get_object_action_urls(self, obj):
         actions = []
-        update_teacher_leave_reverse = "education:update_teacher_leave"
+        is_approver_profile = obj.approver_profile.user == self.request.user
         actions.append(
             {
-                "url": reverse_lazy(
-                    update_teacher_leave_reverse, kwargs={"pk": obj.pk}
+                "url": (
+                    reverse_lazy(
+                        "education:review_teacher_leave", kwargs={"pk": obj.pk}
+                    )
+                    if is_approver_profile
+                    else reverse_lazy(
+                        "education:update_teacher_leave", kwargs={"pk": obj.pk}
+                    )
                 ),
-                "label": (
-                    _("Review")
-                    if obj.approver_profile.user == self.request.user
-                    else _("Edit")
+                "label": (_("Review") if is_approver_profile else _("Edit")),
+                "target": (
+                    "education:review_teacher_leave"
+                    if is_approver_profile
+                    else "education:update_teacher_leave"
                 ),
-                "target": update_teacher_leave_reverse,
             }
         )
         return actions
@@ -236,13 +245,25 @@ class TeacherLeaveReviewView(TeacherRequiredMixin, FNUpdateView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        queryset = queryset.filter(teacher_profile__user=self.request.user)
+        queryset = queryset.filter(approver_profile__user=self.request.user)
         return queryset
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["title"] = _("Review Teacher Leave")
+        context["submit_label"] = _("Review")
         return context
+
+    def form_valid(self, form):
+        instance = TeacherLeave.objects.filter(
+            Q(pk=form.instance.pk) & Q(approver_profile__user=self.request.user)
+        ).first()
+        if instance:
+            for field_name in form.review_fields:
+                setattr(instance, field_name, form.cleaned_data[field_name])
+            instance.save(update_fields=list(form.review_fields))
+            messages.success(self.request, _("Teacher leave reviewed."))
+        return redirect(self.get_success_url())
 
 
 class TeacherLeaveUpdateView(TeacherRequiredMixin, FNUpdateView):
@@ -335,12 +356,28 @@ class CourseListView(TeacherRequiredMixin, FNListView):
     template_name = "education/course/list.html"
     context_object_name = "courses"
 
-    new_item_url = "education:create_course"
+    new_item_link = {
+        "url": reverse_lazy("education:create_course"),
+        "label": _("Add"),
+        "target": "education:create_course",
+    }
     update_url_prefix = "education:update_course"
     sticky_column = "name"
 
     paginate_by = 10
     paginate_orphans = 2
+
+    def get_object_action_urls(self, obj):
+        urls = [
+            {
+                "url": reverse_lazy(
+                    "education:update_course", kwargs={"pk": obj.pk}
+                ),
+                "label": _("Update"),
+                "target": "education:update_course",
+            }
+        ]
+        return urls
 
     def get_queryset(self):
         queryset = super().get_queryset()

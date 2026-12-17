@@ -62,6 +62,11 @@ urlpatterns = [
         name="update_teacher_leave",
     ),
     path(
+        "review_teacher_leave/<int:pk>",
+        views.TeacherLeaveReviewView.as_view(),
+        name="review_teacher_leave",
+    ),
+    path(
         "delete_teacher_leave/<int:pk>",
         views.TeacherLeaveDeleteView.as_view(),
         name="delete_teacher_leave",

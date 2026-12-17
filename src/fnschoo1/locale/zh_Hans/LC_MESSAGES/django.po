@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 17:35+0800\n"
-"PO-Revision-Date: 2026-12-15 17:36+0800\n"
+"POT-Creation-Date: 2026-12-18 01:36+0800\n"
+"PO-Revision-Date: 2026-12-18 01:41+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
 "Language: zh_Hans_CN\n"
@@ -301,6 +301,7 @@ msgid "FNSCHOOL"
 msgstr "FNSCHOOL"
 
 #: canteen/templates/canteen/canteen_manager_profile/edit.html:18
+#: templates/includes/_edit/_.html:22
 msgid "Submit"
 msgstr "提交"
 
@@ -322,7 +323,7 @@ msgstr "保存更改"
 #: fnprofile/templates/fnprofile/fnemail/create.html:14
 #: fnprofile/templates/fnprofile/fnemail/delete.html:31
 #: fnprofile/templates/fnprofile/fnemail/edit.html:33
-#: templates/includes/_edit/_.html:19 templates/includes/_footer.html:38
+#: templates/includes/_edit/_.html:25 templates/includes/_footer.html:38
 msgid "Cancel"
 msgstr "取消"
 
@@ -341,7 +342,6 @@ msgstr "新建食材大类"
 #: canteen/templates/canteen/meal_type/create.html:13
 #: canteen/templates/canteen/meal_type/update.html:19
 #: fnprofile/templates/fnprofile/fnemail/create.html:12
-#: templates/includes/_edit/_.html:18
 msgid "Save"
 msgstr "保存"
 
@@ -435,8 +435,7 @@ msgstr "食材数量"
 
 #: canteen/templates/canteen/category/list.html:60
 #: canteen/templates/canteen/ingredient/list.cp.html:202
-#: canteen/templates/canteen/meal_type/list.html:56
-#: templates/includes/_list/_table.html:37
+#: canteen/templates/canteen/meal_type/list.html:56 education/views.py:217
 #: templates/includes/_list_table.html:39
 msgid "Edit"
 msgstr "编辑"
@@ -968,7 +967,7 @@ msgstr "食堂管理员的信息保存成功。"
 msgid "Create New Profile"
 msgstr "创建新的信息档案"
 
-#: canteen/views.py:1116 education/views.py:182
+#: canteen/views.py:1116 education/views.py:183
 msgid "Edit Profile"
 msgstr "更新信息档案"
 
@@ -1558,11 +1557,11 @@ msgstr "出入库工作簿"
 msgid "Daybook"
 msgstr "出入库"
 
-#: education/forms.py:212
+#: education/forms.py:225
 msgid "An activation remark is required when deactivating a school."
 msgstr "停用学校时需要填写备注。"
 
-#: education/forms.py:241
+#: education/forms.py:254
 msgid "Schools with a superior organization must be inactive."
 msgstr "你不是上级学校管理人员，无法激活此学校。"
 
@@ -2121,59 +2120,75 @@ msgstr "学校"
 msgid "Schools"
 msgstr "学校"
 
-#: education/views.py:123
+#: education/views.py:124
 msgid "Student profile saved successfully."
 msgstr "学生信息保存成功。"
 
-#: education/views.py:161
+#: education/views.py:162
 msgid "Teacher profile saved successfully."
 msgstr "教师信息保存成功。"
 
-#: education/views.py:182 fnprofile/templates/fnprofile/fnuser/edit.html:4
+#: education/views.py:183 fnprofile/templates/fnprofile/fnuser/edit.html:4
 msgid "Update Profile"
 msgstr "更新信息"
 
-#: education/views.py:206
+#: education/views.py:195
+msgid "Take a leave"
+msgstr "我要请假"
+
+#: education/views.py:217 education/views.py:254
+msgid "Review"
+msgstr "审核"
+
+#: education/views.py:234
 msgid "Teacher Leaves' List"
 msgstr "教师请假列表"
 
-#: education/views.py:226
+#: education/views.py:253
+msgid "Review Teacher Leave"
+msgstr "审核教师假"
+
+#: education/views.py:265
+msgid "Teacher leave reviewed."
+msgstr "教师请假已被审核。"
+
+#: education/views.py:283
 msgid "Edit Teacher Leave"
-msgstr "教师请假"
+msgstr "修改请假"
 
-#: education/views.py:242
+#: education/views.py:299
 msgid "New Leave Request"
-msgstr "新增 请假"
+msgstr "我要请假"
 
-#: education/views.py:271
+#: education/views.py:328
 msgid "Add a Course"
 msgstr "添加一节课"
 
-#: education/views.py:293
+#: education/views.py:350
 msgid "Edit Course"
 msgstr "编辑课程"
 
-#: education/views.py:316
+#: education/views.py:373
 msgid "Courses List"
 msgstr "课程列表"
 
-#: education/views.py:348
+#: education/views.py:405
 msgid "Teachers' List"
 msgstr "教师列表"
 
-#: education/views.py:364
+#: education/views.py:421
 msgid "Add a School"
 msgstr "添加一所学校"
 
-#: education/views.py:387
+#: education/views.py:444
 msgid "Schools' List"
 msgstr "学校列表"
 
-#: education/views.py:408
+#: education/views.py:465
 msgid "Edit School"
 msgstr "编辑学校"
 
-#: education/views.py:434
+#: education/views.py:491
 msgid "Students' List"
 msgstr "学生列表"
 
@@ -3142,6 +3157,16 @@ msgstr "邮箱地址 （{email_address}） 已被删除"
 msgid "Failed to delete email."
 msgstr "无法删除电子邮件地址"
 
+#: fnschool/forms.py:108
+#, python-brace-format
+msgid "({user_profile_name} {school_name})"
+msgstr "（{school_name} 的 {user_profile_name} 老师）"
+
+#: fnschool/forms.py:116
+#, python-brace-format
+msgid "({user_profile_name})"
+msgstr "（{user_profile_name} 老师）"
+
 #: fnschool/queryutils.py:14
 msgid "q___exact"
 msgstr "__值"
@@ -3306,31 +3331,26 @@ msgstr "日期"
 msgid "_date_"
 msgstr "日期"
 
-#: fnschool/settings.py:158
+#: fnschool/settings.py:159
 msgid "English"
 msgstr "英语"
 
-#: fnschool/settings.py:159
+#: fnschool/settings.py:160
 msgid "Spanish"
 msgstr "西班牙语"
 
-#: fnschool/settings.py:160
+#: fnschool/settings.py:161
 msgid "French"
 msgstr "法语"
 
-#: fnschool/settings.py:161
+#: fnschool/settings.py:162
 msgid "Simplified Chinese"
 msgstr "简体中文"
 
-#: fnschool/views.py:109
+#: fnschool/views.py:117
 #, python-brace-format
 msgid "Query syntax error: {0}"
 msgstr "查询语法错误：{0} 。"
-
-#: fnschool/views.py:128
-#, python-brace-format
-msgid "New {0}"
-msgstr "新增 {0}"
 
 #: templates/base/_js.html:4
 msgid "The road is long, but if you walk, you will arrive."
@@ -3450,10 +3470,14 @@ msgstr "隐藏信息。"
 msgid "Search..."
 msgstr "搜索......"
 
-#: templates/includes/_list/_table.html:44
+#: templates/includes/_list/_table.html:47
 #: templates/includes/_list_table.html:45
 msgid "No data found."
 msgstr "空空如也。"
+
+#, python-brace-format
+#~ msgid "New {0}"
+#~ msgstr "新增 {0}"
 
 #~ msgid "New Student Profile"
 #~ msgstr "新学生信息"

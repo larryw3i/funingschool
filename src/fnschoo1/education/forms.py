@@ -125,8 +125,9 @@ class TeacherLeaveReviewForm(FNModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.review_fields = ["status", "remark"]
         for field_name in self.fields:
-            if field_name in ["status", "remark"]:
+            if field_name in self.review_fields:
                 self.fields[field_name].widget.attrs.update(
                     {"class": "form-control"}
                 )

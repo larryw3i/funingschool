@@ -20,10 +20,10 @@
           </th>
         {% endfor %}
         <th class='sticky-right'>
-          {% if new_item_url %}
-            <a href="{{ new_item_url }}"
-               target="{{ new_item_url }}"
-               class="text-link sticky-right">{{ new_item_label }}</a>
+          {% if new_item_link %}
+            <a href="{{ new_item_link.url }}"
+               target="{{ new_item_link.target }}"
+               class="text-link sticky-right">{{ new_item_link.label }}</a>
           {% endif %}
         </th>
       </tr>

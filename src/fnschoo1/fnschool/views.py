@@ -133,13 +133,8 @@ class FNListView(ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["fields"] = get_model_fields(self.model)
-        context["new_item_label"] = _("New {0}").format(
-            self.model._meta.verbose_name
-        )
         context["ordering"] = self.get_ordering()
-        new_item_url = getattr(self, "new_item_url", None)
-        if new_item_url:
-            context["new_item_url"] = reverse_lazy(new_item_url)
+        context["new_item_link"] = getattr(self, "new_item_link", None)
         sticky_column = getattr(self, "sticky_column", None)
 
         if sticky_column:
@@ -155,7 +150,7 @@ class FNListView(ListView):
 
         for obj in context["object_list"]:
             obj_actions = self.get_object_action_urls(obj)
-            obj.actions = obj_actions
+            setattr(obj, "actions", obj_actions)
             pass
 
         return context
