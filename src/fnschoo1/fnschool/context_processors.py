@@ -30,6 +30,7 @@ def fnschool_context(request):
         "BASE_TEMPLATE": base_template,
         "NAVIGATION_TEMPLATE": navigation_template,
         "APP_MAIN_JS_STATIC": app_main_js_static,
+        "ALLOW_REGISTRATION": SETTINGS.ALLOW_REGISTRATION,
     }
 
 

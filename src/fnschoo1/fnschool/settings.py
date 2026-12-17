@@ -188,7 +188,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
-LOGIN_URL = reverse_lazy("fnprofile:log_in")
+LOGIN_URL = reverse_lazy("fnprofile:login")
 
 DEPLOY_LOCAL = True
 DEPLOY_SITE = not DEPLOY_LOCAL

@@ -42,7 +42,7 @@ from django.views.generic import CreateView, DeleteView, DetailView, UpdateView
 
 def home(request):
     if not request.user.is_authenticated:
-        return redirect("fnprofile:log_in")
+        return redirect("fnprofile:login")
     else:
         return redirect("canteen:list_ingredients")
     return render(request, "fnhome/home.html")

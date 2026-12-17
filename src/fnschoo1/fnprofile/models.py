@@ -273,7 +273,7 @@ class Fnuser(AbstractUser):
             request.scheme
             + "://"
             + current_site.domain
-            + reverse("fnprofile:log_out")
+            + reverse("fnprofile:logout")
             + "?user_id="
             + user_id
             + "&logout_token="
@@ -284,7 +284,7 @@ class Fnuser(AbstractUser):
             request.scheme
             + "://"
             + current_site.domain
-            + reverse("fnprofile:edit_profile")
+            + reverse("fnprofile:update_fnuser")
             + "?user_id="
             + user_id
             + "&reset_password_token="
@@ -344,7 +344,7 @@ class Fnuser(AbstractUser):
             request.scheme
             + "://"
             + current_site.domain
-            + reverse("fnprofile:edit_profile")
+            + reverse("fnprofile:update_fnuser")
             + "?user_id="
             + user_id
             + "&reset_password_token="

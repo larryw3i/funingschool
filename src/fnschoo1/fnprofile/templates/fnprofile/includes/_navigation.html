@@ -2,17 +2,17 @@
      role="group">
   <a type="button"
      class="btn"
-     target="fnprofile/edit_profile"
-     href="{% url 'fnprofile:edit_profile' %}">{% trans 'Basic Information' %}</a>
+     target="fnprofile/update_fnuser"
+     href="{% url 'fnprofile:update_fnuser' %}">{% trans 'Basic Information' %}</a>
   {% if DEPLOY_SITE %}
     <a type="button"
        class="btn"
-       target="fnprofile/edit_profile"
+       target="fnprofile/update_fnuser"
        href="{% url 'fnprofile:list_emails' %}">{% trans 'Edit Emails' %}</a>
     <a type="button"
        class="btn"
-       target="fnprofile/edit_profile"
-       href="{% url 'fnprofile:edit_profile' %}?reset_password=1&next={{ request.path }}">{% trans 'Reset Password' %} &#128231;</a>
+       target="fnprofile/update_fnuser"
+       href="{% url 'fnprofile:update_fnuser' %}?reset_password=1&next={{ request.path }}">{% trans 'Reset Password' %} &#128231;</a>
 
   {% endif %}
 </div>

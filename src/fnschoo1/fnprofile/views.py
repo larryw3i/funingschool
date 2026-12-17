@@ -29,6 +29,7 @@ from fnschool.cookieutils import (
     get_ordering_from_cookie,
     get_search_params_from_cookie,
 )
+from fnschool.views import FNCreateView, FNDeleteView, FNUpdateView
 
 from .fntoken import account_activation_token
 from .forms import (
@@ -51,6 +52,17 @@ def login(request, user):
     if settings.DEPLOY_SITE:
         user.send_login_notification_email(request)
     return user_login
+
+
+def delete_fnuser_sessions(user):
+    user_sessions = []
+    for session in Session.objects.filter(expire_date__gte=timezone.now()):
+        session_data = session.get_decoded()
+        if session_data.get("_auth_user_id") == str(user.id):
+            user_sessions.append(session)
+    for session in user_sessions:
+        session.delete()
+    pass
 
 
 def new_fnprofile(request):
@@ -89,13 +101,15 @@ def new_fnprofile(request):
                 else:
                     login(request, user)
                     return redirect("fnhome:home")
+    elif not settings.ALLOW_REGISTRATION:
+        return HttpResponse("Not Found", status=404)
     else:
         form = FnuserSignupForm(request=request)
 
     return render(request, "fnprofile/fnuser/new.html", {"form": form})
 
 
-def fnprofile_log_in(request):
+def fnprofile_login(request):
     form = None
     context = {}
 
@@ -166,23 +180,12 @@ def fnprofile_log_in(request):
     context.update({"form": form})
     return render(
         request,
-        "fnprofile/fnuser/log_in.html",
+        "fnprofile/fnuser/login.html",
         context,
     )
 
 
-def delete_sessions(user):
-    user_sessions = []
-    for session in Session.objects.filter(expire_date__gte=timezone.now()):
-        session_data = session.get_decoded()
-        if session_data.get("_auth_user_id") == str(user.id):
-            user_sessions.append(session)
-    for session in user_sessions:
-        session.delete()
-    pass
-
-
-def fnprofile_log_out(request):
+def fnprofile_logout(request):
     logout_token = request.GET.get("logout_token", None)
     if logout_token:
         user_id_enc = request.GET.get("user_id", None)
@@ -190,7 +193,7 @@ def fnprofile_log_out(request):
             return HttpResponse("Not Found", status=404)
         user_id = force_str(urlsafe_base64_decode(user_id_enc))
         user = get_object_or_404(Fnuser, pk=user_id)
-        delete_sessions(user)
+        delete_fnuser_sessions(user)
         messages.info(request, _("You account has been loged out."))
         user.logout_token = None
         user.save(update_fields=["logout_token"])
@@ -202,7 +205,7 @@ def fnprofile_log_out(request):
     return redirect("fnhome:home")
 
 
-def edit_fnprofile(request):
+def update_fnuser(request):
     form = None
     reset_password = request.GET.get("reset_password", None)
     if reset_password and request.user.is_authenticated:
@@ -219,7 +222,7 @@ def edit_fnprofile(request):
         )
 
         return redirect(
-            request.GET.get("next", None) or "fnprofile:edit_profile"
+            request.GET.get("next", None) or "fnprofile:update_fnuser"
         )
 
     reset_password_token = request.GET.get("reset_password_token", None)
@@ -246,7 +249,7 @@ def edit_fnprofile(request):
         if not user.verify_reset_password_token(reset_password_token):
             return HttpResponse("Not Found", status=404)
 
-        delete_sessions(user)
+        delete_fnuser_sessions(user)
         generate_password = request.GET.get("generate", None)
         if generate_password:
             generated_password = make_password(None)
@@ -269,7 +272,7 @@ def edit_fnprofile(request):
             request.scheme
             + "://"
             + current_site.domain
-            + reverse("fnprofile:edit_profile")
+            + reverse("fnprofile:update_fnuser")
             + "?user_id="
             + user_id_enc
             + "&reset_password_token="
@@ -324,7 +327,7 @@ def edit_fnprofile(request):
                 request,
                 _("Your information has been updated successfully!"),
             )
-            return redirect("fnprofile:edit_profile")
+            return redirect("fnprofile:update_fnuser")
     else:
         form = FnuserUpdateForm(instance=request.user, request=request)
     return render(request, "fnprofile/fnuser/edit.html", {"form": form})
@@ -541,7 +544,7 @@ def edit_email(request, email_id):
                 messages.info(
                     request, _("Please log in to change your information.")
                 )
-                return redirect("fnprofile:log_in")
+                return redirect("fnprofile:login")
             elif not email_user == request.user:
                 form.add_error(_("An error occurred while saving the form!"))
             elif not form.cleaned_data["email"] == email_address:
