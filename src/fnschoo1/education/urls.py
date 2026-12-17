@@ -23,7 +23,7 @@ urlpatterns = [
     ),
     path(
         "list_students",
-        views.StudentListView.as_view(),
+        views.StudentProfileListView.as_view(),
         name="list_students",
     ),
     path(

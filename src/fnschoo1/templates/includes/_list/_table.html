@@ -31,11 +31,13 @@
             <td class='{% if sticky_index is not None and forloop.counter0 <= sticky_index %}sticky-cell{% endif %}'>{% auto_format obj f.name %}</td>
           {% endfor %}
           <td class='sticky-right'>
-            {% if update_url_prefix %}
-              <a class='text-link'
-                 onclick="window.open('{% url update_url_prefix pk=obj.pk %}','{{ update_url_prefix }}')">
-                {% trans "Edit" %}
-              </a>
+            {% if obj.actions %}
+              {% for action in obj.actions %}
+                <a class='text-link'
+                   onclick="window.open('{{ action.url }}','{{ action.target }}')">
+                  {{ action.label }}
+                </a>
+              {% endfor %}
             {% endif %}
           </td>
         </tr>

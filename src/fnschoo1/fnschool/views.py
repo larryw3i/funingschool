@@ -97,6 +97,9 @@ class FNDeleteView(DeleteView):
 
 class FNListView(ListView):
 
+    def get_object_action_urls(self, obj):
+        return None
+
     def get_queryset(self):
         queryset = super().get_queryset()
         params = get_search_params_from_cookie(self.request)
@@ -134,7 +137,6 @@ class FNListView(ListView):
             self.model._meta.verbose_name
         )
         context["ordering"] = self.get_ordering()
-        context["update_url_prefix"] = getattr(self, "update_url_prefix", None)
         new_item_url = getattr(self, "new_item_url", None)
         if new_item_url:
             context["new_item_url"] = reverse_lazy(new_item_url)
@@ -149,6 +151,11 @@ class FNListView(ListView):
                         break
                     pass
                 pass
+            pass
+
+        for obj in context["object_list"]:
+            obj_actions = self.get_object_action_urls(obj)
+            obj.actions = obj_actions
             pass
 
         return context

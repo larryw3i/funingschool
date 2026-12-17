@@ -62,6 +62,7 @@ from .forms import (
     SchoolUpdateForm,
     StudentProfileUpdateForm,
     TeacherLeaveCreateForm,
+    TeacherLeaveReviewForm,
     TeacherLeaveUpdateForm,
     TeacherProfileUpdateForm,
 )
@@ -196,6 +197,24 @@ class TeacherLeaveListView(TeacherRequiredMixin, FNListView):
     paginate_by = 10
     paginate_orphans = 2
 
+    def get_object_action_urls(self, obj):
+        actions = []
+        update_teacher_leave_reverse = "education:update_teacher_leave"
+        actions.append(
+            {
+                "url": reverse_lazy(
+                    update_teacher_leave_reverse, kwargs={"pk": obj.pk}
+                ),
+                "label": (
+                    _("Review")
+                    if obj.approver_profile.user == self.request.user
+                    else _("Edit")
+                ),
+                "target": update_teacher_leave_reverse,
+            }
+        )
+        return actions
+
     def get_queryset(self):
         queryset = super().get_queryset()
         queryset = queryset.filter(teacher_profile__user=self.request.user)
@@ -207,6 +226,23 @@ class TeacherLeaveListView(TeacherRequiredMixin, FNListView):
         return context
 
     pass
+
+
+class TeacherLeaveReviewView(TeacherRequiredMixin, FNUpdateView):
+    model = TeacherLeave
+    form_class = TeacherLeaveReviewForm
+    template_name = "education/teacher_leave/edit.html"
+    success_url = reverse_lazy("education:list_teacher_leaves")
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        queryset = queryset.filter(teacher_profile__user=self.request.user)
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["title"] = _("Review Teacher Leave")
+        return context
 
 
 class TeacherLeaveUpdateView(TeacherRequiredMixin, FNUpdateView):
@@ -417,7 +453,7 @@ class SchoolDeleteView(TeacherRequiredMixin, FNDeleteView):
         return super().get_queryset().filter(creator__user=self.request.user)
 
 
-class StudentListView(StudentRequiredMixin, FNListView):
+class StudentProfileListView(StudentRequiredMixin, FNListView):
     model = StudentProfile
     template_name = "education/student_profile/list.html"
     context_object_name = "student_profiles"
@@ -432,6 +468,7 @@ class StudentListView(StudentRequiredMixin, FNListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["title"] = _("Students' List")
+        return context
 
 
 # The end.
