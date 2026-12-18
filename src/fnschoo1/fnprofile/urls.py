@@ -7,7 +7,7 @@ app_name = "fnprofile"
 
 urlpatterns = [
     path("logout", views.fnuser_logout, name="logout"),
-    path("signup", views.create_fnuser, name="signup"),
+    path("signup", views.fnuser_signup, name="signup"),
     path("login", views.fnuser_login, name="login"),
     path("update_fnuser", views.update_fnuser, name="update_fnuser"),
     path("emails", views.list_emails, name="list_emails"),

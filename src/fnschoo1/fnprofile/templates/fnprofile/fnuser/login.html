@@ -21,10 +21,12 @@
       {% trans "Log in" %}
     </button>
   </form>
-  <p>
-    {% trans "Don't have an account?" %}
-    <a href="{% url 'fnprofile:signup' %}">{% trans "Register here" %}</a>
-  </p>
+  {% if ALLOW_REGISTRATION %}
+    <p>
+      {% trans "Don't have an account?" %}
+      <a href="{% url 'fnprofile:signup' %}">{% trans "Register here" %}</a>
+    </p>
+  {% endif %}
 {% endblock %}
 {% block extra_js %}
   {% if show_email_field %}

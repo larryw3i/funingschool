@@ -65,7 +65,7 @@ def delete_fnuser_sessions(user):
     pass
 
 
-def create_fnuser(request):
+def fnuser_signup(request):
     if request.user.is_authenticated:
         messages.info(request, _("You are already logged in."))
         return redirect("fnhome:home")
