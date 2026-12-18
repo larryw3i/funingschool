@@ -6,9 +6,9 @@ from . import views
 app_name = "fnprofile"
 
 urlpatterns = [
-    path("logout", views.fnprofile_logout, name="logout"),
-    path("new_profile", views.new_fnprofile, name="new_profile"),
-    path("login", views.fnprofile_login, name="login"),
+    path("logout", views.fnuser_logout, name="logout"),
+    path("signup", views.create_fnuser, name="signup"),
+    path("login", views.fnuser_login, name="login"),
     path("update_fnuser", views.update_fnuser, name="update_fnuser"),
     path("emails", views.list_emails, name="list_emails"),
     path("new_email", views.new_email, name="new_email"),

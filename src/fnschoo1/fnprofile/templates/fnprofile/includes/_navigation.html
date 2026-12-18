@@ -1,18 +1,20 @@
-<div class="btn-group flex-wrap border rounded fnprofile-navigation app-navigation"
-     role="group">
-  <a type="button"
-     class="btn"
-     target="fnprofile/update_fnuser"
-     href="{% url 'fnprofile:update_fnuser' %}">{% trans 'Basic Information' %}</a>
-  {% if DEPLOY_SITE %}
+{% if request.user.is_authenticated %}
+  <div class="btn-group flex-wrap border rounded fnprofile-navigation app-navigation"
+       role="group">
     <a type="button"
        class="btn"
        target="fnprofile/update_fnuser"
-       href="{% url 'fnprofile:list_emails' %}">{% trans 'Edit Emails' %}</a>
-    <a type="button"
-       class="btn"
-       target="fnprofile/update_fnuser"
-       href="{% url 'fnprofile:update_fnuser' %}?reset_password=1&next={{ request.path }}">{% trans 'Reset Password' %} &#128231;</a>
+       href="{% url 'fnprofile:update_fnuser' %}">{% trans 'Basic Information' %}</a>
+    {% if DEPLOY_SITE %}
+      <a type="button"
+         class="btn"
+         target="fnprofile/update_fnuser"
+         href="{% url 'fnprofile:list_emails' %}">{% trans 'Edit Emails' %}</a>
+      <a type="button"
+         class="btn"
+         target="fnprofile/update_fnuser"
+         href="{% url 'fnprofile:update_fnuser' %}?reset_password=1&next={{ request.path }}">{% trans 'Reset Password' %} &#128231;</a>
 
-  {% endif %}
-</div>
+    {% endif %}
+  </div>
+{% endif %}

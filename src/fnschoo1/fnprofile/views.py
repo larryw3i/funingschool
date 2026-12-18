@@ -65,13 +65,16 @@ def delete_fnuser_sessions(user):
     pass
 
 
-def new_fnprofile(request):
+def create_fnuser(request):
     if request.user.is_authenticated:
         messages.info(request, _("You are already logged in."))
         return redirect("fnhome:home")
 
     form = None
-    if request.method == "POST":
+    if settings.DEPLOY_SITE and not settings.ALLOW_REGISTRATION:
+        return HttpResponse("Not Found", status=404)
+
+    elif request.method == "POST":
         form = FnuserSignupForm(request.POST, request.FILES, request=request)
         if form.is_valid():
             with transaction.atomic():
@@ -101,15 +104,13 @@ def new_fnprofile(request):
                 else:
                     login(request, user)
                     return redirect("fnhome:home")
-    elif not settings.ALLOW_REGISTRATION:
-        return HttpResponse("Not Found", status=404)
     else:
         form = FnuserSignupForm(request=request)
 
     return render(request, "fnprofile/fnuser/new.html", {"form": form})
 
 
-def fnprofile_login(request):
+def fnuser_login(request):
     form = None
     context = {}
 
@@ -185,7 +186,7 @@ def fnprofile_login(request):
     )
 
 
-def fnprofile_logout(request):
+def fnuser_logout(request):
     logout_token = request.GET.get("logout_token", None)
     if logout_token:
         user_id_enc = request.GET.get("user_id", None)

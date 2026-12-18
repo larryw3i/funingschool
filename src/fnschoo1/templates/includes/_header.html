@@ -117,9 +117,11 @@
           <ul class="nav-item">
             <a class="nav-link" href="{% url 'fnprofile:login' %}">{% trans "Login" %}</a>
           </ul>
-          <ul class="nav-item">
-            <a class="nav-link" href="{% url 'fnprofile:new_profile' %}">{% trans "Sign Up" %}</a>
-          </ul>
+          {% if ALLOW_REGISTRATION %}
+            <ul class="nav-item">
+              <a class="nav-link" href="{% url 'fnprofile:signup' %}">{% trans "Sign Up" %}</a>
+            </ul>
+          {% endif %}
         {% endif %}
       </div>
     </div>
