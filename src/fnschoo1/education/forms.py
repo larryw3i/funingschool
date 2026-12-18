@@ -59,6 +59,7 @@ class CourseCreateForm(FNModelForm):
             "lesson_plan_file",
             "presentation_file",
             "teaching_material_file",
+            "remark",
         ]
         pass
 
@@ -74,6 +75,7 @@ class CourseUpdateForm(FNModelForm):
             "lesson_plan_file",
             "presentation_file",
             "teaching_material_file",
+            "remark",
         ]
         pass
 

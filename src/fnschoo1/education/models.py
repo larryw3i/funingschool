@@ -388,6 +388,13 @@ class Course(models.Model):
         null=True, auto_now=True, verbose_name=_("Time of updating.")
     )
 
+    remark = models.TextField(
+        _("Remark"),
+        blank=True,
+        null=True,
+        help_text=_("Course remarks or notes"),
+    )
+
     class Meta:
         verbose_name = _("Course")
         verbose_name_plural = _("Courses")
