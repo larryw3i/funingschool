@@ -151,8 +151,9 @@ class TeacherProfileUpdateView(LoginRequiredMixin, FNUpdateView):
     def get_object(self, queryset=None):
         queryset = queryset or TeacherProfile.objects
         if hasattr(self.request.user, "teacher_profile"):
-            object = queryset.get(user=self.request.user)
-            return object
+            object = queryset.filter(user=self.request.user).first()
+            if object:
+                return object
         return TeacherProfile(user=self.request.user)
 
     def form_valid(self, form):
@@ -166,7 +167,7 @@ class TeacherProfileUpdateView(LoginRequiredMixin, FNUpdateView):
         next_url = self.request.POST.get("next") or self.request.GET.get("next")
         if next_url:
             return next_url
-        return reverse_lazy("education:edit_teacher_profile")
+        return reverse_lazy("education:update_teacher_profile")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

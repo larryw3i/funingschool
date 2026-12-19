@@ -7,7 +7,7 @@ class FNProfileMiddleware:
 
     EXEMPT_PREFIXES = (
         "/fnprofile/login",
-        "/fnprofile/signup",
+        "/i18n",
         "/static/",
         "/media/",
         "/favicon.ico",

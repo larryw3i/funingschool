@@ -127,7 +127,7 @@ DATABASES = {
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
-FORCE_LOGIN = False
+FORCE_LOGIN = True
 ALLOW_REGISTRATION = not FORCE_LOGIN and True
 AUTH_USER_MODEL = "fnprofile.Fnuser"
 ## AUTH_USER_MODEL = "auth.User"

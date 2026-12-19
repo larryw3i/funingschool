@@ -31,7 +31,7 @@ def teacher_required(view_func):
             return result
 
         if not hasattr(request.user, "teacher_profile"):
-            return redirect("education:edit_teacher_profile")
+            return redirect("education:update_teacher_profile")
 
         return view_func(request, *args, **kwargs)
 

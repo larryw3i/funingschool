@@ -44,7 +44,7 @@ def home(request):
     if not request.user.is_authenticated:
         return redirect("fnprofile:login")
     else:
-        return redirect("canteen:list_ingredients")
+        return redirect("education:list_teacher_leaves")
     return render(request, "fnhome/home.html")
 
 

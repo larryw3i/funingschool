@@ -12,9 +12,9 @@ urlpatterns = [
         name="update_student_profile",
     ),
     path(
-        "edit_teacher_profile",
+        "update_teacher_profile",
         views.TeacherProfileUpdateView.as_view(),
-        name="edit_teacher_profile",
+        name="update_teacher_profile",
     ),
     path(
         "list_teachers",
