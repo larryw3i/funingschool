@@ -202,6 +202,11 @@ class TeacherLeaveListView(TeacherRequiredMixin, FNListView):
     paginate_orphans = 2
 
     def get_object_action_urls(self, obj):
+        if (
+            not obj.teacher_profile.user == self.request.user
+            or not obj.approver_profile.user == self.request.user
+        ):
+            return None
         actions = []
         is_approver_profile = obj.approver_profile.user == self.request.user
         actions.append(
@@ -227,7 +232,7 @@ class TeacherLeaveListView(TeacherRequiredMixin, FNListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        queryset = queryset.filter(teacher_profile__user=self.request.user)
+        # queryset = queryset.filter(Q(teacher_profile__user=self.request.user)|Q( approver_profile__user= self.request.user))
         return queryset
 
     def get_context_data(self, **kwargs):
@@ -453,7 +458,6 @@ class SchoolListView(TeacherRequiredMixin, StudentRequiredMixin, FNListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        queryset = queryset.filter(creator__user=self.request.user)
         return queryset
 
     def get_context_data(self, **kwargs):
