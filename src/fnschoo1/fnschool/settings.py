@@ -73,6 +73,8 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    # fnprofile
+    "fnprofile.middleware.FNProfileMiddleware",
 ]
 
 ROOT_URLCONF = "fnschool.urls"
@@ -125,7 +127,8 @@ DATABASES = {
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
-ALLOW_REGISTRATION = True
+FORCE_LOGIN = False
+ALLOW_REGISTRATION = not FORCE_LOGIN and True
 AUTH_USER_MODEL = "fnprofile.Fnuser"
 ## AUTH_USER_MODEL = "auth.User"
 AUTH_PASSWORD_VALIDATORS = [
