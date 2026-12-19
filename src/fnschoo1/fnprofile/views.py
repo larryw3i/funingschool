@@ -116,10 +116,6 @@ def fnuser_login(request):
 
     if request.method == "POST":
         form = FnuserLoginForm(request, data=request.POST)
-        for field, errs in form.errors.as_data().items():
-            for e in errs:
-                print(field, e.code, e.message, e.params)
-        print(form.is_valid())
         if form.is_valid():
             username = form.cleaned_data.get("username")
             password = form.cleaned_data.get("password")
@@ -139,7 +135,6 @@ def fnuser_login(request):
                 if not user or not password_checked:
                     messages.warning(request, password_is_incorrect_str)
                     form.add_error("username", password_is_incorrect_str)
-                    print(user, password_checked)
 
                 elif settings.DEPLOY_SITE and not user.has_verified_email():
                     email = user.get_first_email()

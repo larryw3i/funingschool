@@ -142,7 +142,6 @@ class QParser:
     def set_value(self, value):
         _value = self.clean_opr(value)
         self._value = _value
-        print(self._value)
         return self
 
     @property

@@ -35,7 +35,6 @@ class FNModelForm(ModelForm):
         super().__init__(*args, **kwargs)
 
         User = get_user_model()
-        print(self.request)
         language_code = getattr(self.request, "LANGUAGE_CODE", "en")
         for field_name, field in self.fields.items():
             field_queryset = getattr(field, "queryset", None)
