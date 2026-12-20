@@ -5,11 +5,11 @@
        class="btn"
        target="fnprofile/update_fnuser"
        href="{% url 'fnprofile:update_fnuser' %}">{% trans 'Basic Information' %}</a>
+    <a type="button"
+       class="btn"
+       target="fnprofile/update_fnuser"
+       href="{% url 'fnprofile:list_emails' %}">{% trans 'Edit Emails' %}</a>
     {% if DEPLOY_SITE %}
-      <a type="button"
-         class="btn"
-         target="fnprofile/update_fnuser"
-         href="{% url 'fnprofile:list_emails' %}">{% trans 'Edit Emails' %}</a>
       <a type="button"
          class="btn"
          target="fnprofile/update_fnuser"

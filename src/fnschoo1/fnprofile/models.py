@@ -146,40 +146,49 @@ class Fnuser(AbstractUser):
         help_text=_("Nationality of the user"),
     )
 
-    household_province = models.CharField(
-        _("Household Province"),
+    administrative_level_1 = models.CharField(
+        _("Administrative Level 1"),
         max_length=64,
         blank=True,
         null=True,
-        help_text=_("Household registration province"),
+        help_text=_("Level 1 administrative division (e.g. province)"),
     )
-    household_state_or_prefecture = models.CharField(
-        _("Household State / Prefecture"),
+    administrative_level_2 = models.CharField(
+        _("Administrative Level 2"),
         max_length=64,
         blank=True,
         null=True,
-        help_text=_("Household registration state or prefecture"),
+        help_text=_(
+            "Level 2 administrative division (e.g. state / prefecture)"
+        ),
     )
-    household_county_or_city = models.CharField(
-        _("Household County / City"),
+    administrative_level_3 = models.CharField(
+        _("Administrative Level 3"),
         max_length=64,
         blank=True,
         null=True,
-        help_text=_("Household registration county or city"),
+        help_text=_("Level 3 administrative division (e.g. county / city)"),
     )
-    household_township = models.CharField(
-        _("Household Township"),
+    administrative_level_4 = models.CharField(
+        _("Administrative Level 4"),
         max_length=64,
         blank=True,
         null=True,
-        help_text=_("Household registration township"),
+        help_text=_("Level 4 administrative division (e.g. township)"),
     )
-    household_village_group = models.CharField(
-        _("Household Village Group"),
+    administrative_level_5 = models.CharField(
+        _("Administrative Level 5"),
         max_length=128,
         blank=True,
         null=True,
-        help_text=_("Household registration village group"),
+        help_text=_("Level 5 administrative division (e.g. village group)"),
+    )
+    administrative_level_6 = models.CharField(
+        _("Administrative Level 6 (Reserved)"),
+        max_length=128,
+        blank=True,
+        null=True,
+        help_text=_("Level 6 administrative division (reserved)"),
     )
 
     household_note = models.TextField(
@@ -228,14 +237,11 @@ class Fnuser(AbstractUser):
             return full_name
         if request:
             local = get_locale(request=request)
-            full_name = (
-                "{0}{1}".format(self.last_name, self.first_name)
-                if local.is_zh_CN
-                else "{0} {1}".format(self.first_name, self.last_name)
-            )
-        else:
-            full_name = "{0} {1}".format(self.first_name, self.last_name)
-        return full_name.strip()
+            if local.is_zh_cn:
+                full_name = "{0}{1}".format(self.last_name, self.first_name)
+
+        full_name = "{0} {1}".format(self.first_name, self.last_name)
+        return full_name
 
     def get_primary_email(self):
         primary_email = self.emails.get(is_primary=True, is_disabled=False)

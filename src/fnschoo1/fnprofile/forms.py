@@ -136,21 +136,6 @@ class FnuserLoginForm(AuthenticationForm):
 
 
 class FnuserSignupForm(UserCreationForm):
-
-    email = forms.EmailField(
-        label=_("Email"),
-        widget=forms.EmailInput(
-            attrs={
-                "class": "form-control",
-                "placeholder": "example@domain.com",
-                "autocomplete": "email",
-            }
-        ),
-        max_length=max_username_length,
-        required=settings.DEPLOY_SITE,
-        help_text=_("We'll send a verification email to this address."),
-    )
-
     agree_terms = forms.BooleanField(
         label=_("I agree to the Terms of Service above."),
         widget=forms.CheckboxInput(
@@ -178,7 +163,6 @@ class FnuserSignupForm(UserCreationForm):
         self.request = kwargs.pop("request")
         super().__init__(*args, **kwargs)
 
-        self.request = kwargs.pop("request", None)
         email_field = self.fields.get("email")
         if email_field:
             email_field.label = (
@@ -186,16 +170,14 @@ class FnuserSignupForm(UserCreationForm):
                 if settings.DEPLOY_SITE
                 else _("Email Address (Optional)")
             )
-            email_field.help_text = _("Please enter your email address.")
+            email_field.required = settings.DEPLOY_SITE
+            email_field.help_text = _(
+                "We'll send a verification email to this address."
+            )
 
-        self.fields["username"].help_text = _(
-            "Required. {max_username_length} characters or fewer. Letters, digits and @/./+/-/_ only."
-        ).format(max_username_length=max_username_length)
-
+        username_field = self.fields.get("username")
         generated_password = make_password(None)
         password_field = self.fields.get("password1")
-        if not password_field:
-            return
         password_field.widget.attrs.update(
             {"data-generated_password": generated_password}
         )
@@ -348,28 +330,32 @@ class FnuserUpdateForm(ModelForm):
             "username",
             *(
                 ("last_name", "first_name")
-                if self.locale.is_zh_CN
+                if self.locale.is_zh_cn
                 else ("first_name", "last_name")
             ),
             "phone",
             "date_of_birth",
             "gender",
-            "bio",
         ]
 
         household_address_field_names = [
-            "household_village_group",
-            "household_township",
-            "household_county_or_city",
-            "household_state_or_prefecture",
-            "household_province",
             "nationality",
+            "administrative_level_1",
+            "administrative_level_2",
+            "administrative_level_3",
+            "administrative_level_4",
+            "administrative_level_5",
+            "administrative_level_6",
         ]
-        if self.locale.is_zh_CN:
+        if self.locale.is_zh_cn:
             household_address_field_names = household_address_field_names[::-1]
         household_address_field_names.append("household_note")
 
         ordered_field_names += household_address_field_names
+
+        ordered_field_names += [
+            "bio",
+        ]
 
         current_year = date.today().year
         year_range = list(range(current_year - 100, current_year + 1))

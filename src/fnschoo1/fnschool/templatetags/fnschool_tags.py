@@ -11,7 +11,7 @@ from education.models import TeacherProfile
 register = template.Library()
 
 
-def is_zh_hans(language_code):
+def is_zh_cn(language_code):
     return language_code in ["zh-cn", "zh-hans", "zh-sg"]
 
 
@@ -21,7 +21,7 @@ def get_fnuser_name(user, language_code):
     if first_name or last_name:
         name = (
             (last_name + first_name)
-            if is_zh_hans(language_code)
+            if is_zh_cn(language_code)
             else (first_name + " " + last_name)
         )
     else:

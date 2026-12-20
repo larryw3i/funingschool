@@ -140,7 +140,7 @@ class MealTypeWorkbook:
         self.categories = categories
 
         self.locale = get_locale(request=self.request)
-        self.is_zh_CN = self.locale.is_zh_CN
+        self.is_zh_cn = self.locale.is_zh_cn
 
         self._is_school = None
 
@@ -162,7 +162,7 @@ class MealTypeWorkbook:
                     ]
                 )
             )
-            if self.is_zh_CN
+            if self.is_zh_cn
             else False
         )
         self._is_school = is_school
@@ -269,7 +269,7 @@ class MealTypeWorkbook:
                 ),
                 total_price=summary_total_price.normalize(),
             )
-            if self.is_zh_CN
+            if self.is_zh_cn
             else _(
                 "Total Price Text: {total_price_text}        {total_price}"
             ).format(
@@ -458,7 +458,7 @@ class MealTypeWorkbook:
                 ),
                 total_price=summary_total_price.normalize(),
             )
-            if self.is_zh_CN
+            if self.is_zh_cn
             else _(
                 "Total Price Text: {total_price_text}        {total_price}"
             ).format(
@@ -622,7 +622,7 @@ class MealTypeWorkbook:
                 ),
                 total_price=summary_total_price.normalize(),
             )
-            if self.is_zh_CN
+            if self.is_zh_cn
             else _(
                 "Total Price Text: {total_price_text}        {total_price}"
             ).format(
@@ -859,7 +859,7 @@ class MealTypeWorkbook:
             ).format(
                 consumption_num=(
                     f"C{self.month:0>2}{consumption_num:0>2}"
-                    if self.is_zh_CN
+                    if self.is_zh_cn
                     else f"C{self.month:0>2}{consumption_num:0>2}"
                 )
             ) + (
@@ -1217,7 +1217,7 @@ class MealTypeWorkbook:
             sub_title_num_cell.value = _("Storage No. {storage_num}").format(
                 storage_num=(
                     f"R{self.month:0>2}{storage_num:0>2}"
-                    if self.is_zh_CN
+                    if self.is_zh_cn
                     else f"S{self.month:0>2}{storage_num:0>2}"
                 )
             ) + (
@@ -2427,7 +2427,7 @@ class MealTypeWorkbook:
                             storage_num = storage_dates.index(day) + 1
                             num_value += (
                                 (f"R{month:0>2}{storage_num:0>2}")
-                                if self.is_zh_CN
+                                if self.is_zh_cn
                                 else (f"S{month:0>2}{storage_num:0>2}")
                             )
 
@@ -2437,7 +2437,7 @@ class MealTypeWorkbook:
                             consumption_num = consumption_dates.index(day) + 1
                             num_value += (
                                 (f"C{month:0>2}{consumption_num:0>2}")
-                                if self.is_zh_CN
+                                if self.is_zh_cn
                                 else (f"C{month:0>2}{consumption_num:0>2}")
                             )
 
@@ -2563,7 +2563,7 @@ class MealTypeWorkbook:
         ]:
             ps = ws.page_setup
             ps.orientation = ws.ORIENTATION_PORTRAIT
-            ps.paperSize = ws.PAPERSIZE_A4 if self.is_zh_CN else ws.PAPERSIZE_A4
+            ps.paperSize = ws.PAPERSIZE_A4 if self.is_zh_cn else ws.PAPERSIZE_A4
             ws.sheet_properties.pageSetUpPr.fitToPage = True
             ps.fitToWidth = 1
             ps.fitToHeight = 0
@@ -2582,7 +2582,7 @@ class MealTypeWorkbook:
                     header=0,
                     footer=0,
                 )
-                if self.is_zh_CN
+                if self.is_zh_cn
                 else PageMargins()
             )
             pass
