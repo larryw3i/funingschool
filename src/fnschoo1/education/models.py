@@ -140,6 +140,7 @@ class StudentProfile(models.Model):
 
 
 class TeacherProfile(models.Model):
+
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -325,7 +326,7 @@ class TeacherProfile(models.Model):
         verbose_name_plural = _("Teachers")
 
     def __str__(self):
-        return f"{self.user.username} ({self.user.get_full_name()})"
+        return self.name_i18n or self.name or self.user.username
 
 
 class Course(models.Model):

@@ -196,38 +196,35 @@ class TeacherLeaveListView(TeacherRequiredMixin, FNListView):
         "label": _("Take a leave"),
         "target": "education:create_teacher_leave",
     }
-    sticky_column = "name"
+    sticky_column = "teacher_profile"
 
     paginate_by = 10
     paginate_orphans = 2
 
     def get_object_action_urls(self, obj):
-        if (
-            not obj.teacher_profile.user == self.request.user
-            or not obj.approver_profile.user == self.request.user
-        ):
-            return None
+        teacher_leave = obj
         actions = []
-        is_approver_profile = obj.approver_profile.user == self.request.user
-        actions.append(
-            {
-                "url": (
-                    reverse_lazy(
+        if teacher_leave.approver_profile.user == self.request.user:
+            actions.append(
+                {
+                    "url": reverse_lazy(
                         "education:review_teacher_leave", kwargs={"pk": obj.pk}
-                    )
-                    if is_approver_profile
-                    else reverse_lazy(
+                    ),
+                    "label": _("Review"),
+                    "target": ("education:review_teacher_leave"),
+                }
+            )
+        if teacher_leave.teacher_profile.user == self.request.user:
+            actions.append(
+                {
+                    "url": reverse_lazy(
                         "education:update_teacher_leave", kwargs={"pk": obj.pk}
-                    )
-                ),
-                "label": (_("Review") if is_approver_profile else _("Edit")),
-                "target": (
-                    "education:review_teacher_leave"
-                    if is_approver_profile
-                    else "education:update_teacher_leave"
-                ),
-            }
-        )
+                    ),
+                    "label": _("Edit"),
+                    "target": "education:update_teacher_leave",
+                }
+            )
+
         return actions
 
     def get_queryset(self):

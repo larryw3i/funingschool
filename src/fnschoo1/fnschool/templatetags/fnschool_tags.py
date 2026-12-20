@@ -15,6 +15,21 @@ def is_zh_hans(language_code):
     return language_code in ["zh-cn", "zh-hans", "zh-sg"]
 
 
+def get_fnuser_name(user, language_code):
+    name = None
+    first_name, last_name = user.first_name, user.last_name
+    if first_name or last_name:
+        name = (
+            (last_name + first_name)
+            if is_zh_hans(language_code)
+            else (first_name + " " + last_name)
+        )
+    else:
+        name = user.username
+
+    return name
+
+
 @register.simple_tag(takes_context=True)
 def auto_format(context, instance, field_name):
     value = getattr(instance, field_name, None)
@@ -48,19 +63,23 @@ def auto_format(context, instance, field_name):
         if related_model is User:
             _user = value
         elif related_model is TeacherProfile:
-            _user = value.user
+            teacher_profile = value
+            teacher_profile_name = (
+                teacher_profile.name_i18n.get(language_code)
+                if teacher_profile.name_i18n
+                else (
+                    teacher_profile.name
+                    if teacher_profile.name
+                    else teacher_profile.user.username
+                )
+            )
+            value = teacher_profile_name
+            return value
 
         if not _user:
             return value
-        first_name, last_name = _user.first_name, _user.last_name
-        if first_name or last_name:
-            value = (
-                (last_name + first_name)
-                if is_zh_hans(language_code)
-                else (first_name + " " + last_name)
-            )
-        else:
-            value = _user.username
+        name = get_fnuser_name(_user, language_code)
+        value = name
         return value
 
     if field_type in ("ForeignKey", "OneToOneField"):
