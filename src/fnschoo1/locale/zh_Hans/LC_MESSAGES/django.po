@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 21:17+0800\n"
-"PO-Revision-Date: 2026-12-20 21:21+0800\n"
+"POT-Creation-Date: 2026-12-21 02:46+0800\n"
+"PO-Revision-Date: 2026-12-21 02:46+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
 "Language: zh_Hans_CN\n"
@@ -170,7 +170,6 @@ msgstr "更新时间"
 #: canteen/templates/canteen/category/list.html:34
 #: canteen/templates/canteen/meal_type/delete.html:29
 #: canteen/templates/canteen/meal_type/list.html:31
-#: fnprofile/templates/fnprofile/fnemail/list.html:25
 msgid "Is Disabled"
 msgstr "已禁用"
 
@@ -203,7 +202,7 @@ msgstr "简称"
 msgid "Category Priority"
 msgstr "优先级"
 
-#: canteen/models.py:203 fnprofile/models.py:426
+#: canteen/models.py:203 fnprofile/models.py:423
 msgid "User"
 msgstr "用户"
 
@@ -312,7 +311,6 @@ msgstr "保存更改"
 #: canteen/templates/canteen/meal_type/update.html:21
 #: fnprofile/templates/fnprofile/fnemail/create.html:14
 #: fnprofile/templates/fnprofile/fnemail/delete.html:31
-#: fnprofile/templates/fnprofile/fnemail/edit.html:33
 #: templates/includes/_footer.html:38 templates/includes/_update/_.html:25
 msgid "Cancel"
 msgstr "取消"
@@ -365,7 +363,7 @@ msgstr "食材大类名"
 #: canteen/templates/canteen/category/delete.html:20
 #: canteen/templates/canteen/category/list.html:28
 #: canteen/templates/canteen/meal_type/delete.html:25
-#: canteen/templates/canteen/meal_type/list.html:28 fnprofile/models.py:478
+#: canteen/templates/canteen/meal_type/list.html:28 fnprofile/models.py:481
 msgid "Created at"
 msgstr "创建于"
 
@@ -392,7 +390,6 @@ msgstr ""
 #: canteen/templates/canteen/meal_type/delete.html:45
 #: canteen/templates/canteen/meal_type/list.html:60
 #: fnprofile/templates/fnprofile/fnemail/delete.html:29
-#: fnprofile/templates/fnprofile/fnemail/list.html:50
 #: templates/includes/_delete_button.html:8
 #: templates/includes/_update/_delete_button.html:8
 msgid "Delete"
@@ -403,7 +400,8 @@ msgid "Category list"
 msgstr "食材大类列表"
 
 #: canteen/templates/canteen/category/list.html:9
-#: canteen/templates/canteen/meal_type/list.html:9 education/views.py:364
+#: canteen/templates/canteen/meal_type/list.html:9 education/views.py:359
+#: fnprofile/views.py:806
 msgid "Add"
 msgstr "添加"
 
@@ -1863,6 +1861,7 @@ msgid "Time of updating."
 msgstr "更新时间。"
 
 #: education/models.py:412 education/models.py:472 education/models.py:534
+#: fnprofile/models.py:434
 msgid "Remark"
 msgstr "备注"
 
@@ -2170,7 +2169,7 @@ msgstr "学生信息保存成功。"
 msgid "Teacher profile saved successfully."
 msgstr "教师信息保存成功。"
 
-#: education/views.py:184 fnprofile/templates/fnprofile/fnuser/edit.html:4
+#: education/views.py:184
 msgid "Update Profile"
 msgstr "更新信息"
 
@@ -2178,64 +2177,63 @@ msgstr "更新信息"
 msgid "Take a leave"
 msgstr "我要请假"
 
-#: education/views.py:213 education/views.py:257
+#: education/views.py:213 education/views.py:256
 msgid "Review"
 msgstr "审核"
 
-#: education/views.py:237
+#: education/views.py:236
 msgid "Teacher Leaves' List"
 msgstr "教师请假列表"
 
-#: education/views.py:256
+#: education/views.py:255
 msgid "Review Teacher Leave"
 msgstr "审核教师假"
 
-#: education/views.py:268
+#: education/views.py:267
 msgid "Teacher leave reviewed."
 msgstr "教师请假已被审核。"
 
-#: education/views.py:286
+#: education/views.py:285
 msgid "Edit Teacher Leave"
 msgstr "修改请假"
 
-#: education/views.py:302
+#: education/views.py:301
 msgid "New Leave Request"
 msgstr "我要请假"
 
-#: education/views.py:331
+#: education/views.py:330
 msgid "Add a Course"
 msgstr "添加一节课"
 
-#: education/views.py:353
+#: education/views.py:348 fnprofile/views.py:871
 msgid "Edit Course"
 msgstr "编辑课程"
 
-#: education/views.py:379 fnprofile/templates/fnprofile/fnemail/edit.html:27
-#: fnprofile/templates/fnprofile/fnuser/edit.html:15
+#: education/views.py:376 fnprofile/views.py:821
 msgid "Update"
 msgstr "更新"
 
-#: education/views.py:392
+#: education/views.py:388
 msgid "Courses List"
 msgstr "课程列表"
 
-#: education/views.py:424
+#: education/views.py:420
 msgid "Teachers' List"
 msgstr "教师列表"
 
-#: education/views.py:440
+#: education/views.py:436
 msgid "Add a School"
 msgstr "添加一所学校"
 
-#: education/views.py:462
+#: education/views.py:458
 msgid "Schools' List"
 msgstr "学校列表"
 
-#: education/views.py:483
+#: education/views.py:479
 msgid "Edit School"
 msgstr "编辑学校"
 
-#: education/views.py:509
+#: education/views.py:505
 msgid "Students' List"
 msgstr "学生列表"
 
@@ -2410,172 +2408,150 @@ msgstr "请输入您的用户名或电子邮箱地址。"
 msgid "The content you entered is too long."
 msgstr "输入内容过多。"
 
-#: fnprofile/forms.py:57 fnprofile/forms.py:417 fnprofile/models.py:103
-#: fnprofile/templates/fnprofile/fnemail/list.html:22
-msgid "Email Address"
-msgstr "电子邮件地址"
-
-#: fnprofile/forms.py:62
-msgid "example@domain.com"
-msgstr "账号名@样例.后缀"
-
-#: fnprofile/forms.py:67 fnprofile/forms.py:151
-msgid "We'll send a verification email to this address."
-msgstr "我们会发送一封验证邮件到这个邮箱地址。"
-
-#: fnprofile/forms.py:71
-msgid "password"
-msgstr "密码"
-
-#: fnprofile/forms.py:75
-msgid "Please enter password"
-msgstr "请输入密码"
-
-#: fnprofile/forms.py:80
-msgid "Please enter password."
-msgstr "请输入密码。"
-
-#: fnprofile/forms.py:84
+#: fnprofile/forms.py:57
 msgid "Remeber me?"
 msgstr "记住我？"
 
-#: fnprofile/forms.py:98
+#: fnprofile/forms.py:70 fnprofile/forms.py:411 fnprofile/models.py:103
+msgid "Email Address"
+msgstr "电子邮件地址"
+
+#: fnprofile/forms.py:75
+msgid "example@domain.com"
+msgstr "账号名@样例.后缀"
+
+#: fnprofile/forms.py:80 fnprofile/forms.py:174
+msgid "We'll send a verification email to this address."
+msgstr "我们会发送一封验证邮件到这个邮箱地址。"
+
+#: fnprofile/forms.py:88
+msgid "Please enter password."
+msgstr "请输入密码。"
+
+#: fnprofile/forms.py:97
 msgid "Please enter your user name or email address."
 msgstr "请输入您的用户名或电子邮箱地址。"
 
-#: fnprofile/forms.py:104
+#: fnprofile/forms.py:103
 #, python-brace-format
 msgid "The username must be at least {min_length} characters long."
 msgstr "用户名至少需要 {min_length} 个字符。"
 
-#: fnprofile/forms.py:111
+#: fnprofile/forms.py:110
 #, python-brace-format
 msgid "The username can be up to {max_length} characters only."
 msgstr "用户名至多只能有 {max_length} 个字符。"
 
-#: fnprofile/forms.py:119
+#: fnprofile/forms.py:118
 msgid "Please enter the password."
 msgstr "请输入密码。"
 
-#: fnprofile/forms.py:129 fnprofile/forms.py:214 fnprofile/forms.py:277
-#: fnprofile/forms.py:435
+#: fnprofile/forms.py:128 fnprofile/forms.py:202 fnprofile/forms.py:265
+#: fnprofile/forms.py:421
 msgid "Please enter a valid email address."
 msgstr "请输入有效的电子邮箱地址。"
 
-#: fnprofile/forms.py:141
-msgid "Email"
-msgstr "电子邮件"
-
-#: fnprofile/forms.py:155
+#: fnprofile/forms.py:139
 msgid "I agree to the Terms of Service above."
 msgstr "我同意以上《服务协议》。"
 
-#: fnprofile/forms.py:163
+#: fnprofile/forms.py:147
 msgid "You must agree to the Terms of Service above."
 msgstr "您需同意以上《服务协议》以使用本软件。"
 
-#: fnprofile/forms.py:168
+#: fnprofile/forms.py:152
 msgid "Automatically generate a password for me."
 msgstr "为我自动生成密码。"
 
-#: fnprofile/forms.py:185
+#: fnprofile/forms.py:168
 msgid "Email Address (Required)"
 msgstr "电子邮箱地址（必需）"
 
-#: fnprofile/forms.py:187
+#: fnprofile/forms.py:170
 msgid "Email Address (Optional)"
 msgstr "电子邮箱地址（选填）"
 
-#: fnprofile/forms.py:189
-msgid "Please enter your email address."
+#: fnprofile/forms.py:177 fnprofile/forms.py:260 fnprofile/forms.py:417
+msgid "Please enter an email address."
 msgstr "请输入您的电子邮箱地址。"
 
-#: fnprofile/forms.py:192
-#, python-brace-format
-msgid ""
-"Required. {max_username_length} characters or fewer. Letters, digits and @/./"
-"+/-/_ only."
-msgstr ""
-"必填，最多 {max_username_length} 个字符，可包含字母、数"
-"字、“@”、“.”、“+”、“-”、“_” 。"
+#: fnprofile/forms.py:182
+msgid "Please enter a user name."
+msgstr "请输入用户名。"
 
-#: fnprofile/forms.py:208
+#: fnprofile/forms.py:196
 msgid "Please enter email."
 msgstr "请输入电子邮件地址。"
 
-#: fnprofile/forms.py:217
+#: fnprofile/forms.py:205
 msgid "A user with that email already exists."
 msgstr "该电子邮件地址已被使用。"
 
-#: fnprofile/forms.py:239
+#: fnprofile/forms.py:227
 msgid "Please enter a username."
 msgstr "请输入用户名。"
 
-#: fnprofile/forms.py:244
+#: fnprofile/forms.py:232
 msgid "Username can only contain letters, digits and @/./+/-/_ characters."
 msgstr "用户名只能包含字母、数字、“@”、“.”、“+”、“-”、“_”。"
 
-#: fnprofile/forms.py:250
+#: fnprofile/forms.py:238
 #, python-brace-format
 msgid "Username must be at least {min_length} characters."
 msgstr "用户名至少需要 {min_length} 个字符。"
 
-#: fnprofile/forms.py:257
+#: fnprofile/forms.py:245
 #, python-brace-format
 msgid "Username cannot exceed {max_length} characters."
 msgstr "用户名不要超过 {max_length} 个字符。"
 
-#: fnprofile/forms.py:263
+#: fnprofile/forms.py:251
 msgid "This username is already taken."
 msgstr "用户名已存在。"
 
-#: fnprofile/forms.py:272 fnprofile/forms.py:431
-msgid "Please enter an email address."
-msgstr "请输入您的电子邮箱地址。"
-
-#: fnprofile/forms.py:281 fnprofile/models.py:110
+#: fnprofile/forms.py:269 fnprofile/models.py:110
 msgid "This email is already registered."
 msgstr ""
 "该电子邮箱地址已用于注册账号（如果是您的邮箱地址没有被验证可在登录页面验"
 "证）。"
 
-#: fnprofile/forms.py:293
+#: fnprofile/forms.py:281
 msgid "Username should not be part of your email address."
 msgstr "用户名不能是您的邮箱地址的一部分。"
 
-#: fnprofile/forms.py:323 fnprofile/forms.py:324 fnprofile/models.py:91
+#: fnprofile/forms.py:311 fnprofile/forms.py:312 fnprofile/models.py:91
 msgid "User Name"
 msgstr "用户名"
 
-#: fnprofile/forms.py:329 fnprofile/forms.py:331
+#: fnprofile/forms.py:317 fnprofile/forms.py:319
 msgid "Password"
 msgstr "密码"
 
-#: fnprofile/forms.py:336 fnprofile/forms.py:339
+#: fnprofile/forms.py:324 fnprofile/forms.py:327
 msgid "Confirm Password"
 msgstr "确认密码"
 
-#: fnprofile/forms.py:411
+#: fnprofile/forms.py:408
 msgid "name@example.domain"
 msgstr "账号名@样例.域名"
 
-#: fnprofile/forms.py:420
+#: fnprofile/forms.py:412
 msgid "Add a new email address to your account."
 msgstr "添加一个新的邮箱地址到您的账号。"
 
-#: fnprofile/forms.py:442
+#: fnprofile/forms.py:428
 msgid "You have already added this email."
 msgstr "您已经添加了该邮箱地址。"
 
-#: fnprofile/forms.py:449
+#: fnprofile/forms.py:435
 msgid "This email is already used by another user."
 msgstr "该邮箱地址已被其它用户注册。"
 
-#: fnprofile/forms.py:486
+#: fnprofile/forms.py:472
 msgid "Set as primary email"
 msgstr "设置为主邮箱地址"
 
-#: fnprofile/forms.py:489
+#: fnprofile/forms.py:475
 msgid "Primary email will be used for notifications."
 msgstr "主邮箱地址将用于消息通知。"
 
@@ -2648,136 +2624,139 @@ msgstr "重置密码的令牌。"
 msgid "user information"
 msgstr "用户信息"
 
-#: fnprofile/models.py:307 fnprofile/models.py:309
+#: fnprofile/models.py:304 fnprofile/models.py:306
 msgid "Unknown"
 msgstr "未知"
 
-#: fnprofile/models.py:310
+#: fnprofile/models.py:307
 msgid "You have logged in to FNSCHOOL ."
 msgstr "您已经登录 FNSCHOOL 。"
 
-#: fnprofile/models.py:362
+#: fnprofile/models.py:359
 msgid "Reset your FNSCHOOL login password."
 msgstr "重置您的 FNSCHOOL 登录密码。"
 
-#: fnprofile/models.py:383
+#: fnprofile/models.py:380
 msgid "Your password has been regenerated."
 msgstr "您的密码已被重新生成。"
 
-#: fnprofile/models.py:420
+#: fnprofile/models.py:417
 msgid "ID"
 msgstr "ID"
 
-#: fnprofile/models.py:431
+#: fnprofile/models.py:428
 msgid "Email address"
 msgstr "电子邮件地址"
 
-#: fnprofile/models.py:434
+#: fnprofile/models.py:431
 msgid "Please enter a valid email address"
 msgstr "请输入有效的电子邮箱地址"
 
-#: fnprofile/models.py:438
+#: fnprofile/models.py:437
+msgid "Additional remarks or notes of email"
+msgstr "邮箱备注"
+
+#: fnprofile/models.py:441
 msgid "Is verified"
 msgstr "已被验证"
 
-#: fnprofile/models.py:440
+#: fnprofile/models.py:443
 msgid "Whether the email has been verified"
 msgstr "邮箱地址是否已被验证"
 
-#: fnprofile/models.py:444
+#: fnprofile/models.py:447
 msgid "Verification token"
 msgstr "验证令牌"
 
-#: fnprofile/models.py:448
+#: fnprofile/models.py:451
 msgid "Token for email verification"
 msgstr "电子邮件的验证令牌"
 
-#: fnprofile/models.py:452
+#: fnprofile/models.py:455
 msgid "Verification email sent at"
 msgstr "验证邮件发送时间"
 
-#: fnprofile/models.py:455
+#: fnprofile/models.py:458
 msgid "When the verification email was last sent"
 msgstr "上次发送验证邮件的时间。"
 
-#: fnprofile/models.py:459 fnprofile/templates/fnprofile/fnemail/list.html:24
+#: fnprofile/models.py:462
 msgid "Verified at"
 msgstr "验证于"
 
-#: fnprofile/models.py:462
+#: fnprofile/models.py:465
 msgid "When the email was verified"
 msgstr "该电子邮箱被验证的时间"
 
-#: fnprofile/models.py:466
+#: fnprofile/models.py:469
 msgid "is disabled"
 msgstr "已禁用"
 
-#: fnprofile/models.py:468
+#: fnprofile/models.py:471
 msgid "Whether this email address is disabled"
 msgstr "是否该电子邮件地址已禁用"
 
-#: fnprofile/models.py:472
+#: fnprofile/models.py:475
 msgid "Is primary"
 msgstr "是主邮件地址"
 
-#: fnprofile/models.py:474
+#: fnprofile/models.py:477
 msgid "Whether this is the primary email address"
 msgstr "是否该邮件地址是主邮件地址"
 
-#: fnprofile/models.py:484
+#: fnprofile/models.py:487
 msgid "Updated at"
 msgstr "更新于"
 
-#: fnprofile/models.py:498 fnprofile/models.py:693
+#: fnprofile/models.py:493 fnprofile/models.py:691
 msgid "Unverified"
 msgstr "未被验证"
 
-#: fnprofile/models.py:513
+#: fnprofile/models.py:508
 msgid "User Email"
 msgstr "用户电子邮件"
 
-#: fnprofile/models.py:514
+#: fnprofile/models.py:509
 msgid "User Emails"
 msgstr "用户电子邮件"
 
-#: fnprofile/models.py:523
+#: fnprofile/models.py:518
 msgid "This email has been used by other user."
 msgstr "该邮箱地址已被其它用户注册。"
 
-#: fnprofile/models.py:531
+#: fnprofile/models.py:526
 msgid "You can only have one primary email."
 msgstr "您只能设置一个电子邮件。"
 
-#: fnprofile/models.py:588
+#: fnprofile/models.py:583
 msgid "Activate your account."
 msgstr "激活您的账户。"
 
-#: fnprofile/models.py:612
+#: fnprofile/models.py:607
 msgid "Invalid email format."
 msgstr "无效的邮件格式。"
 
-#: fnprofile/models.py:670
+#: fnprofile/models.py:668
 msgid "Email must be verified before setting as primary."
 msgstr "在设置为主电子邮件前该电子邮件地址应被确认。"
 
-#: fnprofile/models.py:677
+#: fnprofile/models.py:675
 msgid "Email must be active to set as primary."
 msgstr "被激活的电子邮件地址才能设为主邮件地址。"
 
-#: fnprofile/models.py:691
+#: fnprofile/models.py:689
 msgid "Disabled"
 msgstr "已禁用"
 
-#: fnprofile/models.py:695
+#: fnprofile/models.py:693
 msgid "Primary"
 msgstr "主邮件"
 
-#: fnprofile/models.py:697
+#: fnprofile/models.py:695
 msgid "Verified"
 msgstr "已验证"
 
 #: fnprofile/templates/fnprofile/fnemail/create.html:5
-#: fnprofile/templates/fnprofile/fnemail/list.html:13
 msgid "Add Email"
 msgstr "添加电子邮件地址"
 
@@ -2803,31 +2782,6 @@ msgstr ""
 "    确定要删除这个 电子邮件 吗？此操作不可恢复。\n"
 "    "
 
-#: fnprofile/templates/fnprofile/fnemail/edit.html:7
-msgid "Edit Email"
-msgstr "编辑邮件地址"
-
-#: fnprofile/templates/fnprofile/fnemail/edit.html:9
-#: fnprofile/templates/fnprofile/fnemail/verify.html:5
-msgid "Verify Email"
-msgstr "验证电子邮件"
-
-#: fnprofile/templates/fnprofile/fnemail/edit.html:19
-#, python-format
-msgid ""
-"\n"
-"        User Name: %(username)s\n"
-"      "
-msgstr ""
-"\n"
-"        用户名：%(username)s\n"
-"      "
-
-#: fnprofile/templates/fnprofile/fnemail/edit.html:29
-#: fnprofile/templates/fnprofile/fnemail/list.html:38
-msgid "Verify"
-msgstr "验证"
-
 #: fnprofile/templates/fnprofile/fnemail/generated_password_notification_email.html:4
 #, python-format
 msgid ""
@@ -2848,27 +2802,6 @@ msgstr ""
 "\n"
 "　　谢谢您使用 FNSCHOOL ！\n"
 "    "
-
-#: fnprofile/templates/fnprofile/fnemail/list.html:5
-msgid "My Emails"
-msgstr "我的电子邮件地址"
-
-#: fnprofile/templates/fnprofile/fnemail/list.html:23
-msgid "Is Verified"
-msgstr "已被验证"
-
-#: fnprofile/templates/fnprofile/fnemail/list.html:26
-msgid "Is Primary"
-msgstr "是主邮件地址"
-
-#: fnprofile/templates/fnprofile/fnemail/list.html:37
-msgid "Click to send a verification email to your email address."
-msgstr "点击以发送一封验证邮件到您的邮箱地址。"
-
-#: fnprofile/templates/fnprofile/fnemail/list.html:46
-#: fnschool/templatetags/fnschool_tags.py:89
-msgid "View"
-msgstr "查看"
 
 #: fnprofile/templates/fnprofile/fnemail/login_notification_email.html:4
 #, python-format
@@ -2953,6 +2886,10 @@ msgstr ""
 "　　谢谢您使用 FNSCHOOL ！\n"
 "    "
 
+#: fnprofile/templates/fnprofile/fnemail/verify.html:5
+msgid "Verify Email"
+msgstr "验证电子邮件"
+
 #: fnprofile/templates/fnprofile/fnemail/verify.html:10
 #, python-format
 msgid ""
@@ -2969,7 +2906,7 @@ msgid "Active it"
 msgstr "激活它"
 
 #: fnprofile/templates/fnprofile/fnuser/login.html:4
-#: fnprofile/templates/fnprofile/fnuser/login.html:21
+#: fnprofile/templates/fnprofile/fnuser/login.html:19
 msgid "Log in"
 msgstr "登录"
 
@@ -2977,15 +2914,15 @@ msgstr "登录"
 msgid "Your username and password didn't match. Please try again."
 msgstr "你的用户名和密码不匹配，请重试。"
 
-#: fnprofile/templates/fnprofile/fnuser/login.html:17
+#: fnprofile/templates/fnprofile/fnuser/login.html:15
 msgid "If you haven't verified your email, please log in here to verify it."
 msgstr "如果您没有验证您的电子邮件，请在此登录以验证它。"
 
-#: fnprofile/templates/fnprofile/fnuser/login.html:26
+#: fnprofile/templates/fnprofile/fnuser/login.html:24
 msgid "Don't have an account?"
 msgstr "没有张号？"
 
-#: fnprofile/templates/fnprofile/fnuser/login.html:27
+#: fnprofile/templates/fnprofile/fnuser/login.html:25
 msgid "Register here"
 msgstr "现在注册"
 
@@ -3048,7 +2985,7 @@ msgstr ""
 "　　您好， %(USER_FULL_NAME)s!\n"
 "  "
 
-#: fnprofile/templates/fnprofile/includes/_navigation.html:7
+#: fnprofile/templates/fnprofile/includes/_navigation.html:8
 msgid "Basic Information"
 msgstr "基础信息"
 
@@ -3056,7 +2993,7 @@ msgstr "基础信息"
 msgid "Edit Emails"
 msgstr "编辑邮件地址"
 
-#: fnprofile/templates/fnprofile/includes/_navigation.html:16
+#: fnprofile/templates/fnprofile/includes/_navigation.html:17
 msgid "Reset Password"
 msgstr "重置密码"
 
@@ -3077,127 +3014,136 @@ msgstr "注册成功，但验证邮件发送失败。"
 msgid "The account does not exist or the password is incorrect!"
 msgstr "账号不存在或密码错误！"
 
-#: fnprofile/views.py:160
+#: fnprofile/views.py:168
 msgid "Please enter an email address to verify your account!"
 msgstr "请输入一个您的电子邮件地址以验证您的账号。"
 
-#: fnprofile/views.py:170
+#: fnprofile/views.py:178
 #, python-brace-format
 msgid "Welcome back, {full_name} !"
 msgstr "欢迎回来，{full_name}！"
 
-#: fnprofile/views.py:198
+#: fnprofile/views.py:206
 msgid "You account has been loged out."
 msgstr "你的账号已退出登录。"
 
-#: fnprofile/views.py:204
+#: fnprofile/views.py:212
 msgid "You have been logged out"
 msgstr "你的账号已退出登录。"
 
-#: fnprofile/views.py:219
+#: fnprofile/views.py:227
 msgid ""
 "A password reset email has been sent to your email address. Please reset "
 "your password according to the instructions in the email."
 msgstr ""
 "已经发送一封重置密码的邮件到您的电子邮箱地址，请按照邮件中的内容重置密码。"
 
-#: fnprofile/views.py:246
+#: fnprofile/views.py:254
 msgid "Your password has been reset."
 msgstr "您的密码已被重置。"
 
-#: fnprofile/views.py:261
+#: fnprofile/views.py:269
 msgid "Your password has been reset automatically."
 msgstr "您的密码已被自动重置。"
 
-#: fnprofile/views.py:314
+#: fnprofile/views.py:322
 msgid "Passwords do not match."
 msgstr "两次密码不匹配。"
 
-#: fnprofile/views.py:329
+#: fnprofile/views.py:337
 msgid "Your information has been updated successfully!"
 msgstr "您的信息已更新！"
 
-#: fnprofile/views.py:375
+#: fnprofile/views.py:383
 msgid "Email added successfully! Verification email sent."
 msgstr "邮件地址添加成功！验证邮件已发送。"
 
-#: fnprofile/views.py:387
+#: fnprofile/views.py:395
 msgid "Email added, but verification email failed to send."
 msgstr "邮件地址已被添加，但是验证邮件发送失败。"
 
-#: fnprofile/views.py:393
+#: fnprofile/views.py:401
 msgid "Failed to add email. Please try again."
 msgstr "无法添加！请重试。"
 
-#: fnprofile/views.py:424
+#: fnprofile/views.py:432
 msgid "Email Details"
 msgstr "电子邮件详细"
 
-#: fnprofile/views.py:440
+#: fnprofile/views.py:449 fnprofile/views.py:613
 msgid ""
 "A verification email has been sent to your email address. Please follow the "
 "instructions in the email to complete the verification process."
 msgstr "已向您的电子邮件地址发送一封验证邮件，请按照邮件内的要求完成账号验证。"
 
-#: fnprofile/views.py:444
+#: fnprofile/views.py:453 fnprofile/views.py:617
 #, python-brace-format
 msgid ""
 "The verification email failed to be sent. Please wait for {time_interval} "
 "seconds and try again!"
 msgstr "无法发送验证邮件，请稍等 {time_interval} 秒 后重试！"
 
-#: fnprofile/views.py:451 fnprofile/views.py:525
+#: fnprofile/views.py:460 fnprofile/views.py:534 fnprofile/views.py:624
+#: fnprofile/views.py:698
 msgid "An unknown error has occurred!"
 msgstr "发生了一个错误！"
 
-#: fnprofile/views.py:480
+#: fnprofile/views.py:489 fnprofile/views.py:653
 msgid "Email verified successfully!"
 msgstr "邮件地址验证成功！"
 
-#: fnprofile/views.py:491
+#: fnprofile/views.py:500 fnprofile/views.py:664
 msgid "Token verification failed! Please try again later!"
 msgstr "令牌验证失败！请稍后再试！"
 
-#: fnprofile/views.py:499
+#: fnprofile/views.py:508 fnprofile/views.py:672
 msgid "Please check if your email address is correct!"
 msgstr "请检查您的邮箱地址是否正确！"
 
-#: fnprofile/views.py:546
+#: fnprofile/views.py:555 fnprofile/views.py:719
 msgid "Please log in to change your information."
 msgstr "请登录以更改您的信息。"
 
-#: fnprofile/views.py:550
+#: fnprofile/views.py:559 fnprofile/views.py:723
 msgid "An error occurred while saving the form!"
 msgstr "保存表单时出现错误！"
 
-#: fnprofile/views.py:552
+#: fnprofile/views.py:561 fnprofile/views.py:725
 msgid "an unknown error has occurred!"
 msgstr "发生了一个未知错误！"
 
-#: fnprofile/views.py:560
+#: fnprofile/views.py:569 fnprofile/views.py:733
 msgid "You only have one primary email, so you cannot cancel this option."
 msgstr "您不能取消该项，因为您只有一个主邮箱地址。"
 
-#: fnprofile/views.py:573
+#: fnprofile/views.py:582 fnprofile/views.py:746
 msgid "Email set as primary"
 msgstr "设电子邮件地址为主邮件地址"
 
-#: fnprofile/views.py:575
+#: fnprofile/views.py:584 fnprofile/views.py:748
 msgid "Email settings updated"
 msgstr "邮件设置已更新"
 
-#: fnprofile/views.py:600
+#: fnprofile/views.py:773
 msgid "Cannot delete primary email"
 msgstr "无法删除主邮件地址"
 
-#: fnprofile/views.py:607
+#: fnprofile/views.py:780
 #, python-brace-format
 msgid "Email ({email_address}) deleted"
 msgstr "邮箱地址 （{email_address}） 已被删除"
 
-#: fnprofile/views.py:614
+#: fnprofile/views.py:787
 msgid "Failed to delete email."
 msgstr "无法删除电子邮件地址"
+
+#: fnprofile/views.py:834
+msgid "My Emails"
+msgstr "我的电子邮件地址"
+
+#: fnprofile/views.py:853
+msgid "Add an email"
+msgstr "添加电子邮件"
 
 #: fnschool/forms.py:107
 #, python-brace-format
@@ -3389,6 +3335,10 @@ msgstr "法语"
 msgid "Simplified Chinese"
 msgstr "简体中文"
 
+#: fnschool/templatetags/fnschool_tags.py:96
+msgid "View"
+msgstr "查看"
+
 #: fnschool/views.py:117
 #, python-brace-format
 msgid "Query syntax error: {0}"
@@ -3516,6 +3466,51 @@ msgstr "空空如也。"
 #: templates/includes/_update/_.html:17
 msgid "Actions"
 msgstr "操作"
+
+#~ msgid "password"
+#~ msgstr "密码"
+
+#~ msgid "Please enter password"
+#~ msgstr "请输入密码"
+
+#~ msgid "Email"
+#~ msgstr "电子邮件"
+
+#~ msgid "Please enter your email address."
+#~ msgstr "请输入您的电子邮箱地址。"
+
+#, python-brace-format
+#~ msgid ""
+#~ "Required. {max_username_length} characters or fewer. Letters, digits and "
+#~ "@/./+/-/_ only."
+#~ msgstr ""
+#~ "必填，最多 {max_username_length} 个字符，可包含字母、数"
+#~ "字、“@”、“.”、“+”、“-”、“_” 。"
+
+#~ msgid "Edit Email"
+#~ msgstr "编辑邮件地址"
+
+#, python-format
+#~ msgid ""
+#~ "\n"
+#~ "        User Name: %(username)s\n"
+#~ "      "
+#~ msgstr ""
+#~ "\n"
+#~ "        用户名：%(username)s\n"
+#~ "      "
+
+#~ msgid "Verify"
+#~ msgstr "验证"
+
+#~ msgid "Is Verified"
+#~ msgstr "已被验证"
+
+#~ msgid "Is Primary"
+#~ msgstr "是主邮件地址"
+
+#~ msgid "Click to send a verification email to your email address."
+#~ msgstr "点击以发送一封验证邮件到您的邮箱地址。"
 
 #, python-brace-format
 #~ msgid "New {0}"

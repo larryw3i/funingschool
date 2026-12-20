@@ -30,6 +30,11 @@ urlpatterns = [
         views.FnemailDeleteView.as_view(),
         name="delete_fnemail",
     ),
+    path(
+        "verify_fnemail/<uuid:pk>",
+        views.verify_fnemail,
+        name="verify_fnemail",
+    ),
     path("view_email/<uuid:email_id>", views.view_email, name="view_email"),
     path(
         "edit_email/<uuid:email_id>",

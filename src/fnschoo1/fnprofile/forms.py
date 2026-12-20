@@ -395,27 +395,21 @@ class FnuserPasswordUpdateForm(SetPasswordForm):
 class FnemailCreateForm(forms.ModelForm):
     class Meta:
         model = Fnemail
-        fields = ["email"]
-        widgets = {
-            "email": forms.EmailInput(
-                attrs={
-                    "class": "form-control",
-                    "placeholder": _("name@example.domain"),
-                    "autocomplete": "email",
-                }
-            ),
-        }
-        labels = {
-            "email": _("Email Address"),
-        }
-        help_texts = {
-            "email": _("Add a new email address to your account."),
-        }
+        fields = ["email", "remark"]
 
     def __init__(self, *args, **kwargs):
         self.request = kwargs.pop("request", None)
-        self.user = self.request.user
         super().__init__(*args, **kwargs)
+        email_field = self.fields["email"]
+        remark_field = self.fields["remark"]
+        email_field.widget.attrs.update(
+            {
+                "autocomplete": "email",
+                "placeholder": _("name@example.domain"),
+            }
+        )
+        email_field.label = _("Email Address")
+        email_field.help_text = _("Add a new email address to your account.")
 
     def clean_email(self):
         email = self.cleaned_data.get("email")

@@ -435,7 +435,8 @@ def view_email(request, email_id):
     return render(request, "fnprofile/fnemail/view.html", context)
 
 
-def edit_email(request, email_id):
+def edit_email(request, pk):
+    email_id = pk
     email = Fnemail.objects.filter(pk=email_id).first()
     if not email:
         return HttpResponse("Not Found", status=404)
@@ -466,7 +467,171 @@ def edit_email(request, email_id):
                 if email.verification_token_startswith_underline():
                     if not email.verify(token):
                         return HttpResponse("Not Found", status=404)
-                    verification_token = email.generate_verification_token(
+                    verification_token = email.set_verification_token(
+                        with_underline=False
+                    )
+                    full_path = (
+                        request.get_full_path().split("?")[0]
+                        + "?verification_token="
+                        + verification_token
+                    )
+                    return render(
+                        request,
+                        "fnprofile/fnemail/verify.html",
+                        {
+                            "full_path": full_path,
+                            "username": email_user.username,
+                            "email": email_address,
+                        },
+                    )
+
+                elif email.verify(token):
+                    messages.success(request, _("Email verified successfully!"))
+                    if not request.user.is_authenticated:
+                        login(request, email_user)
+                    return redirect(
+                        request.GET.get(
+                            "next", reverse("fnprofile:list_emails")
+                        )
+                    )
+                else:
+                    messages.error(
+                        request,
+                        _("Token verification failed! Please try again later!"),
+                    )
+                return redirect(request.path)
+
+            elif request.user.is_authenticated:
+                if not request.user == email_user:
+                    messages.error(
+                        request,
+                        _("Please check if your email address is correct!"),
+                    )
+                    return redirect(request.path)
+                resend_verification_email = request.GET.get(
+                    "resend_verification_email", "0"
+                )
+                if resend_verification_email == "1":
+                    if email.send_verification_email(request):
+                        messages.info(request, verification_sent_str)
+                    else:
+                        messages.warning(
+                            request, verification_sent_unsuccessfully_str
+                        )
+                    return redirect("fnprofile:list_emails")
+                else:
+                    pass
+            else:
+                pass
+
+        elif request.method == "POST":
+            form = FnemailUpdateForm(
+                request.POST, instance=email, request=request
+            )
+            if not form.is_valid():
+                pass
+            elif not form.cleaned_data["email"] == email_address:
+                form.add_error("email", _("An unknown error has occurred!"))
+            elif email.send_verification_email(request):
+                form.add_error("email", verification_sent_str)
+            else:
+                form.add_error(
+                    "is_verified",
+                    verification_sent_unsuccessfully_str,
+                )
+        else:
+            pass
+
+    if not form:
+        if request.method == "POST":
+            form = FnemailUpdateForm(
+                request.POST, request=request, instance=email
+            )
+            if not form.is_valid():
+                pass
+
+            if not request.user.is_authenticated:
+                messages.info(
+                    request, _("Please log in to change your information.")
+                )
+                return redirect("fnprofile:login")
+            elif not email_user == request.user:
+                form.add_error(_("An error occurred while saving the form!"))
+            elif not form.cleaned_data["email"] == email_address:
+                form.add_error("email", _("an unknown error has occurred!"))
+            elif (
+                form.cleaned_data["is_primary"] == False
+                and len(request.user.get_enabled_emails()) == 1
+            ):
+                form.add_error(
+                    "is_primary",
+                    _(
+                        "You only have one primary email, so you cannot cancel this option."
+                    ),
+                )
+
+            else:
+                if form.cleaned_data["is_primary"]:
+                    for _email in request.user.emails.all():
+                        _email.is_primary = False
+                        _email.save(update_fields=["is_primary"])
+                    form.instance.is_disabled = False
+                email = form.save(commit=False)
+                email.save(update_fields=["is_disabled", "is_primary"])
+                if not email.is_primary and form.cleaned_data.get("is_primary"):
+                    messages.success(request, _("Email set as primary"))
+                else:
+                    messages.success(request, _("Email settings updated"))
+
+                return render(request, "close.html")
+                return redirect("fnprofile:list_emails")
+        else:
+            form = FnemailUpdateForm(instance=email, request=request)
+
+    username = form.instance.user.username
+    username = (
+        (username[0] + "*" * 5 + username[-1])
+        if not request.user.is_authenticated
+        else username
+    )
+    context.update({"form": form, "email": email, "username": username})
+
+    return render(request, "fnprofile/fnemail/edit.html", context)
+
+
+def verify_fnemail(request, pk):
+    email_id = pk
+    email = Fnemail.objects.filter(pk=email_id).first()
+    if not email:
+        return HttpResponse("Not Found", status=404)
+
+    email_address = email.email
+    email_is_verified = email.is_verified
+    email_user = email.user
+
+    verification_sent_str = _(
+        "A verification email has been sent to your email address. Please follow the instructions in the email to complete the verification process."
+    )
+
+    verification_sent_unsuccessfully_str = _(
+        "The verification email failed to be sent. Please wait for {time_interval} seconds and try again!"
+    ).format(time_interval=resend_verification_email_timedelta)
+
+    form = None
+    context = {}
+    if settings.DEPLOY_SITE:
+        if not email_user:
+            messages.error(request, _("An unknown error has occurred!"))
+            return HttpResponse("Not found", status=404)
+        elif email_is_verified:
+            pass
+        elif request.method == "GET":
+            token = request.GET.get("verification_token", None)
+            if token:
+                if email.verification_token_startswith_underline():
+                    if not email.verify(token):
+                        return HttpResponse("Not Found", status=404)
+                    verification_token = email.set_verification_token(
                         with_underline=False
                     )
                     full_path = (
@@ -680,6 +845,28 @@ class FnemailCreateView(LoginRequiredMixin, FNCreateView):
 
     def form_valid(self, form):
         form.instance.user = self.request.user
+        if form.instance.send_verification_email(request):
+            messages.success(
+                request,
+                _(
+                    "FNSCHOOL has sent a verification email to your email"
+                    + " address ({email_address}) . Please check it and verify you email."
+                ).format(email_address=form.instance.email),
+            )
+            pass
+        else:
+            messages.error(
+                request,
+                _(
+                    "FNSCHOOL has sent a verification email to your email"
+                    + " address ({email_address}) ."
+                ).format(email_address=form.instance.email),
+            )
+            instance = form.save(commit=True)
+            return redirect(
+                reverse_lazy("fnprofile:update_fnemail", pk=instance.pk)
+            )
+
         return super().form_valid(form)
 
     def get_context_data(self, **kwargs):

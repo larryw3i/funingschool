@@ -31,10 +31,9 @@ from django.urls import reverse, reverse_lazy
 from django.utils import timezone
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import CreateView
 from fnschool import *
-from fnschool import _
 from fnschool.cookieutils import get_ordering_from_cookie
 from fnschool.l10nutils import get_locale
 
@@ -430,6 +429,12 @@ class Fnemail(models.Model):
         db_index=True,
         help_text=_("Please enter a valid email address"),
     )
+    remark = models.TextField(
+        _("Remark"),
+        blank=True,
+        null=True,
+        help_text=_("Additional remarks or notes of email"),
+    )
 
     is_verified = models.BooleanField(
         _("Is verified"),
@@ -481,14 +486,6 @@ class Fnemail(models.Model):
         _("Updated at"),
         auto_now=True,
     )
-
-    @property
-    def pk(self):
-        return self.id
-
-    @pk.setter
-    def pk(self, value):
-        self.id = value
 
     @property
     def verified_at_t(self):
@@ -550,7 +547,7 @@ class Fnemail(models.Model):
             >= resend_verification_email_timedelta.total_seconds()
         )
 
-    def generate_verification_token(self, with_underline=True):
+    def set_verification_token(self, with_underline=True):
         verification_token = get_uuid_hex()
         self.verification_token = (
             "__" if with_underline else ""
@@ -624,6 +621,10 @@ class Fnemail(models.Model):
             )
             if timezone.now() > expiry_time:
                 return False
+
+        if not self.verification_token:
+            return False
+
         verification_token_startswith_underline = (
             self.verification_token_startswith_underline()
         )
@@ -632,13 +633,12 @@ class Fnemail(models.Model):
             if verification_token_startswith_underline
             else self.verification_token
         )
-        if not self.verification_token or not check_password(
-            token, verification_token
-        ):
+        if not check_password(token, verification_token):
             return False
 
         if not verification_token_startswith_underline:
             self.is_verified = True
+
         self.verified_at = timezone.now()
         self.verification_token = None
         self.save(
@@ -646,7 +646,7 @@ class Fnemail(models.Model):
         )
 
         Fnemail.objects.filter(
-            Q(is_verified=False) & ~Q(user=self.user)
+            Q(is_verified=False) & Q(email=self.email) & ~Q(user=self.user)
         ).delete()
 
         if not Fnemail.objects.filter(
