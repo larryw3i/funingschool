@@ -53,33 +53,6 @@ class FnuserLoginForm(AuthenticationForm):
         },
     )
 
-    email = forms.EmailField(
-        label=_("Email Address"),
-        required=False,
-        widget=forms.EmailInput(
-            attrs={
-                "class": "form-control",
-                "placeholder": _("example@domain.com"),
-                "autocomplete": "email",
-            }
-        ),
-        max_length=max_username_length,
-        help_text=_("We'll send a verification email to this address."),
-    )
-
-    password = forms.CharField(
-        label=_("password"),
-        widget=forms.PasswordInput(
-            attrs={
-                "class": "form-control",
-                "placeholder": _("Please enter password"),
-                "autocomplete": "current-password",
-            }
-        ),
-        strip=False,
-        error_messages={"required": _("Please enter password.")},
-    )
-
     remember_me = forms.BooleanField(
         label=_("Remeber me?"),
         required=False,
@@ -89,7 +62,33 @@ class FnuserLoginForm(AuthenticationForm):
 
     def __init__(self, request, *args, **kwargs):
         self.request = request
+        self.email_required = kwargs.pop("email_required", False)
         super().__init__(request, *args, **kwargs)
+
+        if self.email_required:
+            email_field = forms.EmailField(
+                label=_("Email Address"),
+                required=True,
+                widget=forms.EmailInput(
+                    attrs={
+                        "class": "form-control",
+                        "placeholder": _("example@domain.com"),
+                        "autocomplete": "email",
+                    }
+                ),
+                max_length=max_username_length,
+                help_text=_("We'll send a verification email to this address."),
+            )
+            self.fields.update({"email": email_field})
+            pass
+
+        password_field = self.fields["password"]
+        password_field.widget.attrs.update(
+            {
+                "placeholder": _("Please enter password."),
+                "autocomplete": "current-password",
+            }
+        )
 
     def clean_username(self):
         username = self.cleaned_data.get("username", "").strip()
@@ -174,8 +173,15 @@ class FnuserSignupForm(UserCreationForm):
             email_field.help_text = _(
                 "We'll send a verification email to this address."
             )
+            email_field.widget.attrs.update(
+                {"placeholder": _("Please enter an email address.")}
+            )
 
         username_field = self.fields.get("username")
+        username_field.widget.attrs.update(
+            {"placeholder": _("Please enter a user name.")}
+        )
+
         generated_password = make_password(None)
         password_field = self.fields.get("password1")
         password_field.widget.attrs.update(

@@ -129,31 +129,39 @@ def fnuser_login(request):
                 password_is_incorrect_str = _(
                     "The account does not exist or the password is incorrect!"
                 )
-                password_checked = (
+                password_is_correct = (
                     user.check_password(password) if user else False
                 )
-                if not user or not password_checked:
+                if not user or not password_is_correct:
                     messages.warning(request, password_is_incorrect_str)
                     form.add_error("username", password_is_incorrect_str)
+                    pass
 
                 elif settings.DEPLOY_SITE and not user.has_verified_email():
-                    email = user.get_first_email()
+                    saved_email = user.get_first_email()
+
+                    if saved_email:
+                        saved_email_id = saved_email.id
+                        return redirect("fnprofile:edit_email", saved_email_id)
+
                     form_email = form.cleaned_data.get("email", "") or None
-
-                    if email:
-                        email_id = email.id
-                        return redirect("fnprofile:edit_email", email_id)
-
                     if form_email:
-                        email = Fnemail.objects.create(
+                        saved_email = Fnemail.objects.create(
                             user=user,
                             email=form_email,
                             is_primary=True,
                         )
-                        email_id = email.id
-                        return redirect("fnprofile:edit_email", email_id)
+                        saved_email_id = saved_email.id
+                        return redirect("fnprofile:edit_email", saved_email_id)
 
-                    context.update({"show_email_field": True})
+                    form = FnuserLoginForm(
+                        email_required=Teue,
+                        initial={
+                            "username": username,
+                            "password": password,
+                            "remember_me": remember_me,
+                        },
+                    )
                     form.add_error(
                         "email",
                         _(

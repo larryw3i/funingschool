@@ -7,9 +7,7 @@
   {% if form.errors %}
     <p>{% trans "Your username and password didn't match. Please try again." %}</p>
   {% endif %}
-  <form method="post"
-        action="{% url 'fnprofile:login' %}"
-        style="display: none">
+  <form method="post" action="{% url 'fnprofile:login' %}">
     {% csrf_token %} {{ form|crispy }}
     <input type="hidden" name="next" value="{{ request.GET.next }}" />
     <p>
@@ -28,31 +26,5 @@
     </p>
   {% endif %}
 {% endblock %}
-{% block extra_js %}
-  {% if show_email_field %}
-    <script>
-      $(document).ready(function() {
-        var email_div = $("#div_id_email")
-        email_div.css({
-          "display": "block"
-        })
-        email_div.closest("form").css({
-          "display": "block"
-        })
-      });
-    </script>
-  {% else %}
-    <script>
-      $(document).ready(function() {
-        var email_div = $("#div_id_email")
-        email_div.css({
-          "display": "none"
-        })
-        email_div.closest("form").css({
-          "display": "block"
-        })
-      });
-    </script>
-  {% endif %}
-{% endblock %}
+{% block extra_js %}{% endblock %}
 <!-- The end. -->
