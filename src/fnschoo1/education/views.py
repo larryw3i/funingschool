@@ -339,12 +339,8 @@ class CourseUpdateView(TeacherRequiredMixin, FNUpdateView):
     delete_url_prefix = "education:delete_course"
 
     def get_queryset(self):
-        # Only allow editing schools created by current user
-        queryset = (
-            super()
-            .get_queryset()
-            .filter(teacher_profile__user=self.request.user)
-        )
+        queryset = super().get_queryset()
+        queryset = queryset.filter(teacher_profile__user=self.request.user)
         return queryset
 
     def get_context_data(self, **kwargs):
@@ -363,17 +359,19 @@ class CourseListView(TeacherRequiredMixin, FNListView):
         "label": _("Add"),
         "target": "education:create_course",
     }
-    update_url_prefix = "education:update_course"
     sticky_column = "name"
 
     paginate_by = 10
     paginate_orphans = 2
 
     def get_object_action_urls(self, obj):
+        course = obj
+        if not course.teacher_profile.user == self.request.user:
+            return None
         urls = [
             {
                 "url": reverse_lazy(
-                    "education:update_course", kwargs={"pk": obj.pk}
+                    "education:update_course", kwargs={"pk": course.pk}
                 ),
                 "label": _("Update"),
                 "target": "education:update_course",
@@ -383,7 +381,6 @@ class CourseListView(TeacherRequiredMixin, FNListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        queryset = queryset.filter(teacher_profile__user=self.request.user)
         return queryset
 
     def get_context_data(self, **kwargs):

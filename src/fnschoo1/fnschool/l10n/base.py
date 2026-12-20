@@ -12,7 +12,7 @@ class FNLocal:
             "django_language", settings.LANGUAGE_CODE
         )
         self.is_zh_cn = self.language_code.lower() in ["zh-cn"]
-        self.is_zh_hans = self.language_code.lower() in ["zh-hans"]
+        self.is_zh_hans = self.language_code.lower() in ["zh-hans", "zh-cn"]
         pass
 
     def get_monetary_amount(self, num):

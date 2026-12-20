@@ -336,7 +336,7 @@ class FnuserUpdateForm(ModelForm):
             "username",
             *(
                 ("last_name", "first_name")
-                if self.locale.is_zh_cn
+                if self.locale.is_zh_hans
                 else ("first_name", "last_name")
             ),
             "phone",

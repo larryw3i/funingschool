@@ -11,9 +11,9 @@
         {% for f in fields %}
           <th class='{% if sticky_index is not None and forloop.counter0 <= sticky_index %}sticky-cell{% endif %} sortable-header'
               onclick='set_ordering_to_cookie("{{ f.name }}")'>
+            {{ f.verbose_name }}
             {% if f.name in ordering %}&#8593;{% endif %}
             {% if '-'|add:f.name in ordering %}&#8595;{% endif %}
-            {{ f.verbose_name }}
           </th>
         {% endfor %}
         <th class='sticky-right'>

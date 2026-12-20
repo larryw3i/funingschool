@@ -1,21 +1,4 @@
-{% extends "fnprofile/base/document.html" %}
-{% load crispy_forms_tags %}
-{% block title %}
-  {% trans "Update Profile" %}
-{% endblock %}
-{% block content %}
-  <form method="post"
-        action="{% url 'fnprofile:update_fnuser' %}"
-        class="form-profile-edit"
-        style="display: none"
-        enctype="multipart/form-data">
-    {% csrf_token %}
-    {{ form|crispy }}
-    <button type="submit button" class="btn btn-outline-primary">
-      {% trans "Update" %}
-    </button>
-  </form>
-{% endblock %}
+{% include 'includes/_update/_.html' %}
 
 {% block extra_js %}
   <script>
@@ -23,9 +6,6 @@
       $('#div_id_last_name, #div_id_first_name')
         .wrapAll('<div class="row"></div>')
         .wrap('<div class="col-md-6"></div>');
-    });
-    $(document).ready(function() {
-      $('.form-profile-edit').css('display', 'block');
     });
   </script>
 {% endblock %}

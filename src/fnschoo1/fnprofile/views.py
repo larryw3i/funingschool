@@ -8,6 +8,7 @@ from django.contrib.auth import login as auth_login
 from django.contrib.auth import logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.hashers import make_password
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.models import User
 from django.contrib.sessions.models import Session
 from django.contrib.sites.shortcuts import get_current_site
@@ -23,13 +24,12 @@ from django.utils import timezone
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from django.utils.translation import gettext_lazy as _
-from django.views.generic import CreateView
 from fnschool import _
 from fnschool.cookieutils import (
     get_ordering_from_cookie,
     get_search_params_from_cookie,
 )
-from fnschool.views import FNCreateView, FNDeleteView, FNUpdateView
+from fnschool.views import FNCreateView, FNDeleteView, FNListView, FNUpdateView
 
 from .fntoken import account_activation_token
 from .forms import (
@@ -629,6 +629,91 @@ def delete_email(request, email_id):
         form = FnemailDeleteForm(instance=email)
 
     return render(request, "fnprofile/fnemail/delete.html", {"form": form})
+
+
+class FnemailListView(LoginRequiredMixin, FNListView):
+    model = Fnemail
+    template_name = "fnprofile/fnemail/list.html"
+    context_object_name = "fnemails"
+
+    new_item_link = {
+        "url": reverse_lazy("fnprofile:create_fnemail"),
+        "label": _("Add"),
+        "target": "fnprofile:create_fnemail",
+    }
+    sticky_column = "email"
+
+    paginate_by = 10
+    paginate_orphans = 2
+
+    def get_object_action_urls(self, obj):
+        fnemail = obj
+        urls = [
+            {
+                "url": reverse_lazy(
+                    "fnprofile:update_fnemail", kwargs={"pk": fnemail.pk}
+                ),
+                "label": _("Update"),
+                "target": "fnprofile:update_fnemail",
+            }
+        ]
+        return urls
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        queryset = queryset.filter(Q(user=self.request.user))
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["title"] = _("My Emails")
+        return context
+
+    pass
+
+
+class FnemailCreateView(LoginRequiredMixin, FNCreateView):
+    model = Fnemail
+    form_class = FnemailCreateForm
+    template_name = "fnprofile/fnemail/edit.html"
+    success_url = reverse_lazy("fnprofile:list_fnemails")
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        return super().form_valid(form)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["title"] = _("Add an email")
+        return context
+
+
+class FnemailUpdateView(LoginRequiredMixin, FNUpdateView):
+    model = Fnemail
+    form_class = FnemailUpdateForm
+    template_name = "fnprofile/fnemail/edit.html"
+    success_url = reverse_lazy("fnprofile:list_fnemails")
+    delete_url_prefix = "fnprofile:delete_fnemail"
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        queryset = queryset.filter(user=self.request.user)
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["title"] = _("Edit Course")
+        return context
+
+
+class FnemailDeleteView(LoginRequiredMixin, FNDeleteView):
+    model = Fnemail
+    success_url = reverse_lazy("fnprofile:list_fnemails")
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        queryset = queryset.filter(Q(user=self.request.user))
+        return queryset
 
 
 def get_client_ip(request):

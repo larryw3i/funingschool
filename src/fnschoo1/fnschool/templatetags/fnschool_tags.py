@@ -56,6 +56,13 @@ def auto_format(context, instance, field_name):
         return value.strftime("%Y/%m/%d %H:%M")
     if field_type == "BooleanField":
         return _("Yes") if value else _("No")
+    if field_type == "UUIDField":
+        uuid_str = str(value)
+        parts = uuid_str.split("-")
+        if len(parts) >= 4:
+            value = parts[-2]
+            return value if field.primary_key else uuid_str
+        return uuid_str
 
     if field.is_relation:
         related_model = field.related_model
