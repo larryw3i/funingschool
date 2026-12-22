@@ -421,10 +421,7 @@ class FnemailCreateForm(forms.ModelForm):
             raise ValidationError(_("Please enter a valid email address."))
 
         email = email.lower().strip()
-        if (
-            self.user
-            and Fnemail.objects.filter(user=self.user, email=email).exists()
-        ):
+        if Fnemail.objects.filter(user=self.request.user, email=email).exists():
             raise ValidationError(_("You have already added this email."))
 
         other_user = Fnemail.objects.filter(

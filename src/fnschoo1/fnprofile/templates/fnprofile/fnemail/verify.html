@@ -10,7 +10,8 @@
     {% blocktrans with username=username email=email%}
       Do you want to activate this email ({{ username }} {{ email }})?
     {% endblocktrans %}
-    <a class='btn btn-info' href='{{ full_path }}'>{% trans 'Active it' %}</a>
+    &nbsp;
+    <a class='btn btn-info' href='{{ verification_url }}'>{% trans 'Active it' %}</a>
   </h3>
 {% endblock %}
 {% block extra_js %}{% endblock %}

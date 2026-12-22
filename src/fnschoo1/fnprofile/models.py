@@ -547,11 +547,11 @@ class Fnemail(models.Model):
             >= resend_verification_email_timedelta.total_seconds()
         )
 
-    def set_verification_token(self, with_underline=True):
+    def update_verification_token(self, with_underline=False):
         verification_token = get_uuid_hex()
-        self.verification_token = (
-            "__" if with_underline else ""
-        ) + make_password(verification_token)
+        self.verification_token = make_password(verification_token)
+        if with_underline:
+            self.verification_token = "__" + self.verification_token
         self.verification_token_updated_at = timezone.now()
         self.save(
             update_fields=[
@@ -568,7 +568,7 @@ class Fnemail(models.Model):
     def send_verification_email(self, request):
         if not self.can_resend_verification_email():
             return False
-        token = self.generate_verification_token()
+        token = self.update_verification_token()
         current_site = get_current_site(request)
         email_id = self.pk
         verification_url = (
