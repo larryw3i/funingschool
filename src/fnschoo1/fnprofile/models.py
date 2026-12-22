@@ -568,14 +568,14 @@ class Fnemail(models.Model):
     def send_verification_email(self, request):
         if not self.can_resend_verification_email():
             return False
-        token = self.update_verification_token()
+        token = self.update_verification_token(with_underline=True)
         current_site = get_current_site(request)
-        email_id = self.pk
+        email_pk = self.pk
         verification_url = (
             request.scheme
             + "://"
             + current_site.domain
-            + reverse("fnprofile:edit_email", kwargs={"email_id": email_id})
+            + reverse("fnprofile:verify_fnemail", kwargs={"pk": email_pk})
             + "?verification_token="
             + token
         )
@@ -583,7 +583,7 @@ class Fnemail(models.Model):
         message = render_to_string(
             "fnprofile/fnemail/verification_email.html",
             {
-                "user": self.user,
+                "user_name": self.user.get_full_name(request),
                 "verification_url": verification_url,
             },
         )

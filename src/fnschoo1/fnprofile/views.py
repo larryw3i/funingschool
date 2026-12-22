@@ -47,6 +47,13 @@ logger = logging.getLogger(__name__)
 LOGIN_URL = settings.LOGIN_URL
 
 
+def get_verification_code_sent_msg(email_address):
+    return _(
+        "FNSCHOOL has sent a verification email to your email"
+        + " address ({email_address}) . Please check it and verify you email."
+    ).format(email_address=email_address)
+
+
 def login(request, user):
     user_login = auth_login(request, user)
     if settings.DEPLOY_SITE:
@@ -358,17 +365,17 @@ def verify_fnemail(request, pk):
             content_type="text/plain; charset=utf-8",
         )
 
-    elif request.method == "GET":
+    if request.method == "GET":
         token = request.GET.get("verification_token", None)
         if token:
-            if email.verification_token_startswith_underline():
-                if not email.verify(token):
+            if saved_email.verification_token_startswith_underline():
+                if not saved_email.verify(token):
                     return HttpResponse("Not Found", status=404)
-                verification_token = email.update_verification_token(
+                verification_token = saved_email.update_verification_token(
                     with_underline=False
                 )
                 verification_url = (
-                    request.get_verification_url().split("?")[0]
+                    request.get_full_path().split("?")[0]
                     + "?verification_token="
                     + verification_token
                 )
@@ -382,7 +389,7 @@ def verify_fnemail(request, pk):
                     },
                 )
 
-            elif email.verify(token):
+            elif saved_email.verify(token):
                 messages.success(request, _("Email verified successfully!"))
                 if not request.user.is_authenticated:
                     login(request, email_user)
@@ -394,30 +401,35 @@ def verify_fnemail(request, pk):
                     request,
                     _("Token verification failed! Please try again later!"),
                 )
-            return redirect(request.path)
+            return redirect(reverse_lazy("fnprofile:list_fnemails"))
 
-        elif request.user.is_authenticated:
-            if not request.user == email_user:
+        resend_verification_email = request.GET.get(
+            "resend_verification_email", None
+        )
+        if resend_verification_email:
+            if not saved_email.can_resend_verification_email():
+                timedelta_m = (
+                    resend_verification_email_timedelta.total_seconds() / 60
+                )
                 messages.error(
                     request,
-                    _("Please check if your email address is correct!"),
+                    (
+                        _(
+                            "Resend verification email failed! Please wait for {timedelta_m} minute and try again."
+                        )
+                        if timedelta_m == 1
+                        else _(
+                            "Resend verification email failed! Please wait for {timedelta_m} minutes and try again."
+                        )
+                    ).format(timedelta_m=timedelta_m),
                 )
-                return redirect(request.path)
+                return redirect(reverse_lazy("fnprofile:list_fnemails"))
 
-            resend_verification_email = request.GET.get(
-                "resend_verification_email", "0"
+            saved_email.send_verification_email(request)
+            messages.success(
+                request, get_verification_code_sent_msg(email_address)
             )
-
-            if resend_verification_email == "1":
-                if email.send_verification_email(request):
-                    messages.info(request, verification_sent_msg)
-                else:
-                    messages.warning(
-                        request, verification_sent_unsuccessfully_msg
-                    )
-                return redirect("fnprofile:list_fnemails")
-            pass
-        pass
+            return redirect(reverse_lazy("fnprofile:list_fnemails"))
     pass
 
 
@@ -450,11 +462,15 @@ class FnemailListView(LoginRequiredMixin, FNListView):
         if not fnemail.is_verified:
             urls.append(
                 {
-                    "url": reverse_lazy(
-                        "fnprofile:verify_fnemail", kwargs={"pk": fnemail.pk}
-                    ),
+                    "url": str(
+                        reverse_lazy(
+                            "fnprofile:verify_fnemail",
+                            kwargs={"pk": fnemail.pk},
+                        )
+                    )
+                    + "?resend_verification_email=1",
                     "label": _("Verify"),
-                    "target": "fnprofile:verify_fnemail",
+                    "target": "fnprofile:list_fnemails",
                 }
             )
         return urls
