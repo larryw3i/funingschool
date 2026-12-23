@@ -11,7 +11,9 @@
       Do you want to activate this email ({{ username }} {{ email }})?
     {% endblocktrans %}
     &nbsp;
-    <a class='btn btn-info' href='{{ verification_url }}'>{% trans 'Active it' %}</a>
+    <a class='btn btn-info'
+       target='fnprofile:list_fnemails'
+       href='{{ verification_url }}'>{% trans 'Active it' %}</a>
   </h3>
 {% endblock %}
 {% block extra_js %}{% endblock %}

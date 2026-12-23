@@ -162,7 +162,7 @@ def fnuser_login(request):
                         return redirect("fnprofile:edit_email", saved_email_id)
 
                     form = FnuserLoginForm(
-                        email_required=Teue,
+                        email_required=True,
                         initial={
                             "username": username,
                             "password": password,
@@ -430,6 +430,7 @@ def verify_fnemail(request, pk):
                 request, get_verification_code_sent_msg(email_address)
             )
             return redirect(reverse_lazy("fnprofile:list_fnemails"))
+        pass
     pass
 
 
@@ -542,6 +543,58 @@ class FnemailUpdateView(LoginRequiredMixin, FNUpdateView):
         context = super().get_context_data(**kwargs)
         context["title"] = _("Edit Course")
         return context
+
+    def form_valid(self, form):
+        obj = form.instance
+        want_primary = form.cleaned_data.get("is_primary")
+        want_disabled = form.cleaned_data.get("is_disabled")
+
+        with transaction.atomic():
+            if want_primary:
+                form.instance.is_disabled = False
+                Fnemail.objects.filter(
+                    user=self.request.user,
+                    is_primary=True,
+                ).exclude(pk=obj.pk).update(is_primary=False)
+
+            elif want_disabled:
+                form.instance.is_primary = False
+
+            response = super().form_valid(form)
+
+            obj.refresh_from_db()
+            obj.update_fnuser_email()
+
+            if not want_primary:
+                has_primary = Fnemail.objects.filter(
+                    user=self.request.user,
+                    is_primary=True,
+                    is_disabled=False,
+                ).exists()
+
+                if not has_primary:
+                    available_fnemail = (
+                        Fnemail.objects.filter(
+                            user=self.request.user,
+                            is_disabled=True,
+                        )
+                        .exclude(pk=obj.pk)
+                        .order_by("created_at")
+                        .first()
+                    )
+                    if available_fnemail:
+                        available_fnemail.is_disabled = False
+                        available_fnemail.is_primary = True
+                        available_fnemail.save(
+                            update_fields=["is_disabled", "is_primary"]
+                        )
+                        available_fnemail.update_fnuser_email()
+                        pass
+                    pass
+                pass
+            pass
+
+        return response
 
 
 class FnemailDeleteView(LoginRequiredMixin, FNDeleteView):

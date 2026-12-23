@@ -429,13 +429,6 @@ class Fnemail(models.Model):
         db_index=True,
         help_text=_("Please enter a valid email address"),
     )
-    remark = models.TextField(
-        _("Remark"),
-        blank=True,
-        null=True,
-        help_text=_("Additional remarks or notes of email"),
-    )
-
     is_verified = models.BooleanField(
         _("Is verified"),
         default=False,
@@ -457,11 +450,11 @@ class Fnemail(models.Model):
         help_text=_("When the verification email was last sent"),
     )
 
-    verified_at = models.DateTimeField(
-        _("Verified at"),
+    remark = models.TextField(
+        _("Remark"),
         blank=True,
         null=True,
-        help_text=_("When the email was verified"),
+        help_text=_("Additional remarks or notes of email"),
     )
 
     is_disabled = models.BooleanField(
@@ -474,6 +467,13 @@ class Fnemail(models.Model):
         _("Is primary"),
         default=False,
         help_text=_("Whether this is the primary email address"),
+    )
+
+    verified_at = models.DateTimeField(
+        _("Verified at"),
+        blank=True,
+        null=True,
+        help_text=_("When the email was verified"),
     )
 
     created_at = models.DateTimeField(
@@ -605,7 +605,7 @@ class Fnemail(models.Model):
         ):
             raise ValidationError({"email": _("Invalid email format.")})
 
-    def sync_to_user_email(self):
+    def update_fnuser_email(self):
         if self.is_primary and self.is_verified and not self.is_disabled:
             if self.user.email != self.email:
                 self.user.email = self.email
@@ -655,7 +655,7 @@ class Fnemail(models.Model):
             self.is_primary = True
             self.save(update_fields=["is_primary"])
 
-        self.sync_to_user_email()
+        self.update_fnuser_email()
 
         return True
 
@@ -679,7 +679,7 @@ class Fnemail(models.Model):
         )
         self.is_primary = True
         self.save(update_fields=["is_primary"])
-        self.sync_to_user_email()
+        self.update_fnuser_email()
         return True
 
     @property
