@@ -14,7 +14,7 @@
         <a type="button"
            class="btn"
            target="fnprofile/update_fnuser"
-           href="{% url 'fnprofile:update_fnuser' %}?reset_password=1&next={{ request.path }}">{% trans 'Reset Password' %} &#128231;</a>
+           href="{% url 'fnprofile:update_fnuser_password' %}?reset_password=1&next={{ request.path }}">{% trans 'Reset Password' %} &#128231;</a>
       {% endif %}
     </div>
   </div>

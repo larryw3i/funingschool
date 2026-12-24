@@ -9,7 +9,16 @@ urlpatterns = [
     path("logout", views.fnuser_logout, name="logout"),
     path("signup", views.fnuser_signup, name="signup"),
     path("login", views.fnuser_login, name="login"),
-    path("update_fnuser", views.update_fnuser, name="update_fnuser"),
+    path(
+        "update_fnuser",
+        views.FnuserUpdateView.as_view(),
+        name="update_fnuser",
+    ),
+    path(
+        "update_fnuser_password",
+        views.update_fnuser_password,
+        name="update_fnuser_password",
+    ),
     path(
         "create_fnemail",
         views.FnemailCreateView.as_view(),

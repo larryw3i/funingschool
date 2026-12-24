@@ -33,7 +33,6 @@ from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import CreateView
-from fnschool import *
 from fnschool.cookieutils import get_ordering_from_cookie
 from fnschool.l10nutils import get_locale
 
