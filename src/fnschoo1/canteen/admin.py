@@ -12,7 +12,7 @@ class CanteenManagerAdmin(admin.ModelAdmin):
         "user__email",
         "affiliation",
         "superior_department",
-        "user__date_of_birth",
+        "user__birth_date",
     ]
     search_fields = [
         "user__username",

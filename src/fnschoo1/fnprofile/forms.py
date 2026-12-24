@@ -28,6 +28,7 @@ from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import CreateView
+from fnschool.forms import FNModelForm
 from fnschool.l10nutils import get_locale
 
 from .fntoken import account_activation_token
@@ -301,14 +302,13 @@ class FnuserSignupForm(UserCreationForm):
         return user
 
 
-class FnuserUpdateForm(ModelForm):
+class FnuserUpdateForm(FNModelForm):
 
     def __init__(self, *args, **kwargs):
         self.request = kwargs.pop("request")
-        self.locale = get_locale(request=self.request)
-
         super().__init__(*args, **kwargs)
 
+        self.locale = get_locale(request=self.request)
         self.fields["username"] = forms.CharField(
             max_length=128,
             label=_("User Name"),
@@ -343,7 +343,7 @@ class FnuserUpdateForm(ModelForm):
                 else ("first_name", "last_name")
             ),
             "phone",
-            "date_of_birth",
+            "birth_date",
             "gender",
         ]
 
@@ -364,13 +364,8 @@ class FnuserUpdateForm(ModelForm):
 
         ordered_field_names += [
             "bio",
+            "birth_date",
         ]
-
-        date_of_birth_field = self.fields["date_of_birth"]
-        date_of_birth_field.widget = forms.DateInput(
-            attrs={"type": "date"}, format="%Y-%m-%d"
-        )
-        date_of_birth_field.input_formats = ["%Y-%m-%d"]
 
         if not settings.DEPLOY_SITE:
             ordered_field_names += ["password", "password_confirm"]
@@ -386,7 +381,23 @@ class FnuserUpdateForm(ModelForm):
 
     def clean(self):
         cleaned_data = super().clean()
+        password = cleaned_data.get("password")
+        password_confirm = cleaned_data.get("password_confirm")
+
+        if password or password_confirm:
+            if password != password_confirm:
+                self.add_error("password_confirm", _("Passwords do not match."))
+
         return cleaned_data
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        password = self.cleaned_data.get("password")
+        if password:
+            user.set_password(password)
+        if commit:
+            user.save()
+        return user
 
 
 class FnuserPasswordUpdateForm(SetPasswordForm):

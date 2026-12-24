@@ -520,6 +520,8 @@ class FnuserUpdateView(LoginRequiredMixin, FNUpdateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
+        if form.cleaned_data.get("password"):
+            update_session_auth_hash(self.request, self.request.user)
         messages.success(self.request, _("Your profile has been updated."))
         return response
 

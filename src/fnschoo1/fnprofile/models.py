@@ -118,7 +118,7 @@ class Fnuser(AbstractUser):
         verbose_name=_("Phone Number"),
     )
 
-    date_of_birth = models.DateField(
+    birth_date = models.DateField(
         blank=True, null=True, verbose_name=_("Date of Birth")
     )
 

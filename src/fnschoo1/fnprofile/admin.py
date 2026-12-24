@@ -10,10 +10,10 @@ class FnuserAdmin(admin.ModelAdmin):
     list_display = [
         "username",
         "phone",
-        "date_of_birth",
+        "birth_date",
     ]
     search_fields = ["username", "phone"]
-    list_filter = ["date_of_birth"]
+    list_filter = ["birth_date"]
 
     def user(self, obj):
         if obj:
