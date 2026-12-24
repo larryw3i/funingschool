@@ -305,10 +305,11 @@ class FnuserSignupForm(UserCreationForm):
 class FnuserUpdateForm(FNModelForm):
 
     def __init__(self, *args, **kwargs):
-        self.request = kwargs.pop("request")
         super().__init__(*args, **kwargs)
 
+        self.request = kwargs.pop("request")
         self.locale = get_locale(request=self.request)
+
         self.fields["username"] = forms.CharField(
             max_length=128,
             label=_("User Name"),

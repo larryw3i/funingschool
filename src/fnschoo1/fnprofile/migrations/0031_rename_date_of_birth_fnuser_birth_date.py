@@ -6,7 +6,10 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("fnprofile", "0030_alter_fnemail_options_alter_fnuser_options_and_more"),
+        (
+            "fnprofile",
+            "0030_alter_fnemail_options_alter_fnuser_options_and_more",
+        ),
     ]
 
     operations = [
