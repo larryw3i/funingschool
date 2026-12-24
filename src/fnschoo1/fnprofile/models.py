@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 import uuid
 from datetime import timedelta
@@ -235,7 +236,7 @@ class Fnuser(AbstractUser):
             return full_name
         if request:
             local = get_locale(request=request)
-            if local.is_zh_cn:
+            if local.is_zh_hans:
                 full_name = "{0}{1}".format(self.last_name, self.first_name)
 
         full_name = "{0} {1}".format(self.first_name, self.last_name)

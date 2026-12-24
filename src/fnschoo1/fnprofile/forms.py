@@ -1,4 +1,6 @@
+import os
 import re
+import sys
 from datetime import date
 
 from django import forms
@@ -306,6 +308,7 @@ class FnuserUpdateForm(ModelForm):
         self.locale = get_locale(request=self.request)
 
         super().__init__(*args, **kwargs)
+
         self.fields["username"] = forms.CharField(
             max_length=128,
             label=_("User Name"),
@@ -353,7 +356,7 @@ class FnuserUpdateForm(ModelForm):
             "administrative_level_5",
             "administrative_level_6",
         ]
-        if self.locale.is_zh_cn:
+        if self.locale.is_zh_hans:
             household_address_field_names = household_address_field_names[::-1]
         household_address_field_names.append("household_note")
 
@@ -363,14 +366,13 @@ class FnuserUpdateForm(ModelForm):
             "bio",
         ]
 
-        current_year = date.today().year
-        year_range = list(range(current_year - 100, current_year + 1))
-        self.fields["date_of_birth"].widget = forms.SelectDateWidget(
-            years=year_range,
-            attrs={"style": "width: 33.33%; display: inline-block;"},
+        date_of_birth_field = self.fields["date_of_birth"]
+        date_of_birth_field.widget = forms.DateInput(
+            attrs={"type": "date"}, format="%Y-%m-%d"
         )
+        date_of_birth_field.input_formats = ["%Y-%m-%d"]
 
-        if settings.DEPLOY_LOCAL:
+        if not settings.DEPLOY_SITE:
             ordered_field_names += ["password", "password_confirm"]
 
         self.fields = {
@@ -427,7 +429,7 @@ class FnemailCreateForm(forms.ModelForm):
         other_user = Fnemail.objects.filter(
             email=email, is_verified=True
         ).first()
-        if other_user and other_user != self.user:
+        if other_user and other_user != self.request.user:
             raise ValidationError(
                 _("This email is already used by another user.")
             )
