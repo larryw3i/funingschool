@@ -605,13 +605,16 @@ class Fnemail(models.Model):
         ):
             raise ValidationError({"email": _("Invalid email format.")})
 
-    def update_fnuser_email(self):
-        if self.is_primary and self.is_verified and not self.is_disabled:
-            if self.user.email != self.email:
-                self.user.email = self.email
-                self.user.save(update_fields=["email"])
-                return True
-        return False
+    def update_fnuser_email(self, messages=None):
+        if not (self.is_primary and self.is_verified and not self.is_disabled):
+            return False
+
+        if self.user.email == self.email:
+            return False
+
+        self.user.email = self.email
+        self.user.save(update_fields=["email"])
+        return True
 
     def verify(self, token):
         if self.verification_token_updated_at:
@@ -643,6 +646,10 @@ class Fnemail(models.Model):
         self.verification_token = None
         self.save(
             update_fields=["is_verified", "verified_at", "verification_token"]
+        )
+
+        Fnuser.objects.filter(email=self.email).exclude(pk=self.user_id).update(
+            email=None
         )
 
         Fnemail.objects.filter(
