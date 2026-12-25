@@ -271,7 +271,7 @@ class Fnuser(AbstractUser):
 
     def send_login_notification_email(self, request):
         logout_token = self.generate_logout_token()
-        reset_password_token = self.generate_reset_password_token()
+        reset_password_token = self.update_reset_password_token()
         current_site = get_current_site(request)
         user_id = urlsafe_base64_encode(force_bytes(self.pk))
         logout_url = (
@@ -334,7 +334,7 @@ class Fnuser(AbstractUser):
         self.save(update_fields=["logout_token"])
         return True
 
-    def generate_reset_password_token(self):
+    def update_reset_password_token(self):
         reset_password_token = get_uuid_hex()
         self.reset_password_token = make_password(reset_password_token)
         self.save(update_fields=["reset_password_token"])
@@ -342,7 +342,7 @@ class Fnuser(AbstractUser):
         return reset_password_token
 
     def send_reset_password_email(self, request):
-        reset_password_token = self.generate_reset_password_token()
+        reset_password_token = self.update_reset_password_token()
         current_site = get_current_site(request)
         user_id = urlsafe_base64_encode(force_bytes(self.pk))
         reset_password_url = (
@@ -357,7 +357,7 @@ class Fnuser(AbstractUser):
         )
         mail_subject = _("Reset your FNSCHOOL login password.")
         message = render_to_string(
-            "fnprofile/fnemail/reset_password_email.html",
+            "fnprofile/fnemail/update_password_email.html",
             {
                 "user": self,
                 "reset_password_url": reset_password_url,
