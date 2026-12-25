@@ -244,7 +244,6 @@ def update_fnuser_password(request):
 
     reset_password_token = request.GET.get("reset_password_token", None)
     if reset_password_token:
-
         user_id_enc = request.GET.get("user_id", None)
         user_id = force_str(urlsafe_base64_decode(user_id_enc))
         if not user_id:
@@ -278,49 +277,56 @@ def update_fnuser_password(request):
             )
             pass
 
-        if request.method == "GET":
-            reset_password_token = user.update_reset_password_token()
-            current_site = get_current_site(request)
-            reset_password_url = (
-                request.scheme
-                + "://"
-                + current_site.domain
-                + reverse("fnprofile:update_fnuser_password")
-                + "?user_id="
-                + user_id_enc
-                + "&reset_password_token="
-                + reset_password_token
-            )
-
-            form = FnuserPasswordUpdateForm(user)
-            return render(
-                request,
-                "fnprofile/fnuser/update_password.html",
-                {
-                    "form": form,
-                    "user": user,
-                    "reset_password_url": reset_password_url,
-                },
-            )
-
-        if request.method == "POST":
-            form = FnuserPasswordUpdateForm(user, request.POST)
-            if form.is_valid():
-                if not user.verify_reset_password_token(reset_password_token):
-                    return HttpResponse("Not Found", status=404)
-
-                password = form.cleaned_data["new_password1"]
-                user.reset_password_token = None
-                user.set_password(password)
-                user.save()
-                messages.success(request, _("Your password has been reset."))
-                login(request, user)
-                return redirect(
-                    request.GET.get("next", None)
-                    or reverse_lazy("fnprofile:update_fnuser")
+        enter_password = request.GET.get("enter", None)
+        if enter_password:
+            if request.method == "GET":
+                reset_password_token = user.update_reset_password_token()
+                current_site = get_current_site(request)
+                reset_password_url = (
+                    request.scheme
+                    + "://"
+                    + current_site.domain
+                    + reverse("fnprofile:update_fnuser_password")
+                    + "?user_id="
+                    + user_id_enc
+                    + "&reset_password_token="
+                    + reset_password_token
+                    + "&enter=1"
                 )
 
-        pass
+                form = FnuserPasswordUpdateForm(user)
+                return render(
+                    request,
+                    "fnprofile/fnuser/update_password.html",
+                    {
+                        "form": form,
+                        "user": user,
+                        "reset_password_url": reset_password_url,
+                    },
+                )
+
+            if request.method == "POST":
+                form = FnuserPasswordUpdateForm(user, request.POST)
+                if form.is_valid():
+                    if not user.verify_reset_password_token(
+                        reset_password_token
+                    ):
+                        return HttpResponse("Not Found", status=404)
+
+                    password = form.cleaned_data["new_password1"]
+                    user.reset_password_token = None
+                    user.set_password(password)
+                    user.save()
+                    messages.success(
+                        request, _("Your password has been reset.")
+                    )
+                    login(request, user)
+                    return redirect(
+                        request.GET.get("next", None)
+                        or reverse_lazy("fnprofile:update_fnuser")
+                    )
+
+            pass
     pass
 
 

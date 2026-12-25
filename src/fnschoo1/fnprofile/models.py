@@ -354,6 +354,7 @@ class Fnuser(AbstractUser):
             + user_id
             + "&reset_password_token="
             + reset_password_token
+            + "&enter=1"
         )
         mail_subject = _("Reset your FNSCHOOL login password.")
         message = render_to_string(
