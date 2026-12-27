@@ -47,6 +47,9 @@ max_username_length = 256
 max_email_length = max_username_length
 username_validator = UnicodeUsernameValidator()
 
+max_reset_password_token_verification_failed_count = 5
+reset_password_token_verification_duration = timedelta(seconds=30)
+
 yes_str = _("Yes")
 no_str = _("No")
 
@@ -213,6 +216,18 @@ class Fnuser(AbstractUser):
         null=True,
         help_text=_("Token of resetting password."),
     )
+    
+    reset_password_token_verification_failed_count = models.PositiveIntegerField(
+        _("Reset password token verify failed count"),
+        default=0,
+        help_text=_("Consecutive failed attempts to verify the reset-password token."),
+    )
+    reset_password_token_verification_failed_at = models.DateTimeField(
+        _("Reset password token verify last failed at"),
+        blank=True,
+        null=True,
+        help_text=_("When the last failed reset-password token verification happened."),
+    )
 
     created_at = models.DateTimeField(
         null=True, auto_now_add=True, verbose_name=_("Time of creating.")
@@ -373,6 +388,42 @@ class Fnuser(AbstractUser):
         )
         email.send()
         return True
+
+    def reset_password_token_verification_is_locked(self):
+        if self.reset_password_token_verification_failed_count < max_reset_password_token_verification_failed_count:
+            return False
+        if not self.reset_password_token_verification_failed_at:
+            return False
+        lock_until = (
+            self.reset_password_token_verification_failed_at
+            + reset_password_token_verification_duration
+        )
+        return timezone.now() < lock_until
+
+    def count_reset_password_token_verification_after_failure(self):
+        self.reset_password_token_verification_failed_count += 1
+        self.reset_password_token_verification_failed_at = timezone.now()
+        self.save(
+            update_fields=[
+                "reset_password_token_verification_failed_count",
+                "reset_password_token_verification_failed_at",
+            ]
+        )
+
+    def count_reset_password_token_verification_after_success(self):
+        if (
+            self.reset_password_token_verification_failed_count == 0
+            and self.reset_password_token_verification_failed_at is None
+        ):
+            return
+        self.reset_password_token_verification_failed_count = 0
+        self.reset_password_token_verification_failed_at = None
+        self.save(
+            update_fields=[
+                "reset_password_token_verification_failed_count",
+                "reset_password_token_verification_failed_at",
+            ]
+        )
 
     def send_generate_password_notification_email(
         self, request, generated_password
