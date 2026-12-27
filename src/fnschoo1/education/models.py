@@ -345,7 +345,7 @@ class TeacherProfile(models.Model):
         verbose_name_plural = _("Teachers")
 
     def __str__(self):
-        return self.name_i18n or self.name or self.user.username
+        return self.name or self.user.username
 
     def get_full_name(self, request):
         language_code = getattr(request, "LANGUAGE_CODE", "en-us")
@@ -717,6 +717,67 @@ class School(models.Model):
         help_text=_("Higher-level school or education department"),
     )
 
+    nationality = models.CharField(
+        _("Nationality"),
+        max_length=64,
+        blank=True,
+        null=True,
+        help_text=_("Nationality of the user"),
+    )
+
+    administrative_level_1 = models.CharField(
+        _("Administrative Level 1"),
+        max_length=64,
+        blank=True,
+        null=True,
+        help_text=_("Level 1 administrative division (e.g. province)"),
+    )
+    administrative_level_2 = models.CharField(
+        _("Administrative Level 2"),
+        max_length=64,
+        blank=True,
+        null=True,
+        help_text=_(
+            "Level 2 administrative division (e.g. state / prefecture)"
+        ),
+    )
+    administrative_level_3 = models.CharField(
+        _("Administrative Level 3"),
+        max_length=64,
+        blank=True,
+        null=True,
+        help_text=_("Level 3 administrative division (e.g. county / city)"),
+    )
+    administrative_level_4 = models.CharField(
+        _("Administrative Level 4"),
+        max_length=64,
+        blank=True,
+        null=True,
+        help_text=_("Level 4 administrative division (e.g. township)"),
+    )
+    administrative_level_5 = models.CharField(
+        _("Administrative Level 5"),
+        max_length=128,
+        blank=True,
+        null=True,
+        help_text=_("Level 5 administrative division (e.g. village group)"),
+    )
+    administrative_level_6 = models.CharField(
+        _("Administrative Level 6 (Reserved)"),
+        max_length=128,
+        blank=True,
+        null=True,
+        help_text=_("Level 6 administrative division (reserved)"),
+    )
+
+    household_note = models.TextField(
+        _("Household Note"),
+        max_length=512,
+        blank=True,
+        null=True,
+        help_text=_("Household registration note"),
+    )
+
     is_active = models.BooleanField(
         _("Active"),
         default=True,
@@ -746,6 +807,26 @@ class School(models.Model):
 
     def __str__(self):
         return self.name
+
+    def get_managers(self):
+        managers = [
+            self.creator,
+            self.principal,
+            self.party_secretary,
+            self.vice_principal_academics,
+            self.vice_principal_student_affairs,
+            self.vice_principal_logistics,
+            self.vice_principal_administration,
+            self.vice_principal_research,
+            self.director_of_information_center,
+        ]
+        _managers = []
+        for manager in managers:
+            _user = getattr(manager, "user", None)
+            if _user:
+                _managers.append((manager, _user))
+        managers = _managers
+        return managers
 
 
 # The end.

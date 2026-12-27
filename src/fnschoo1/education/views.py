@@ -442,12 +442,31 @@ class SchoolListView(TeacherRequiredMixin, StudentRequiredMixin, FNListView):
     template_name = "education/school/list.html"
     context_object_name = "schools"
 
-    new_item_url = "education:create_school"
-    update_url_prefix = "education:update_school"
     sticky_column = "name"
 
     paginate_by = 10
     paginate_orphans = 2
+
+    new_item_link = {
+        "url": reverse_lazy("education:create_school"),
+        "label": _("Add"),
+        "target": "education:create_school",
+    }
+
+    def get_object_action_urls(self, obj):
+        school = obj
+        urls = []
+        if self.request.user in [u for m, u in school.get_managers()]:
+            urls.append(
+                {
+                    "url": reverse_lazy(
+                        "education:update_school", kwargs={"pk": school.pk}
+                    ),
+                    "label": _("Edit"),
+                    "target": "education:update_school",
+                }
+            )
+        return urls
 
     def get_queryset(self):
         queryset = super().get_queryset()
