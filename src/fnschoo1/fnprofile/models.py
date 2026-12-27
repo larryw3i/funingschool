@@ -349,7 +349,7 @@ class Fnuser(AbstractUser):
             request.scheme
             + "://"
             + current_site.domain
-            + reverse("fnprofile:update_fnuser")
+            + reverse("fnprofile:update_fnuser_password")
             + "?user_id="
             + user_id
             + "&reset_password_token="
@@ -400,8 +400,6 @@ class Fnuser(AbstractUser):
             return False
         if not check_password(reset_password_token, self.reset_password_token):
             return False
-        self.reset_password_token = None
-        self.save(update_fields=["reset_password_token"])
         return True
 
     def clean(self):
