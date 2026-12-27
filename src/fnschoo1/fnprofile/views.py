@@ -308,13 +308,14 @@ def update_fnuser_password(request):
             if request.method == "POST":
                 form = FnuserPasswordUpdateForm(user, request.POST)
                 if form.is_valid():
-                    reset_password_token_is_verified = user.verify_reset_password_token(
-                        reset_password_token
+                    reset_password_token_is_verified = (
+                        user.verify_reset_password_token(reset_password_token)
                     )
                     if not reset_password_token_is_verified:
-                        user.count_reset_password_token_verification_after_failure()
+                        user.count_reset_password_token_verification_failure()
                         return HttpResponse("Not Found", status=404)
-                    user.count_reset_password_token_verification_after_success()
+
+                    user.count_reset_password_token_verification_success()
                     password = form.cleaned_data["new_password1"]
                     user.reset_password_token = None
                     user.set_password(password)

@@ -49,6 +49,9 @@ username_validator = UnicodeUsernameValidator()
 
 max_reset_password_token_verification_failed_count = 5
 reset_password_token_verification_duration = timedelta(seconds=30)
+reset_password_token_verification_unlock_duration = (
+    reset_password_token_verification_duration * 5
+)
 
 yes_str = _("Yes")
 no_str = _("No")
@@ -216,17 +219,21 @@ class Fnuser(AbstractUser):
         null=True,
         help_text=_("Token of resetting password."),
     )
-    
+
     reset_password_token_verification_failed_count = models.PositiveIntegerField(
         _("Reset password token verify failed count"),
         default=0,
-        help_text=_("Consecutive failed attempts to verify the reset-password token."),
+        help_text=_(
+            "Consecutive failed attempts to verify the reset-password token."
+        ),
     )
     reset_password_token_verification_failed_at = models.DateTimeField(
         _("Reset password token verify last failed at"),
         blank=True,
         null=True,
-        help_text=_("When the last failed reset-password token verification happened."),
+        help_text=_(
+            "When the last failed reset-password token verification happened."
+        ),
     )
 
     created_at = models.DateTimeField(
@@ -390,7 +397,10 @@ class Fnuser(AbstractUser):
         return True
 
     def reset_password_token_verification_is_locked(self):
-        if self.reset_password_token_verification_failed_count < max_reset_password_token_verification_failed_count:
+        if (
+            self.reset_password_token_verification_failed_count
+            < max_reset_password_token_verification_failed_count
+        ):
             return False
         if not self.reset_password_token_verification_failed_at:
             return False
@@ -398,9 +408,18 @@ class Fnuser(AbstractUser):
             self.reset_password_token_verification_failed_at
             + reset_password_token_verification_duration
         )
+
+        unlock_until = (
+            self.reset_password_token_verification_failed_at
+            + reset_password_token_verification_unlock_duration
+        )
+        if timezone.now() > unlock_until:
+            self.count_reset_password_token_verification_success()
+            return False
+
         return timezone.now() < lock_until
 
-    def count_reset_password_token_verification_after_failure(self):
+    def count_reset_password_token_verification_failure(self):
         self.reset_password_token_verification_failed_count += 1
         self.reset_password_token_verification_failed_at = timezone.now()
         self.save(
@@ -410,7 +429,7 @@ class Fnuser(AbstractUser):
             ]
         )
 
-    def count_reset_password_token_verification_after_success(self):
+    def count_reset_password_token_verification_success(self):
         if (
             self.reset_password_token_verification_failed_count == 0
             and self.reset_password_token_verification_failed_at is None
@@ -447,6 +466,8 @@ class Fnuser(AbstractUser):
         return True
 
     def verify_reset_password_token(self, reset_password_token=None):
+        if self.reset_password_token_verification_is_locked():
+            return False
         if not reset_password_token:
             return False
         if not check_password(reset_password_token, self.reset_password_token):
