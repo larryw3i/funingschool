@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 21:43+0800\n"
+"POT-Creation-Date: 2026-12-27 16:53+0800\n"
 "PO-Revision-Date: 2026-05-31 20:53+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -48,13 +48,13 @@ msgstr ""
 #: canteen/templates/canteen/category/list.html:54
 #: canteen/templates/canteen/ingredient/list.cp.html:190
 #: canteen/templates/canteen/ingredient/list.cp.html:195
-#: canteen/templates/canteen/meal_type/list.html:50 fnprofile/models.py:50
+#: canteen/templates/canteen/meal_type/list.html:50 fnprofile/models.py:56
 #: fnschool/templatetags/fnschool_tags.py:58
 msgid "Yes"
 msgstr ""
 
 #: canteen/models.py:17 canteen/templates/canteen/category/delete.html:33
-#: fnprofile/models.py:51 fnschool/templatetags/fnschool_tags.py:58
+#: fnprofile/models.py:57 fnschool/templatetags/fnschool_tags.py:58
 msgid "No"
 msgstr ""
 
@@ -67,12 +67,12 @@ msgid "Superior department"
 msgstr ""
 
 #: canteen/models.py:39 education/models.py:74 education/models.py:273
-#: fnprofile/models.py:141
+#: fnprofile/models.py:147
 msgid "Nationality"
 msgstr ""
 
 #: canteen/models.py:43 education/models.py:78 education/models.py:277
-#: fnprofile/models.py:145
+#: fnprofile/models.py:151
 msgid "Nationality of the user"
 msgstr ""
 
@@ -117,12 +117,12 @@ msgid "Household registration village group"
 msgstr ""
 
 #: canteen/models.py:83 education/models.py:127 education/models.py:326
-#: fnprofile/models.py:194
+#: fnprofile/models.py:200
 msgid "Household Note"
 msgstr ""
 
 #: canteen/models.py:87 education/models.py:131 education/models.py:330
-#: fnprofile/models.py:198
+#: fnprofile/models.py:204
 msgid "Household registration note"
 msgstr ""
 
@@ -140,7 +140,7 @@ msgstr ""
 msgid "Manager information"
 msgstr ""
 
-#: canteen/models.py:104 fnprofile/models.py:230
+#: canteen/models.py:104 fnprofile/models.py:252
 #, python-brace-format
 msgid "{0}'s information"
 msgstr ""
@@ -205,7 +205,7 @@ msgstr ""
 msgid "Category Priority"
 msgstr ""
 
-#: canteen/models.py:203 fnprofile/models.py:422
+#: canteen/models.py:203 fnprofile/models.py:495
 msgid "User"
 msgstr ""
 
@@ -360,7 +360,7 @@ msgstr ""
 #: canteen/templates/canteen/category/delete.html:20
 #: canteen/templates/canteen/category/list.html:28
 #: canteen/templates/canteen/meal_type/delete.html:25
-#: canteen/templates/canteen/meal_type/list.html:28 fnprofile/models.py:480
+#: canteen/templates/canteen/meal_type/list.html:28 fnprofile/models.py:553
 msgid "Created at"
 msgstr ""
 
@@ -395,7 +395,7 @@ msgstr ""
 
 #: canteen/templates/canteen/category/list.html:9
 #: canteen/templates/canteen/meal_type/list.html:9 education/views.py:359
-#: fnprofile/views.py:443
+#: fnprofile/views.py:429
 msgid "Add"
 msgstr ""
 
@@ -1529,51 +1529,51 @@ msgstr ""
 msgid "Date of enrollment"
 msgstr ""
 
-#: education/models.py:82 education/models.py:281 fnprofile/models.py:149
+#: education/models.py:82 education/models.py:281 fnprofile/models.py:155
 msgid "Administrative Level 1"
 msgstr ""
 
-#: education/models.py:86 education/models.py:285 fnprofile/models.py:153
+#: education/models.py:86 education/models.py:285 fnprofile/models.py:159
 msgid "Level 1 administrative division (e.g. province)"
 msgstr ""
 
-#: education/models.py:89 education/models.py:288 fnprofile/models.py:156
+#: education/models.py:89 education/models.py:288 fnprofile/models.py:162
 msgid "Administrative Level 2"
 msgstr ""
 
-#: education/models.py:94 education/models.py:293 fnprofile/models.py:161
+#: education/models.py:94 education/models.py:293 fnprofile/models.py:167
 msgid "Level 2 administrative division (e.g. state / prefecture)"
 msgstr ""
 
-#: education/models.py:98 education/models.py:297 fnprofile/models.py:165
+#: education/models.py:98 education/models.py:297 fnprofile/models.py:171
 msgid "Administrative Level 3"
 msgstr ""
 
-#: education/models.py:102 education/models.py:301 fnprofile/models.py:169
+#: education/models.py:102 education/models.py:301 fnprofile/models.py:175
 msgid "Level 3 administrative division (e.g. county / city)"
 msgstr ""
 
-#: education/models.py:105 education/models.py:304 fnprofile/models.py:172
+#: education/models.py:105 education/models.py:304 fnprofile/models.py:178
 msgid "Administrative Level 4"
 msgstr ""
 
-#: education/models.py:109 education/models.py:308 fnprofile/models.py:176
+#: education/models.py:109 education/models.py:308 fnprofile/models.py:182
 msgid "Level 4 administrative division (e.g. township)"
 msgstr ""
 
-#: education/models.py:112 education/models.py:311 fnprofile/models.py:179
+#: education/models.py:112 education/models.py:311 fnprofile/models.py:185
 msgid "Administrative Level 5"
 msgstr ""
 
-#: education/models.py:116 education/models.py:315 fnprofile/models.py:183
+#: education/models.py:116 education/models.py:315 fnprofile/models.py:189
 msgid "Level 5 administrative division (e.g. village group)"
 msgstr ""
 
-#: education/models.py:119 education/models.py:318 fnprofile/models.py:186
+#: education/models.py:119 education/models.py:318 fnprofile/models.py:192
 msgid "Administrative Level 6 (Reserved)"
 msgstr ""
 
-#: education/models.py:123 education/models.py:322 fnprofile/models.py:190
+#: education/models.py:123 education/models.py:322 fnprofile/models.py:196
 msgid "Level 6 administrative division (reserved)"
 msgstr ""
 
@@ -1772,16 +1772,16 @@ msgstr ""
 msgid "Upload other teaching materials"
 msgstr ""
 
-#: education/models.py:404 fnprofile/models.py:218
+#: education/models.py:404 fnprofile/models.py:240
 msgid "Time of creating."
 msgstr ""
 
-#: education/models.py:408 fnprofile/models.py:222
+#: education/models.py:408 fnprofile/models.py:244
 msgid "Time of updating."
 msgstr ""
 
 #: education/models.py:412 education/models.py:472 education/models.py:534
-#: fnprofile/models.py:433
+#: fnprofile/models.py:527
 msgid "Remark"
 msgstr ""
 
@@ -2089,7 +2089,7 @@ msgstr ""
 msgid "Teacher profile saved successfully."
 msgstr ""
 
-#: education/views.py:184
+#: education/views.py:184 fnprofile/views.py:530
 msgid "Update Profile"
 msgstr ""
 
@@ -2125,11 +2125,11 @@ msgstr ""
 msgid "Add a Course"
 msgstr ""
 
-#: education/views.py:348 fnprofile/views.py:543
+#: education/views.py:348 fnprofile/views.py:555
 msgid "Edit Course"
 msgstr ""
 
-#: education/views.py:376 fnprofile/views.py:458
+#: education/views.py:376 fnprofile/views.py:444
 msgid "Update"
 msgstr ""
 
@@ -2187,8 +2187,6 @@ msgstr ""
 
 #: fnhome/templates/fnhome/service_terms.html:16
 #: fnhome/templates/fnhome/service_terms.html:18
-#: fnhome/templates/fnhome/service_terms.html:71
-#: fnhome/templates/fnhome/service_terms.html:73
 msgid "https://gitee.com/larryw3i/funingschool"
 msgstr "https://github.com/larryw3i/funingschool"
 
@@ -2287,6 +2285,13 @@ msgid ""
 "    "
 msgstr ""
 
+#: fnhome/templates/fnhome/service_terms.html:71
+#: fnhome/templates/fnhome/service_terms.html:73
+#, fuzzy
+#| msgid "https://gitee.com/larryw3i/funingschool"
+msgid " https://gitee.com/larryw3i/funingschool "
+msgstr "https://github.com/larryw3i/funingschool"
+
 #: fnhome/templates/fnhome/service_terms.html:78
 msgid ""
 "\n"
@@ -2295,361 +2300,381 @@ msgid ""
 "    "
 msgstr ""
 
-#: fnprofile/forms.py:40
+#: fnprofile/forms.py:43
 msgid "User Name or Email Address"
 msgstr ""
 
-#: fnprofile/forms.py:44 fnprofile/forms.py:51
+#: fnprofile/forms.py:47 fnprofile/forms.py:54
 msgid "Please enter user name or email address."
 msgstr ""
 
-#: fnprofile/forms.py:52
+#: fnprofile/forms.py:55
 msgid "The content you entered is too long."
 msgstr ""
 
-#: fnprofile/forms.py:57
+#: fnprofile/forms.py:60
 msgid "Remeber me?"
 msgstr ""
 
-#: fnprofile/forms.py:70 fnprofile/forms.py:411 fnprofile/models.py:102
+#: fnprofile/forms.py:73 fnprofile/forms.py:425 fnprofile/models.py:108
 msgid "Email Address"
 msgstr ""
 
-#: fnprofile/forms.py:75
+#: fnprofile/forms.py:78
 msgid "example@domain.com"
 msgstr ""
 
-#: fnprofile/forms.py:80 fnprofile/forms.py:174
+#: fnprofile/forms.py:83 fnprofile/forms.py:177
 msgid "We'll send a verification email to this address."
 msgstr ""
 
-#: fnprofile/forms.py:88
+#: fnprofile/forms.py:91
 msgid "Please enter password."
 msgstr ""
 
-#: fnprofile/forms.py:97
+#: fnprofile/forms.py:100
 msgid "Please enter your user name or email address."
 msgstr ""
 
-#: fnprofile/forms.py:103
+#: fnprofile/forms.py:106
 #, python-brace-format
 msgid "The username must be at least {min_length} characters long."
 msgstr ""
 
-#: fnprofile/forms.py:110
+#: fnprofile/forms.py:113
 #, python-brace-format
 msgid "The username can be up to {max_length} characters only."
 msgstr ""
 
-#: fnprofile/forms.py:118
+#: fnprofile/forms.py:121
 msgid "Please enter the password."
 msgstr ""
 
-#: fnprofile/forms.py:128 fnprofile/forms.py:202 fnprofile/forms.py:265
-#: fnprofile/forms.py:421
+#: fnprofile/forms.py:131 fnprofile/forms.py:205 fnprofile/forms.py:268
+#: fnprofile/forms.py:435
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: fnprofile/forms.py:139
+#: fnprofile/forms.py:142
 msgid "I agree to the Terms of Service above."
 msgstr ""
 
-#: fnprofile/forms.py:147
+#: fnprofile/forms.py:150
 msgid "You must agree to the Terms of Service above."
 msgstr ""
 
-#: fnprofile/forms.py:152
+#: fnprofile/forms.py:155
 msgid "Automatically generate a password for me."
 msgstr ""
 
-#: fnprofile/forms.py:168
+#: fnprofile/forms.py:171
 msgid "Email Address (Required)"
 msgstr ""
 
-#: fnprofile/forms.py:170
+#: fnprofile/forms.py:173
 msgid "Email Address (Optional)"
 msgstr ""
 
-#: fnprofile/forms.py:177 fnprofile/forms.py:260 fnprofile/forms.py:417
+#: fnprofile/forms.py:180 fnprofile/forms.py:263 fnprofile/forms.py:431
 msgid "Please enter an email address."
 msgstr ""
 
-#: fnprofile/forms.py:182
+#: fnprofile/forms.py:185
 msgid "Please enter a user name."
 msgstr ""
 
-#: fnprofile/forms.py:196
+#: fnprofile/forms.py:199
 msgid "Please enter email."
 msgstr ""
 
-#: fnprofile/forms.py:205
+#: fnprofile/forms.py:208
 msgid "A user with that email already exists."
 msgstr ""
 
-#: fnprofile/forms.py:227
+#: fnprofile/forms.py:230
 msgid "Please enter a username."
 msgstr ""
 
-#: fnprofile/forms.py:232
+#: fnprofile/forms.py:235
 msgid "Username can only contain letters, digits and @/./+/-/_ characters."
 msgstr ""
 
-#: fnprofile/forms.py:238
+#: fnprofile/forms.py:241
 #, python-brace-format
 msgid "Username must be at least {min_length} characters."
 msgstr ""
 
-#: fnprofile/forms.py:245
+#: fnprofile/forms.py:248
 #, python-brace-format
 msgid "Username cannot exceed {max_length} characters."
 msgstr ""
 
-#: fnprofile/forms.py:251
+#: fnprofile/forms.py:254
 msgid "This username is already taken."
 msgstr ""
 
-#: fnprofile/forms.py:269 fnprofile/models.py:109
+#: fnprofile/forms.py:272 fnprofile/models.py:115
 msgid "This email is already registered."
 msgstr ""
 
-#: fnprofile/forms.py:281
+#: fnprofile/forms.py:284
 msgid "Username should not be part of your email address."
 msgstr ""
 
-#: fnprofile/forms.py:311 fnprofile/forms.py:312 fnprofile/models.py:90
+#: fnprofile/forms.py:315 fnprofile/forms.py:316 fnprofile/models.py:96
 msgid "User Name"
 msgstr ""
 
-#: fnprofile/forms.py:317 fnprofile/forms.py:319
+#: fnprofile/forms.py:321 fnprofile/forms.py:323
 msgid "Password"
 msgstr ""
 
-#: fnprofile/forms.py:324 fnprofile/forms.py:327
+#: fnprofile/forms.py:328 fnprofile/forms.py:331
 msgid "Confirm Password"
 msgstr ""
 
-#: fnprofile/forms.py:408
+#: fnprofile/forms.py:390
+msgid "Passwords do not match."
+msgstr ""
+
+#: fnprofile/forms.py:422
 msgid "name@example.domain"
 msgstr ""
 
-#: fnprofile/forms.py:412
+#: fnprofile/forms.py:426
 msgid "Add a new email address to your account."
 msgstr ""
 
-#: fnprofile/forms.py:425
+#: fnprofile/forms.py:439
 msgid "You have already added this email."
 msgstr ""
 
-#: fnprofile/forms.py:432
+#: fnprofile/forms.py:446
 msgid "This email is already used by another user."
 msgstr ""
 
-#: fnprofile/forms.py:469
+#: fnprofile/forms.py:483
 msgid "Set as primary email"
 msgstr ""
 
-#: fnprofile/forms.py:472
+#: fnprofile/forms.py:486
 msgid "Primary email will be used for notifications."
 msgstr ""
 
-#: fnprofile/models.py:55
+#: fnprofile/models.py:61
 msgid "Male"
 msgstr ""
 
-#: fnprofile/models.py:56
+#: fnprofile/models.py:62
 msgid "Female"
 msgstr ""
 
-#: fnprofile/models.py:75
+#: fnprofile/models.py:81
 msgid "The groups this user belongs to."
 msgstr ""
 
-#: fnprofile/models.py:84
+#: fnprofile/models.py:90
 msgid "Specific permissions for this user."
 msgstr ""
 
-#: fnprofile/models.py:94
+#: fnprofile/models.py:100
 #, python-brace-format
 msgid "Required. {0} characters or fewer. Letters, digits and @/./+/-/_ only."
 msgstr ""
 
-#: fnprofile/models.py:98
+#: fnprofile/models.py:104
 msgid "A user with that username already exists."
 msgstr ""
 
-#: fnprofile/models.py:107
+#: fnprofile/models.py:113
 msgid "Primary email address."
 msgstr ""
 
-#: fnprofile/models.py:118
+#: fnprofile/models.py:124
 msgid "Phone Number"
 msgstr ""
 
-#: fnprofile/models.py:122
+#: fnprofile/models.py:128
 msgid "Date of Birth"
 msgstr ""
 
-#: fnprofile/models.py:129
+#: fnprofile/models.py:135
 msgid "Gender"
 msgstr ""
 
-#: fnprofile/models.py:133
+#: fnprofile/models.py:139
 msgid "Avatar"
 msgstr ""
 
-#: fnprofile/models.py:137
+#: fnprofile/models.py:143
 msgid "Biography"
 msgstr ""
 
-#: fnprofile/models.py:202
+#: fnprofile/models.py:208
 msgid "Logout token"
 msgstr ""
 
-#: fnprofile/models.py:206
+#: fnprofile/models.py:212
 msgid "Token of logout."
 msgstr ""
 
-#: fnprofile/models.py:210
+#: fnprofile/models.py:216
 msgid "Reset password token"
 msgstr ""
 
-#: fnprofile/models.py:214
+#: fnprofile/models.py:220
 msgid "Token of resetting password."
 msgstr ""
 
-#: fnprofile/models.py:226 fnprofile/models.py:227
+#: fnprofile/models.py:224
+msgid "Reset password token verify failed count"
+msgstr ""
+
+#: fnprofile/models.py:227
+msgid "Consecutive failed attempts to verify the reset-password token."
+msgstr ""
+
+#: fnprofile/models.py:231
+msgid "Reset password token verify last failed at"
+msgstr ""
+
+#: fnprofile/models.py:235
+msgid "When the last failed reset-password token verification happened."
+msgstr ""
+
+#: fnprofile/models.py:248 fnprofile/models.py:249
 msgid "user information"
 msgstr ""
 
-#: fnprofile/models.py:303 fnprofile/models.py:305
+#: fnprofile/models.py:328 fnprofile/models.py:330
 msgid "Unknown"
 msgstr ""
 
-#: fnprofile/models.py:306
+#: fnprofile/models.py:331
 msgid "You have logged in to FNSCHOOL ."
 msgstr ""
 
-#: fnprofile/models.py:358
+#: fnprofile/models.py:384
 msgid "Reset your FNSCHOOL login password."
 msgstr ""
 
-#: fnprofile/models.py:379
+#: fnprofile/models.py:451
 msgid "Your password has been regenerated."
 msgstr ""
 
-#: fnprofile/models.py:416
+#: fnprofile/models.py:489
 msgid "ID"
 msgstr ""
 
-#: fnprofile/models.py:427
+#: fnprofile/models.py:500
 msgid "Email address"
 msgstr ""
 
-#: fnprofile/models.py:430
+#: fnprofile/models.py:503
 msgid "Please enter a valid email address"
 msgstr ""
 
-#: fnprofile/models.py:436
-msgid "Additional remarks or notes of email"
-msgstr ""
-
-#: fnprofile/models.py:440
+#: fnprofile/models.py:506
 msgid "Is verified"
 msgstr ""
 
-#: fnprofile/models.py:442
+#: fnprofile/models.py:508
 msgid "Whether the email has been verified"
 msgstr ""
 
-#: fnprofile/models.py:446
+#: fnprofile/models.py:512
 msgid "Verification token"
 msgstr ""
 
-#: fnprofile/models.py:450
+#: fnprofile/models.py:516
 msgid "Token for email verification"
 msgstr ""
 
-#: fnprofile/models.py:454
+#: fnprofile/models.py:520
 msgid "Verification email sent at"
 msgstr ""
 
-#: fnprofile/models.py:457
+#: fnprofile/models.py:523
 msgid "When the verification email was last sent"
 msgstr ""
 
-#: fnprofile/models.py:461
-msgid "Verified at"
+#: fnprofile/models.py:530
+msgid "Additional remarks or notes of email"
 msgstr ""
 
-#: fnprofile/models.py:464
-msgid "When the email was verified"
-msgstr ""
-
-#: fnprofile/models.py:468
+#: fnprofile/models.py:534
 msgid "is disabled"
 msgstr ""
 
-#: fnprofile/models.py:470
+#: fnprofile/models.py:536
 msgid "Whether this email address is disabled"
 msgstr ""
 
-#: fnprofile/models.py:474
+#: fnprofile/models.py:540
 msgid "Is primary"
 msgstr ""
 
-#: fnprofile/models.py:476
+#: fnprofile/models.py:542
 msgid "Whether this is the primary email address"
 msgstr ""
 
-#: fnprofile/models.py:486
+#: fnprofile/models.py:546
+msgid "Verified at"
+msgstr ""
+
+#: fnprofile/models.py:549
+msgid "When the email was verified"
+msgstr ""
+
+#: fnprofile/models.py:559
 msgid "Updated at"
 msgstr ""
 
-#: fnprofile/models.py:492 fnprofile/models.py:690
+#: fnprofile/models.py:565 fnprofile/models.py:770
 msgid "Unverified"
 msgstr ""
 
-#: fnprofile/models.py:507
+#: fnprofile/models.py:580
 msgid "User Email"
 msgstr ""
 
-#: fnprofile/models.py:508
+#: fnprofile/models.py:581
 msgid "User Emails"
 msgstr ""
 
-#: fnprofile/models.py:517
+#: fnprofile/models.py:590
 msgid "This email has been used by other user."
 msgstr ""
 
-#: fnprofile/models.py:525
+#: fnprofile/models.py:598
 msgid "You can only have one primary email."
 msgstr ""
 
-#: fnprofile/models.py:582
+#: fnprofile/models.py:655
 msgid "Activate your account."
 msgstr ""
 
-#: fnprofile/models.py:606
+#: fnprofile/models.py:679
 msgid "Invalid email format."
 msgstr ""
 
-#: fnprofile/models.py:667
+#: fnprofile/models.py:747
 msgid "Email must be verified before setting as primary."
 msgstr ""
 
-#: fnprofile/models.py:674
+#: fnprofile/models.py:754
 msgid "Email must be active to set as primary."
 msgstr ""
 
-#: fnprofile/models.py:688
+#: fnprofile/models.py:768
 msgid "Disabled"
 msgstr ""
 
-#: fnprofile/models.py:692
+#: fnprofile/models.py:772
 msgid "Primary"
 msgstr ""
 
-#: fnprofile/models.py:694
+#: fnprofile/models.py:774
 msgid "Verified"
 msgstr ""
 
@@ -2670,19 +2695,6 @@ msgid ""
 "\n"
 "    Are you sure you want to delete this email? This operation is "
 "irreversible.\n"
-"    "
-msgstr ""
-
-#: fnprofile/templates/fnprofile/fnemail/generated_password_notification_email.html:4
-#, python-format
-msgid ""
-"\n"
-"      Hello! %(USER_FULL_NAME)s,\n"
-"      Your password has been regenerated:\n"
-"\n"
-"      %(generated_password)s\n"
-"\n"
-"      Thank you for using FNSCHOOL!\n"
 "    "
 msgstr ""
 
@@ -2709,7 +2721,20 @@ msgid ""
 "    "
 msgstr ""
 
-#: fnprofile/templates/fnprofile/fnemail/reset_password_email.html:4
+#: fnprofile/templates/fnprofile/fnemail/new_password_notification_email.html:4
+#, python-format
+msgid ""
+"\n"
+"      Hello! %(USER_FULL_NAME)s,\n"
+"      Your password has been updated:\n"
+"\n"
+"      %(new_password)s\n"
+"\n"
+"      Thank you for using FNSCHOOL!\n"
+"    "
+msgstr ""
+
+#: fnprofile/templates/fnprofile/fnemail/update_password_email.html:4
 #, python-format
 msgid ""
 "\n"
@@ -2726,7 +2751,7 @@ msgstr ""
 #, python-format
 msgid ""
 "\n"
-"    Hello! %(user_name)s,\n"
+"    Hello! %(USER_FULL_NAME)s,\n"
 "    Please click on the link below to activate your email:\n"
 "    %(verification_url)s\n"
 "    (If the link does not redirect after clicking, please copy the entire "
@@ -2749,7 +2774,7 @@ msgid ""
 "    "
 msgstr ""
 
-#: fnprofile/templates/fnprofile/fnemail/verify.html:14
+#: fnprofile/templates/fnprofile/fnemail/verify.html:16
 msgid "Active it"
 msgstr ""
 
@@ -2812,11 +2837,11 @@ msgid ""
 "after expiration, and FNSCHOOL will not reset your password for you!"
 msgstr ""
 
-#: fnprofile/templates/fnprofile/fnuser/set_password.html:4
+#: fnprofile/templates/fnprofile/fnuser/update_password.html:4
 msgid "Set New Password"
 msgstr ""
 
-#: fnprofile/templates/fnprofile/fnuser/set_password.html:10
+#: fnprofile/templates/fnprofile/fnuser/update_password.html:10
 msgid "Update password"
 msgstr ""
 
@@ -2840,7 +2865,7 @@ msgstr ""
 msgid "Reset Password"
 msgstr ""
 
-#: fnprofile/views.py:52 fnprofile/views.py:503
+#: fnprofile/views.py:52 fnprofile/views.py:489
 #, python-brace-format
 msgid ""
 "FNSCHOOL has sent a verification email to your email address "
@@ -2887,65 +2912,65 @@ msgid ""
 "your password according to the instructions in the email."
 msgstr ""
 
-#: fnprofile/views.py:261
-msgid "Your password has been reset."
+#: fnprofile/views.py:259
+msgid "Too Many Requests."
 msgstr ""
 
-#: fnprofile/views.py:276
+#: fnprofile/views.py:274
 msgid "Your password has been reset automatically."
 msgstr ""
 
-#: fnprofile/views.py:329
-msgid "Passwords do not match."
+#: fnprofile/views.py:324
+msgid "Your password has been reset."
 msgstr ""
 
-#: fnprofile/views.py:344
-msgid "Your information has been updated successfully!"
-msgstr ""
-
-#: fnprofile/views.py:364
+#: fnprofile/views.py:349
 msgid "An unknown error has occurred!"
 msgstr ""
 
-#: fnprofile/views.py:393
+#: fnprofile/views.py:378
 msgid "Email verified successfully!"
 msgstr ""
 
-#: fnprofile/views.py:402
+#: fnprofile/views.py:387
 msgid "Token verification failed! Please try again later!"
 msgstr ""
 
-#: fnprofile/views.py:418
+#: fnprofile/views.py:403
 #, python-brace-format
 msgid ""
 "Resend verification email failed! Please wait for {timedelta_m} minute and "
 "try again."
 msgstr ""
 
-#: fnprofile/views.py:422
+#: fnprofile/views.py:407
 #, python-brace-format
 msgid ""
 "Resend verification email failed! Please wait for {timedelta_m} minutes and "
 "try again."
 msgstr ""
 
-#: fnprofile/views.py:472
+#: fnprofile/views.py:458
 msgid "Verify"
 msgstr ""
 
-#: fnprofile/views.py:485
+#: fnprofile/views.py:471
 msgid "My Emails"
 msgstr ""
 
-#: fnprofile/views.py:512
+#: fnprofile/views.py:498
 #, python-brace-format
 msgid ""
 "FNSCHOOL has sent a verification email to your email address "
 "({email_address}) ."
 msgstr ""
 
-#: fnprofile/views.py:525
+#: fnprofile/views.py:511
 msgid "Add an email"
+msgstr ""
+
+#: fnprofile/views.py:537
+msgid "Your profile has been updated."
 msgstr ""
 
 #: fnschool/forms.py:107

@@ -256,7 +256,7 @@ def update_fnuser_password(request):
         if not reset_password_token_is_verified:
             user.record_reset_password_token_verification_failure()
             if msg == "TooManyRequests":
-                return HttpResponse("Too Many Requests", status=429)
+                return HttpResponse(_("Too Many Requests."), status=429)
             return HttpResponse("Not Found", status=404)
 
         logout = request.GET.get("logout", None)
