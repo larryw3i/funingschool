@@ -347,6 +347,19 @@ class TeacherProfile(models.Model):
     def __str__(self):
         return self.name_i18n or self.name or self.user.username
 
+    def get_full_name(self, request):
+        language_code = getattr(request, "LANGUAGE_CODE", "en-us")
+        full_name = None
+
+        if self.name_i18n:
+            full_name = self.name_i18n.get(language_code)
+        elif self.name:
+            full_name = name
+        else:
+            full_name = self.user.get_full_name(request)
+
+        return full_name
+
 
 class Course(models.Model):
     teacher_profile = models.ForeignKey(

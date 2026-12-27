@@ -2,6 +2,7 @@ from urllib.parse import urlencode
 
 from django import template
 from django.contrib.auth import get_user_model
+from django.utils.html import format_html
 from django.utils.translation import gettext as _
 
 User = get_user_model()
@@ -66,37 +67,27 @@ def auto_format(context, instance, field_name):
 
     if field.is_relation:
         related_model = field.related_model
-        _user = None
         if related_model is User:
             _user = value
-        elif related_model is TeacherProfile:
-            teacher_profile = value
-            teacher_profile_name = (
-                teacher_profile.name_i18n.get(language_code)
-                if teacher_profile.name_i18n
-                else (
-                    teacher_profile.name
-                    if teacher_profile.name
-                    else teacher_profile.user.username
-                )
-            )
-            value = teacher_profile_name
+            value = _user.get_full_name(request)
             return value
 
-        if not _user:
+        if related_model is TeacherProfile:
+            teacher_profile = value
+            value = teacher_profile.get_full_name(request)
             return value
-        name = get_fnuser_name(_user, language_code)
-        value = name
-        return value
 
     if field_type in ("ForeignKey", "OneToOneField"):
         return str(value)
     if field_type in ("ImageField", "FileField"):
-        return (
-            f'<a href="{value.url}" target="_blank">{_("View")}</a>'
-            if value
-            else ""
+        if not value:
+            return ""
+        value = format_html(
+            '<a href="{}" target="_blank">{}</a>',
+            value.url,
+            _("View"),
         )
+        return value
 
     if field.choices:
         display_method = f"get_{field_name}_display"
