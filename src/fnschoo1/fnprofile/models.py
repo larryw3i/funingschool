@@ -285,7 +285,7 @@ class Fnuser(AbstractUser):
             + logout_token
         )
 
-        reset_password_url = (
+        update_password_url = (
             request.scheme
             + "://"
             + current_site.domain
@@ -295,7 +295,7 @@ class Fnuser(AbstractUser):
             + "&reset_password_token="
             + reset_password_token
         )
-        generate_password_url = reset_password_url + "&generate=1"
+        generate_password_url = update_password_url + "&generate=1"
 
         login_ip = (
             request.META.get("REMOTE_ADDR", None)
@@ -311,7 +311,7 @@ class Fnuser(AbstractUser):
                 "HTTP_USER_AGENT": HTTP_USER_AGENT,
                 "login_ip": login_ip,
                 "logout_url": logout_url,
-                "reset_password_url": reset_password_url,
+                "update_password_url": update_password_url,
                 "generate_password_url": generate_password_url,
             },
         )
@@ -345,7 +345,7 @@ class Fnuser(AbstractUser):
         reset_password_token = self.update_reset_password_token()
         current_site = get_current_site(request)
         user_id = urlsafe_base64_encode(force_bytes(self.pk))
-        reset_password_url = (
+        update_password_url = (
             request.scheme
             + "://"
             + current_site.domain
@@ -361,7 +361,7 @@ class Fnuser(AbstractUser):
             "fnprofile/fnemail/update_password_email.html",
             {
                 "user": self,
-                "reset_password_url": reset_password_url,
+                "update_password_url": update_password_url,
             },
         )
         to_emails = [e.email for e in self.get_enabled_emails()]

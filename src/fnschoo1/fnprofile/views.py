@@ -282,7 +282,7 @@ def update_fnuser_password(request):
             if request.method == "GET":
                 reset_password_token = user.update_reset_password_token()
                 current_site = get_current_site(request)
-                reset_password_url = (
+                update_password_url = (
                     request.scheme
                     + "://"
                     + current_site.domain
@@ -301,7 +301,7 @@ def update_fnuser_password(request):
                     {
                         "form": form,
                         "user": user,
-                        "reset_password_url": reset_password_url,
+                        "update_password_url": update_password_url,
                     },
                 )
 
@@ -327,6 +327,7 @@ def update_fnuser_password(request):
                     )
 
             pass
+        pass
     pass
 
 
