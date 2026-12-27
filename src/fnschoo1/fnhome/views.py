@@ -32,10 +32,16 @@ from django.db.models import (
 from django.db.models.functions import Coalesce
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.template.loader import select_template
 from django.urls import reverse_lazy
 from django.utils.encoding import escape_uri_path
 from django.views.decorators.http import require_POST
-from django.views.generic import CreateView, DeleteView, DetailView, UpdateView
+from fnschool.views import (
+    FNCreateView,
+    FNDeleteView,
+    FNDetailView,
+    FNUpdateView,
+)
 
 # Create your views here.
 
@@ -49,7 +55,13 @@ def home(request):
 
 
 def service_terms(request):
-    return render(request, "fnhome/service_terms.html")
+    tpl = select_template(
+        [
+            "fnhome/site_service_terms.html",
+            "fnhome/service_terms.html",
+        ]
+    )
+    return render(request, tpl.origin.name)
 
 
 # The end.
