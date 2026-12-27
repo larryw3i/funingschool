@@ -312,10 +312,10 @@ def update_fnuser_password(request):
                         user.verify_reset_password_token(reset_password_token)
                     )
                     if not reset_password_token_is_verified:
-                        user.count_reset_password_token_verification_failure()
+                        user.record_reset_password_token_verification_failure()
                         return HttpResponse("Not Found", status=404)
 
-                    user.count_reset_password_token_verification_success()
+                    user.clear_reset_password_token_verification_failure()
                     password = form.cleaned_data["new_password1"]
                     user.reset_password_token = None
                     user.set_password(password)

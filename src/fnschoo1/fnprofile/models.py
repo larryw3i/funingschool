@@ -414,12 +414,12 @@ class Fnuser(AbstractUser):
             + reset_password_token_verification_unlock_duration
         )
         if timezone.now() > unlock_until:
-            self.count_reset_password_token_verification_success()
+            self.clear_reset_password_token_verification_failure()
             return False
 
         return timezone.now() < lock_until
 
-    def count_reset_password_token_verification_failure(self):
+    def record_reset_password_token_verification_failure(self):
         self.reset_password_token_verification_failed_count += 1
         self.reset_password_token_verification_failed_at = timezone.now()
         self.save(
@@ -429,7 +429,7 @@ class Fnuser(AbstractUser):
             ]
         )
 
-    def count_reset_password_token_verification_success(self):
+    def clear_reset_password_token_verification_failure(self):
         if (
             self.reset_password_token_verification_failed_count == 0
             and self.reset_password_token_verification_failed_at is None
