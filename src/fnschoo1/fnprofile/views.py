@@ -250,7 +250,13 @@ def update_fnuser_password(request):
             return HttpResponse("Not Found", status=404)
         user = get_object_or_404(Fnuser, pk=user_id)
 
-        if not user.verify_reset_password_token(reset_password_token):
+        msg, reset_password_token_is_verified = (
+            user.verify_reset_password_token(reset_password_token)
+        )
+        if not reset_password_token_is_verified:
+            user.record_reset_password_token_verification_failure()
+            if msg == "TooManyRequests":
+                return HttpResponse("Too Many Requests", status=429)
             return HttpResponse("Not Found", status=404)
 
         logout = request.GET.get("logout", None)
@@ -267,7 +273,7 @@ def update_fnuser_password(request):
             messages.success(
                 request, _("Your password has been reset automatically.")
             )
-            user.send_generate_password_notification_email(
+            user.send_new_password_notification_email(
                 request, generated_password
             )
             login(request, user)
@@ -308,18 +314,12 @@ def update_fnuser_password(request):
             if request.method == "POST":
                 form = FnuserPasswordUpdateForm(user, request.POST)
                 if form.is_valid():
-                    reset_password_token_is_verified = (
-                        user.verify_reset_password_token(reset_password_token)
-                    )
-                    if not reset_password_token_is_verified:
-                        user.record_reset_password_token_verification_failure()
-                        return HttpResponse("Not Found", status=404)
-
                     user.clear_reset_password_token_verification_failure()
                     password = form.cleaned_data["new_password1"]
                     user.reset_password_token = None
                     user.set_password(password)
                     user.save()
+                    user.send_new_password_notification_email(request, password)
                     messages.success(
                         request, _("Your password has been reset.")
                     )

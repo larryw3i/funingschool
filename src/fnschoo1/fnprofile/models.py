@@ -256,10 +256,12 @@ class Fnuser(AbstractUser):
         if not self.first_name and not self.last_name:
             full_name = self.username
             return full_name
+
         if request:
             local = get_locale(request=request)
             if local.is_zh_hans:
                 full_name = "{0}{1}".format(self.last_name, self.first_name)
+                return full_name
 
         full_name = "{0} {1}".format(self.first_name, self.last_name)
         return full_name
@@ -311,13 +313,14 @@ class Fnuser(AbstractUser):
             request.scheme
             + "://"
             + current_site.domain
-            + reverse("fnprofile:update_fnuser")
+            + reverse("fnprofile:update_fnuser_password")
             + "?user_id="
             + user_id
             + "&reset_password_token="
             + reset_password_token
         )
         generate_password_url = update_password_url + "&generate=1"
+        update_password_url += "&enter=1"
 
         login_ip = (
             request.META.get("REMOTE_ADDR", None)
@@ -329,7 +332,7 @@ class Fnuser(AbstractUser):
         message = render_to_string(
             "fnprofile/fnemail/login_notification_email.html",
             {
-                "user": self,
+                "USER_FULL_NAME": self.get_full_name(request),
                 "HTTP_USER_AGENT": HTTP_USER_AGENT,
                 "login_ip": login_ip,
                 "logout_url": logout_url,
@@ -382,7 +385,7 @@ class Fnuser(AbstractUser):
         message = render_to_string(
             "fnprofile/fnemail/update_password_email.html",
             {
-                "user": self,
+                "USER_FULL_NAME": self.get_full_name(request),
                 "update_password_url": update_password_url,
             },
         )
@@ -444,15 +447,13 @@ class Fnuser(AbstractUser):
             ]
         )
 
-    def send_generate_password_notification_email(
-        self, request, generated_password
-    ):
+    def send_new_password_notification_email(self, request, new_password):
         mail_subject = _("Your password has been regenerated.")
         message = render_to_string(
-            "fnprofile/fnemail/generated_password_notification_email.html",
+            "fnprofile/fnemail/new_password_notification_email.html",
             {
-                "user": self,
-                "generated_password": generated_password,
+                "USER_FULL_NAME": self.get_full_name(request),
+                "new_password": new_password,
             },
         )
         to_emails = [e.email for e in self.get_enabled_emails()]
@@ -466,13 +467,14 @@ class Fnuser(AbstractUser):
         return True
 
     def verify_reset_password_token(self, reset_password_token=None):
+        msg = None
         if self.reset_password_token_verification_is_locked():
-            return False
+            return ("TooManyRequests", False)
         if not reset_password_token:
-            return False
+            return ("Failed", False)
         if not check_password(reset_password_token, self.reset_password_token):
-            return False
-        return True
+            return ("Failed", False)
+        return msg, True
 
     def clean(self):
         if self.email == "":
@@ -654,7 +656,7 @@ class Fnemail(models.Model):
         message = render_to_string(
             "fnprofile/fnemail/verification_email.html",
             {
-                "user_name": self.user.get_full_name(request),
+                "USER_FULL_NAME": self.user.get_full_name(request),
                 "verification_url": verification_url,
             },
         )
