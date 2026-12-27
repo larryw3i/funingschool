@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 16:53+0800\n"
+"POT-Creation-Date: 2026-12-27 19:55+0800\n"
 "PO-Revision-Date: 2026-05-31 20:53+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
@@ -2289,7 +2289,7 @@ msgstr ""
 #: fnhome/templates/fnhome/service_terms.html:73
 #, fuzzy
 #| msgid "https://gitee.com/larryw3i/funingschool"
-msgid " https://gitee.com/larryw3i/funingschool "
+msgid "https://gitee.com/larryw3i/funingschool "
 msgstr "https://github.com/larryw3i/funingschool"
 
 #: fnhome/templates/fnhome/service_terms.html:78
@@ -2298,6 +2298,10 @@ msgid ""
 "      By using this software, you acknowledge that you have read and agreed "
 "to this agreement.\n"
 "    "
+msgstr ""
+
+#: fnprofile/admin.py:25 fnprofile/models.py:590
+msgid "This email has been used by other user."
 msgstr ""
 
 #: fnprofile/forms.py:43
@@ -2559,7 +2563,7 @@ msgid "Reset your FNSCHOOL login password."
 msgstr ""
 
 #: fnprofile/models.py:451
-msgid "Your password has been regenerated."
+msgid "Your password has been updated."
 msgstr ""
 
 #: fnprofile/models.py:489
@@ -2640,10 +2644,6 @@ msgstr ""
 
 #: fnprofile/models.py:581
 msgid "User Emails"
-msgstr ""
-
-#: fnprofile/models.py:590
-msgid "This email has been used by other user."
 msgstr ""
 
 #: fnprofile/models.py:598
@@ -2828,6 +2828,7 @@ msgid "Login here"
 msgstr ""
 
 #: fnprofile/templates/fnprofile/fnuser/new.html:23
+#: templates/includes/_header.html:107
 msgid "Terms of Service"
 msgstr ""
 
@@ -3257,23 +3258,23 @@ msgstr ""
 msgid "Develop"
 msgstr ""
 
-#: templates/includes/_header.html:92
+#: templates/includes/_header.html:97
 msgid "About"
 msgstr ""
 
-#: templates/includes/_header.html:115
+#: templates/includes/_header.html:133
 msgid "Log out"
 msgstr ""
 
-#: templates/includes/_header.html:119
+#: templates/includes/_header.html:137
 msgid "Login"
 msgstr ""
 
-#: templates/includes/_header.html:123
+#: templates/includes/_header.html:141
 msgid "Sign Up"
 msgstr ""
 
-#: templates/includes/_header.html:140
+#: templates/includes/_header.html:158
 msgid "Hide messages."
 msgstr ""
 

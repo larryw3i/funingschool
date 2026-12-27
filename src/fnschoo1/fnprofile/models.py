@@ -448,7 +448,7 @@ class Fnuser(AbstractUser):
         )
 
     def send_new_password_notification_email(self, request, new_password):
-        mail_subject = _("Your password has been regenerated.")
+        mail_subject = _("Your password has been updated.")
         message = render_to_string(
             "fnprofile/fnemail/new_password_notification_email.html",
             {

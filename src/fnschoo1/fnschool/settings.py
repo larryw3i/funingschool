@@ -196,6 +196,8 @@ LOGIN_URL = reverse_lazy("fnprofile:login")
 DEPLOY_LOCAL = True
 DEPLOY_SITE = not DEPLOY_LOCAL
 
+SHOW_LICENSE_NAVIGATION = True
+
 _settings_path = user_config_dir / "_settings.py"
 print(
     'Your custom settings can be written in "{0}" (you need to create the file yourself), and FNSCHOOL will prioritize using your custom settings.'.format(

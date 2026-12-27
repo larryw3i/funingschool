@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fnschool 0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 16:53+0800\n"
-"PO-Revision-Date: 2026-12-27 17:01+0800\n"
+"POT-Creation-Date: 2026-12-27 19:55+0800\n"
+"PO-Revision-Date: 2026-12-27 19:55+0800\n"
 "Last-Translator: larryw3i <larryw3i@163.com>\n"
 "Language-Team: zh_Hans_CN <larryw3i@163.com>\n"
 "Language: zh_Hans_CN\n"
@@ -2243,7 +2243,7 @@ msgstr "FNSCHOOL 主页"
 
 #: fnhome/templates/fnhome/service_terms.html:5
 msgid "Terms of Service."
-msgstr "《服务协议》"
+msgstr "服务协议。"
 
 #: fnhome/templates/fnhome/service_terms.html:9
 msgid "Service Agreement"
@@ -2385,8 +2385,8 @@ msgstr ""
 
 #: fnhome/templates/fnhome/service_terms.html:71
 #: fnhome/templates/fnhome/service_terms.html:73
-msgid " https://gitee.com/larryw3i/funingschool "
-msgstr " https://gitee.com/larryw3i/funingschool"
+msgid "https://gitee.com/larryw3i/funingschool "
+msgstr "https://gitee.com/larryw3i/funingschool"
 
 #: fnhome/templates/fnhome/service_terms.html:78
 msgid ""
@@ -2398,6 +2398,10 @@ msgstr ""
 "\n"
 "      使用本软件即表示您已阅读并同意本协议。\n"
 "    "
+
+#: fnprofile/admin.py:25 fnprofile/models.py:590
+msgid "This email has been used by other user."
+msgstr "该邮箱地址已被其它用户注册。"
 
 #: fnprofile/forms.py:43
 msgid "User Name or Email Address"
@@ -2660,8 +2664,8 @@ msgid "Reset your FNSCHOOL login password."
 msgstr "重置您的 FNSCHOOL 登录密码。"
 
 #: fnprofile/models.py:451
-msgid "Your password has been regenerated."
-msgstr "您的密码已被重新生成。"
+msgid "Your password has been updated."
+msgstr "您的密码已被更新。"
 
 #: fnprofile/models.py:489
 msgid "ID"
@@ -2742,10 +2746,6 @@ msgstr "用户电子邮件"
 #: fnprofile/models.py:581
 msgid "User Emails"
 msgstr "用户电子邮件"
-
-#: fnprofile/models.py:590
-msgid "This email has been used by other user."
-msgstr "该邮箱地址已被其它用户注册。"
 
 #: fnprofile/models.py:598
 msgid "You can only have one primary email."
@@ -2837,7 +2837,7 @@ msgstr ""
 "　　或者点击以下链接重置密码:\n"
 "　　%(update_password_url)s\n"
 "　　或者，您也可以点击以下连接重新生成随机密码—— FNSCHOOL 会退出已登录的会"
-"话，然后为您重新生成密码。\n"
+"话，然后为您重新生成密码：\n"
 "　　%(generate_password_url)s\n"
 "　　（如果点击链接后无法跳转，请将链接复制到浏览器地址栏会按回车键以跳转）\n"
 "　　谢谢您使用 FNSCHOOL 。\n"
@@ -2978,8 +2978,9 @@ msgid "Login here"
 msgstr "现在登录"
 
 #: fnprofile/templates/fnprofile/fnuser/new.html:23
+#: templates/includes/_header.html:107
 msgid "Terms of Service"
-msgstr "《服务协议》"
+msgstr "服务协议"
 
 #: fnprofile/templates/fnprofile/fnuser/new.html:53
 msgid ""
@@ -3419,23 +3420,23 @@ msgstr "学生信息"
 msgid "Develop"
 msgstr "开发"
 
-#: templates/includes/_header.html:92
+#: templates/includes/_header.html:97
 msgid "About"
 msgstr "关于"
 
-#: templates/includes/_header.html:115
+#: templates/includes/_header.html:133
 msgid "Log out"
 msgstr "退出"
 
-#: templates/includes/_header.html:119
+#: templates/includes/_header.html:137
 msgid "Login"
 msgstr "登录"
 
-#: templates/includes/_header.html:123
+#: templates/includes/_header.html:141
 msgid "Sign Up"
 msgstr "注册"
 
-#: templates/includes/_header.html:140
+#: templates/includes/_header.html:158
 msgid "Hide messages."
 msgstr "隐藏信息。"
 
@@ -3452,6 +3453,11 @@ msgstr "空空如也。"
 #: templates/includes/_update/_.html:17
 msgid "Actions"
 msgstr "操作"
+
+#, fuzzy
+#~| msgid "License:"
+#~ msgid "License"
+#~ msgstr "开源协议："
 
 #~ msgid "Your information has been updated successfully!"
 #~ msgstr "您的信息已更新！"
