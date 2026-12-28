@@ -40,7 +40,6 @@ def _get_model_verbosename_field_map(
     max_depth=3,
     current_depth=0,
 ):
-    """Recursively collect all fields from model and its FK related models"""
     if current_depth >= max_depth:
         return {}
 

@@ -434,7 +434,7 @@ class FnemailListView(LoginRequiredMixin, FNListView):
     paginate_by = 10
     paginate_orphans = 2
 
-    def get_object_action_urls(self, obj):
+    def get_object_action_links(self, obj):
         fnemail = obj
         urls = [
             {

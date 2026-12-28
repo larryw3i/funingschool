@@ -97,7 +97,7 @@ class FNDeleteView(DeleteView):
 
 class FNListView(ListView):
 
-    def get_object_action_urls(self, obj):
+    def get_object_action_links(self, obj):
         return None
 
     def get_queryset(self):
@@ -149,7 +149,7 @@ class FNListView(ListView):
             pass
 
         for obj in context["object_list"]:
-            obj_actions = self.get_object_action_urls(obj)
+            obj_actions = self.get_object_action_links(obj)
             setattr(obj, "actions", obj_actions)
             pass
 

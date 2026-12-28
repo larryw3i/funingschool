@@ -2,7 +2,7 @@ from datetime import date, datetime
 
 from django import forms
 from django.db.models import CheckConstraint, Q, Sum
-from fnschool import _
+from django.utils.translation import gettext_lazy as _
 from fnschool.forms import FNModelForm
 
 from .models import (

@@ -201,7 +201,7 @@ class TeacherLeaveListView(TeacherRequiredMixin, FNListView):
     paginate_by = 10
     paginate_orphans = 2
 
-    def get_object_action_urls(self, obj):
+    def get_object_action_links(self, obj):
         teacher_leave = obj
         actions = []
         if teacher_leave.approver_profile.user == self.request.user:
@@ -364,7 +364,7 @@ class CourseListView(TeacherRequiredMixin, FNListView):
     paginate_by = 10
     paginate_orphans = 2
 
-    def get_object_action_urls(self, obj):
+    def get_object_action_links(self, obj):
         course = obj
         if not course.teacher_profile.user == self.request.user:
             return None
@@ -453,7 +453,7 @@ class SchoolListView(TeacherRequiredMixin, StudentRequiredMixin, FNListView):
         "target": "education:create_school",
     }
 
-    def get_object_action_urls(self, obj):
+    def get_object_action_links(self, obj):
         school = obj
         urls = []
         if self.request.user in [u for m, u in school.get_managers()]:
