@@ -717,54 +717,54 @@ class School(models.Model):
         help_text=_("Higher-level school or education department"),
     )
 
-    nationality = models.CharField(
+    nationality_i18n = models.JSONField(
         _("Nationality"),
-        max_length=64,
+        default=dict,
         blank=True,
         null=True,
         help_text=_("Nationality of the user"),
     )
 
-    administrative_level_1 = models.CharField(
+    administrative_level_1_i18n = models.JSONField(
         _("Administrative Level 1"),
-        max_length=64,
+        default=dict,
         blank=True,
         null=True,
         help_text=_("Level 1 administrative division (e.g. province)"),
     )
-    administrative_level_2 = models.CharField(
+    administrative_level_2_i18n = models.JSONField(
         _("Administrative Level 2"),
-        max_length=64,
+        default=dict,
         blank=True,
         null=True,
         help_text=_(
             "Level 2 administrative division (e.g. state / prefecture)"
         ),
     )
-    administrative_level_3 = models.CharField(
+    administrative_level_3_i18n = models.JSONField(
         _("Administrative Level 3"),
-        max_length=64,
+        default=dict,
         blank=True,
         null=True,
         help_text=_("Level 3 administrative division (e.g. county / city)"),
     )
-    administrative_level_4 = models.CharField(
+    administrative_level_4_i18n = models.JSONField(
         _("Administrative Level 4"),
-        max_length=64,
+        default=dict,
         blank=True,
         null=True,
         help_text=_("Level 4 administrative division (e.g. township)"),
     )
-    administrative_level_5 = models.CharField(
+    administrative_level_5_i18n = models.JSONField(
         _("Administrative Level 5"),
-        max_length=128,
+        default=dict,
         blank=True,
         null=True,
         help_text=_("Level 5 administrative division (e.g. village group)"),
     )
-    administrative_level_6 = models.CharField(
+    administrative_level_6_i18n = models.JSONField(
         _("Administrative Level 6 (Reserved)"),
-        max_length=128,
+        default=dict,
         blank=True,
         null=True,
         help_text=_("Level 6 administrative division (reserved)"),
